@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="IN JI's engineering portfolio. Product development, user feedback, operational tooling, and production systems.">
+<title>IN JI | Engineering Portfolio</title>
+<style>
+:root{color-scheme:light;--ink:#142b25;--muted:#4e645d;--line:#cddbd2;--paper:#f5f8f3;--accent:#245d48}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid #358064;outline-offset:4px}
+.wrap{width:min(1050px,calc(100% - 48px));margin:auto}.top{border-bottom:1px solid var(--line)}.top .wrap,.footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}.brand{font-weight:800;text-decoration:none;color:var(--ink)}.links{display:flex;flex-wrap:wrap;gap:16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 32px}nav a{padding:8px 14px;border:1px solid var(--line);border-radius:6px;text-decoration:none}nav a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.05;font-weight:500;letter-spacing:-.04em}h1{font-size:clamp(3rem,9vw,6.8rem);margin:10px 0 18px}h2{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:16px}h3{font-size:1.12rem;line-height:1.35;margin-bottom:8px}p+p{margin-top:10px}.meta{font-size:.875rem;font-weight:700;color:var(--accent)}.intro{font-size:1.14rem;max-width:65ch;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 220px;align-items:center;gap:32px;padding:36px 0}.portrait{aspect-ratio:1;display:grid;place-items:center;background:#deebe1;border:1px solid var(--line);border-radius:12px;font:4.2rem Georgia,serif;color:var(--accent);overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover}
+section.block{padding:32px 0;border-top:1px solid var(--line)}.cards,.skills,.flow,.metrics{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.card,.flow li,.metrics>div{padding:19px;border:1px solid var(--line);background:#fff;border-radius:9px}.card p,.flow p,.skills p{color:var(--muted)}.cards a{display:inline-block;margin-top:12px}.skills{gap:24px}.timeline{list-style:none;padding:0 0 0 22px;margin:0;border-left:2px solid var(--line)}.timeline li{position:relative;display:grid;grid-template-columns:175px 1fr;gap:14px;padding:0 0 18px}.timeline li:last-child{padding-bottom:0}.timeline li:before{content:'';position:absolute;left:-28px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--accent)}.flow{list-style:none;padding:0;margin:18px 0;counter-reset:step}.flow li{counter-increment:step}.flow h3:before{content:counter(step) '. ';color:var(--accent)}.case-head{padding:19px 0 28px}.case-head h1{font-size:clamp(2.9rem,7vw,5.4rem)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 28px}.metrics dt{font-size:1.7rem;font-weight:800;line-height:1.25}.metrics dd{margin:6px 0 0;color:var(--muted)}.note{color:var(--muted);max-width:70ch}.footer{border-top:1px solid var(--line);margin-top:28px}
+@media(max-width:690px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr auto;gap:12px;padding:16px 0 26px}.portrait{width:78px;font-size:1.9rem}.cards,.flow,.skills{grid-template-columns:1fr}.timeline li{grid-template-columns:1fr;gap:2px}.metrics{gap:8px}.metrics>div{padding:12px}.metrics dt{font-size:1.35rem}}
+@media print{.top,nav,.footer{display:none}.wrap{width:100%}body{background:white}.panel[hidden]{display:block}.panel+.panel{break-before:page}.card,.flow li{break-inside:avoid}}
+
+.korean-resume .back{display:inline-block;margin-bottom:16px}
+.korean-resume .hero{display:block;padding-top:12px}
+.korean-resume .labels,.korean-resume .skill-items,.korean-resume .contact{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.korean-resume .labels span,.korean-resume .skill-items span{background:#deebe1;border-radius:4px;padding:2px 8px}
+.korean-resume .company{margin-bottom:24px}
+.korean-resume .dates,.korean-resume .role,.korean-resume .years{color:var(--muted)}
+.korean-resume .section-title{font-size:2rem}
+
+.case-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.case-links a{border:1px solid var(--line);padding:7px 12px;border-radius:6px}
+.diagram{margin:18px 0 0;padding:20px;background:#e7f0e8;border:1px solid var(--line);border-radius:10px}
+.diagram figcaption{margin-top:14px;color:var(--muted);font-size:.9rem}
+.diagram ol{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.diagram li{padding:14px;background:#fff;border-left:3px solid var(--accent);border-radius:4px}
+.diagram strong,.diagram span{display:block}.diagram span{color:var(--muted)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.lanes>div{padding:16px;border:1px solid var(--line);border-radius:8px;background:white}
+.lanes ol{padding-left:1.3em;margin:0}.lanes li+li{margin-top:5px}
+.bars{display:grid;gap:9px;margin-top:18px}.bars div{display:grid;grid-template-columns:9rem minmax(0,1fr);align-items:center;gap:10px}
+.bars span{display:block}.bars b{display:block;padding:4px 9px;background:#2d664f;color:white;border-radius:4px;width:max-content}
+.bars i{display:block;height:6px;margin-top:5px;width:var(--bar);background:#2d664f;border-radius:3px}
+.decisions{display:grid;gap:12px;margin:16px 0 0}.decisions div{border-top:1px solid var(--line);padding-top:12px}.decisions dt{font-weight:750}.decisions dd{margin:2px 0 0;color:var(--muted)}
+@media(max-width:690px){.diagram ol,.lanes{grid-template-columns:1fr}.diagram{padding:14px}}
+.release-grid p{color:var(--muted)}
+@media(min-width:691px){.release-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.view-controls{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px}
+.view-controls fieldset{min-width:0;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.view-controls legend{font-size:.875rem;color:var(--muted);padding:0;margin-bottom:4px}
+.view-controls button{font:inherit;color:var(--ink);padding:4px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);cursor:pointer}
+.view-controls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.view-controls button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:-.055em;line-height:1.2}
+[data-style=technical]{color-scheme:dark;--ink:#e1eef6;--muted:#aabecb;--line:#365163;--paper:#10202a;--accent:#8ee2c9}
+[data-style=technical] h1,[data-style=technical] h2{font-family:system-ui,sans-serif;font-weight:700}
+[data-style=technical] :is(.diagram,.portrait){background:#142b39}
+[data-style=technical] :is(.card,.flow li,.metrics>div,.diagram li,.lanes>div){background:#1b3544}
+[data-style=technical] nav a[aria-current]{color:var(--paper)}
+[data-style=technical] .korean-resume :is(.labels span,.skill-items span){background:#1b3544}
+[data-style=document]{--ink:#182c47;--muted:#41536a;--line:#cbd5e0;--paper:#fff;--accent:#255a89}
+[data-style=document] .wrap{max-width:820px}
+[data-style=document] h1,[data-style=document] h2{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:-.04em}
+[data-style=document] h1{font-size:clamp(2.4rem,5vw,4rem)}
+[data-style=document] h2{font-size:clamp(1.55rem,4vw,2.15rem)}
+[data-style=document] :is(.cards,.flow,.skills){grid-template-columns:1fr}
+[data-style=document] :is(.card,.flow li){border-width:0 0 1px;border-radius:0;padding:12px 0}
+[data-style=document] :is(.diagram,.portrait){background:#eef3f9}
+@media print{.view-controls{display:none}}
+
+.case-index{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case-index article{padding:18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;background:var(--paper)}
+.case-index .meta{margin-bottom:4px}
+.case-index p:last-child{color:var(--muted)}
+.engineering-case .flow{margin-bottom:0}
+.engineering-case .case-head>a{display:inline-block;margin-bottom:10px}
+.engineering-case .case-head h1{max-width:17ch}
+[data-style=document] .case-index{grid-template-columns:1fr;gap:0}
+[data-style=document] .case-index article{border-width:0 0 1px;border-radius:0;padding-inline:0}
+@media(max-width:690px){.case-index{grid-template-columns:1fr}}
+
+.case-intro{margin-bottom:18px}
+.primary-nav{margin-bottom:20px}
+.case-jump{border-block:1px solid var(--line);padding:11px 0;margin:0 0 20px;align-items:center;font-size:.9rem;gap:6px 12px}
+.case-jump[hidden]{display:none}
+.case-jump strong{color:var(--muted)}
+.case-jump a{padding:3px 8px;border-radius:4px}
+.case-jump a[aria-current]{background:var(--ink);color:var(--paper)}
+@media print{.case-jump{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#overview"><span data-ko="0">IN JI</span></a><div class="links"><a href="../en/index.html">English résumé</a><a href="#resume-ko">한국어 이력서</a></div></div></header>
+<main class="wrap">
+<div class="view-controls">
+  <fieldset id="language-picker"><legend>Language / 언어</legend><button type="button" value="en" aria-pressed="true">English</button><button type="button" value="ko" aria-pressed="false">한국어</button></fieldset>
+  <fieldset id="style-picker"><legend data-extra="style">Layout</legend><button type="button" value="editorial" aria-pressed="true" data-extra="editorial">Editorial</button><button type="button" value="technical" aria-pressed="false" data-extra="technical">Technical</button><button type="button" value="document" aria-pressed="false" data-extra="document">Document</button></fieldset>
+</div>
+<nav aria-label="Portfolio sections" class="primary-nav">
+<a href="#overview"><span data-ko="3">Overview</span></a><a href="#work"><span data-ko="400">Case studies</span></a><a href="#career"><span data-ko="401">Experience</span></a><a href="#refeel">Re:feel</a><a href="#playtag">Playtag</a><a href="#smaxh">SMAXH</a><a href="#earlier">Artue.io &amp; Viewee</a>
+</nav>
+<nav class="case-jump" id="case-jump" aria-label="On this page" hidden></nav>
+<article class="panel" id="overview">
+<header class="hero"><div><p class="meta"><span data-ko="8">Software Engineer · Korean &amp; English</span></p><h1><span data-ko="9">IN JI</span></h1><p class="intro"><span data-ko="10">I build software around how people work, from an AI journaling app improved through user feedback to operations tools that let teams run their own workflows.</span></p></div><div class="portrait" aria-hidden="true">IJ</div></header>
+<section class="block" id="work"><h2><span data-ko="265">Engineering case studies</span></h2><p class="note case-intro"><span data-ko="402">Open a case to see the original workflow, the change I made, and how I checked it.</span></p><div class="case-index"><article><p class="meta">Playtag</p><h3><a href="#playtag"><span data-ko="257">Reduce video rerun prep from ~60 min to ≤5 min</span></a></h3><p><span data-ko="258">See the move from server access to a self-service console.</span></p></article><article><p class="meta">Re:feel</p><h3><a href="#refeel-polling"><span data-ko="259">Separate journal submission from AI generation</span></a></h3><p><span data-ko="260">Explore the request flow and task schema.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-refund"><span data-ko="261">Make mixed-payment refunds consistent</span></a></h3><p><span data-ko="262">Follow a sample refund through card, points, and wallet.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-settlement"><span data-ko="263">Limit settlement rollback to one match</span></a></h3><p><span data-ko="264">Compare transaction boundaries and see the ECS deployment topology.</span></p></article></div></section>
+<section class="block"><h2><span data-ko="12">Selected projects</span></h2><div class="cards">
+<article class="card"><h3>Re:feel</h3><p><span data-ko="14">Shipped on iOS and Android in about two months. Used Firebase data and user feedback to guide the next release cycle.</span></p><a href="#refeel"><span data-ko="15">See product decisions</span></a></article>
+<article class="card"><h3>Playtag</h3><p><span data-ko="17">Cut preparation for video analysis reruns from about an hour to five minutes or less.</span></p><a href="#playtag"><span data-ko="18">See the operations workflow</span></a></article>
+<article class="card"><h3>SMAXH</h3><p><span data-ko="20">Built payment and settlement workflows and owned a bank withdrawal integration through deployment.</span></p><a href="#smaxh"><span data-ko="21">See the payment workflow</span></a></article>
+</div></section>
+<section class="block"><h2><span data-ko="22">Technical skills</span></h2><div class="skills"><div><h3><span data-ko="23">Backend &amp; data</span></h3><p>Python, TypeScript, Kotlin, SQL, Django/DRF, Flask, NestJS, Spring Boot, MySQL, PostgreSQL, DynamoDB</p></div><div><h3><span data-ko="25">App development &amp; AI</span></h3><p>React, Capacitor, Gemini, Firebase Analytics</p></div><div><h3><span data-ko="27">Cloud &amp; operations</span></h3><p>AWS, Terraform, Docker, CloudWatch, S3, Glue, Athena, QuickSight</p></div></div></section>
+<section class="block" id="career"><h2><span data-ko="29">Career timeline</span></h2><ol class="timeline">
+<li><span class="meta"><span data-ko="30">Apr 2025 – Present</span></span><div><a href="#smaxh"><strong>SMAXH</strong></a><span data-ko="32"> · Backend Developer</span></div></li>
+<li><span class="meta"><span data-ko="33">Jun 2024 – Mar 2025</span></span><div><a href="#playtag"><strong>Playtag</strong></a><span data-ko="35"> · Software Engineer</span></div></li>
+<li><span class="meta"><span data-ko="36">2024 – Present</span></span><div><a href="#refeel"><strong>Re:feel</strong></a><span data-ko="38"> · Independent project alongside employment</span></div></li>
+<li><span class="meta"><span data-ko="39">Apr 2023 – Jun 2024</span></span><div><a href="#earlier"><strong>Artue.io</strong></a><span data-ko="41"> · Backend Developer</span></div></li>
+<li><span class="meta"><span data-ko="42">Feb 2021 – Apr 2023</span></span><div><a href="#earlier"><strong>Viewee</strong></a><span data-ko="44"> · Software Development Engineer</span></div></li>
+<li><span class="meta"><span data-ko="45">May 2020</span></span><div><strong>Boston College</strong><span data-ko="47"> · B.S. in Computer Science, Minor in Mathematics</span></div></li>
+</ol></section>
+</article>
+
+<article class="panel" id="refeel">
+<header class="case-head"><p class="meta"><span data-ko="48">Independent project · Product development and user feedback</span></p><h1>Re:feel</h1><p class="intro"><span data-ko="50">An AI journaling app that generates reflections and illustrations from journal entries. I co-planned the product and owned the mobile app, backend, and AWS deployment.</span></p><div class="case-links"><a href="https://apps.apple.com/kr/app/id6761620369" target="_blank" rel="noopener"><span data-ko="51">View on the App Store</span></a><a href="#refeel-architecture"><span data-ko="52">System architecture</span></a><a href="#refeel-releases"><span data-ko="53">Release examples</span></a></div></header>
+<dl class="metrics"><div><dt><span data-ko="54">About 2 months</span></dt><dd><span data-ko="55">From development to iOS and Android launch</span></dd></div><div><dt><span data-ko="56">~10 to 100+</span></dt><dd><span data-ko="57">Cumulative signups within weeks of the shift in audience, alongside product updates and social promotion</span></dd></div></dl>
+<section class="block"><h2><span data-ko="58">From launch to iteration</span></h2><ol class="flow">
+<li><h3><span data-ko="59">Build and launch</span></h3><p><span data-ko="60">Built a single React/Capacitor app for two platforms, backed by Django/DRF and MySQL. Deployed to AWS with Terraform and Docker.</span></p></li>
+<li><h3><span data-ko="61">Review usage and feedback</span></h3><p><span data-ko="62">After low initial uptake from the global launch, reviewed installation, usage, and screen drop-off data in Firebase and gathered direct user feedback.</span></p></li>
+<li><h3><span data-ko="63">Adjust and ship</span></h3><p><span data-ko="64">Shifted focus to Korean users and shipped feature improvements based on feedback, alongside social media promotion.</span></p></li>
+</ol></section>
+<div class="case-links"><a href="#refeel-polling"><span data-ko="266">Read the polling and schema case study</span></a><a href="https://www.refeeljournal.com/" target="_blank" rel="noopener"><span data-ko="267">Product website</span></a></div>
+<section class="block" id="refeel-architecture"><h2><span data-ko="65">System architecture</span></h2><p class="note"><span data-ko="66">The mobile client handles entry and result display. The Django backend connects AI generation, store purchase validation, and feature access.</span></p>
+<figure class="diagram"><ol aria-label="Architecture layers">
+<li><strong><span data-ko="67">Mobile client</span></strong><span><span data-ko="68">React and Capacitor for iOS and Android</span></span></li>
+<li><strong><span data-ko="69">Application backend</span></strong><span><span data-ko="70">Django REST Framework and MySQL, deployed on AWS with Docker and Terraform</span></span></li>
+<li><strong><span data-ko="71">External services</span></strong><span><span data-ko="72">Gemini for analysis and illustrations. Apple and Google for purchase validation. Firebase for product analytics.</span></span></li>
+</ol><figcaption><span data-ko="73">The client calls the Django API. The backend integrates AI and store validation. Firebase usage events inform product decisions.</span></figcaption></figure>
+<div class="lanes">
+<div><h3><span data-ko="74">Journal processing</span></h3><ol><li><span data-ko="75">Write and submit an entry in the app.</span></li><li><span data-ko="76">The backend connects the entry to Gemini analysis and illustration generation.</span></li><li><span data-ko="77">The app checks status and retrieves the completed result asynchronously.</span></li></ol></div>
+<div><h3><span data-ko="78">Purchase and feature access</span></h3><ol><li><span data-ko="79">The user purchases through Apple or Google.</span></li><li><span data-ko="80">The backend validates the purchase with the store.</span></li><li><span data-ko="81">The app uses the resulting entitlement to determine feature availability.</span></li></ol></div>
+</div>
+<h3><span data-ko="82">Implementation decisions</span></h3><dl class="decisions">
+<div><dt><span data-ko="83">Share the mobile implementation</span></dt><dd><span data-ko="84">Used React and Capacitor across two platforms and handled store-specific purchase validation on the backend.</span></dd></div>
+<div><dt><span data-ko="85">Separate submission from result retrieval</span></dt><dd><span data-ko="86">Used asynchronous status and result retrieval so the app can handle the time between submitting an entry and receiving generated content.</span></dd></div>
+<div><dt><span data-ko="87">Keep purchase validation on the server</span></dt><dd><span data-ko="88">Connected platform-specific validation to access entitlements so the backend could use verified purchase state when granting feature access.</span></dd></div>
+</dl></section>
+<section class="block" id="refeel-releases"><h2><span data-ko="89">What shipped after launch</span></h2><p class="note"><span data-ko="90">Public iOS release notes document these changes. Product direction also evolved after reviewing installations, usage, screen drop-off, and direct user feedback.</span></p><div class="lanes release-grid">
+<div><h3><span data-ko="91">Purchase verification and restoration</span></h3><p><span data-ko="92">In v1.2.1, fixed a case where a successful payment could still appear incomplete in the app. The same release improved purchase restoration and verification reliability.</span></p></div><div><h3><span data-ko="93">Account and journal controls</span></h3><ul><li><span data-ko="94">Added Sign in with Apple.</span></li><li><span data-ko="95">Added journal entry deletion.</span></li></ul></div>
+<div><h3><span data-ko="96">Daily writing experience</span></h3><ul><li><span data-ko="97">Improved iOS keyboard and layout behavior.</span></li><li><span data-ko="98">Smoothed navigation between journals and the calendar.</span></li></ul></div>
+</div><a href="https://apps.apple.com/us/app/id6761620369" target="_blank" rel="noopener"><span data-ko="99">App Store version history</span></a></section>
+</article>
+
+<article class="panel" id="playtag">
+<header class="case-head"><p class="meta"><span data-ko="100">Playtag · Software Engineer</span></p><h1><span data-ko="101">Self-service video operations</span></h1><p class="intro"><span data-ko="102">Operations staff needed to rerun failed video analysis and update site settings. I built tools that moved those tasks into a web interface.</span></p></header>
+<dl class="metrics"><div><dt><span data-ko="103">~1 hour to ≤5 min</span></dt><dd><span data-ko="104">Preparation time for video analysis reruns</span></dd></div><div><dt><span data-ko="105">Self-service</span></dt><dd><span data-ko="106">Site and capture configuration for operations staff</span></dd></div></dl>
+<section class="block" id="playtag-section-1"><h2><span data-ko="107">How the workflow changed</span></h2><ol class="flow"><li><h3><span data-ko="108">Manual setup</span></h3><p><span data-ko="109">Reruns required server access and manual code execution. Site setting changes could require a developer handoff.</span></p></li><li><h3><span data-ko="110">Build the console</span></h3><p><span data-ko="111">Created a Flask UI for selecting rerun targets, changing capture schedules, and tracking site setup progress through server-sent events.</span></p></li><li><h3><span data-ko="112">Make failures visible</span></h3><p><span data-ko="113">Added structured CloudWatch logs and Slack alerts across processing stages.</span></p></li></ol></section>
+<section class="block" id="playtag-section-2"><h2><span data-ko="114">Rerun preparation time</span></h2><figure class="diagram"><div class="bars" role="list" aria-label="Before and after rerun preparation time"><div role="listitem"><span><span data-ko="115">Manual setup</span></span><span><b><span data-ko="116">About 60 min</span></b><i style="--bar:100%" aria-hidden="true"></i></span></div><div role="listitem"><span><span data-ko="117">Self-service console</span></span><span><b><span data-ko="118">5 min or less</span></b><i style="--bar:8.33%" aria-hidden="true"></i></span></div></div><figcaption><span data-ko="119">The bars compare approximate preparation time before the console with the upper bound after the change.</span></figcaption></figure></section>
+<section class="block" id="playtag-section-3"><h2><span data-ko="120">Reporting pipeline</span></h2><ol class="flow"><li><h3><span data-ko="121">Export</span></h3><p><span data-ko="122">Exported operational records from DynamoDB to S3.</span></p></li><li><h3><span data-ko="123">Query</span></h3><p><span data-ko="124">Made the exported data queryable with Glue and Athena.</span></p></li><li><h3><span data-ko="125">Report</span></h3><p><span data-ko="126">Surfaced video-processing metrics in QuickSight.</span></p></li></ol></section>
+<section class="block" id="playtag-ownership"><h2><span data-ko="410">Working with the operators</span></h2><dl class="decisions"><div><dt><span data-ko="411">Understand the handoffs</span></dt><dd><span data-ko="412">Kindergarten schedule changes previously passed from operations staff to a developer for manual code edits. I confirmed the settings fields and the workflow with the operators.</span></dd></div><div><dt><span data-ko="413">Let operators apply changes</span></dt><dd><span data-ko="414">I built and deployed a Flask application where staff could enter and apply site settings. A single instance matched the tool’s internal usage and kept the deployment simple.</span></dd></div><div><dt><span data-ko="415">Separate the measured outcome</span></dt><dd><span data-ko="416">The time comparison covers staff preparation and rerun requests. The separate site settings tool reduced manual handoffs.</span></dd></div></dl></section>
+</article>
+
+<article class="panel" id="smaxh">
+<header class="case-head"><p class="meta"><span data-ko="127">SMAXH · Backend Developer</span></p><h1><span data-ko="128">Payments through settlement</span></h1><p class="intro"><span data-ko="129">Built and operated backend workflows for payments, refunds, settlement, and withdrawals on a tennis marketplace.</span></p></header>
+<div class="case-links"><a href="#smaxh-refund"><span data-ko="268">Mixed-payment refunds</span></a><a href="#smaxh-settlement"><span data-ko="269">Settlement and deployment</span></a></div>
+<section class="block" id="smaxh-section-1"><h2><span data-ko="130">From product rules to production</span></h2><ol class="flow"><li><h3><span data-ko="131">Model eligibility</span></h3><p><span data-ko="132">Translated payment state, settlement holds, and prior settlements into rules for scheduled processing in Django.</span></p></li><li><h3><span data-ko="133">Handle edge cases</span></h3><p><span data-ko="134">Unified refund allocation across payment types and added regression coverage for combinations of cards, points, and wallet balances.</span></p></li><li><h3><span data-ko="135">Deploy withdrawals</span></h3><p><span data-ko="136">Owned the APIs, infrastructure, and rollout for bank withdrawals, from account registration through wallet deductions and transfer history.</span></p></li></ol></section>
+<section class="block" id="smaxh-section-2"><h2><span data-ko="137">Launch validation</span></h2><p class="note"><span data-ko="138">During validation for the US and Australian launches, found incorrect match dates caused by differences between server and court time zones. Updated scheduling to use court-local time and verified the fix before launch.</span></p></section>
+<section class="block" id="smaxh-withdrawals"><h2><span data-ko="403">Bank withdrawals from design to rollout</span></h2><dl class="decisions"><div><dt><span data-ko="404">User workflow</span></dt><dd><span data-ko="405">Built the account registration, lookup, withdrawal and transaction history APIs so users could transfer their wallet balance to a bank account.</span></dd></div><div><dt><span data-ko="406">Integration boundary</span></dt><dd><span data-ko="407">Connected the wallet deduction and bank transfer workflow through COOCON. The API work is traceable to SMAXH PR #718.</span></dd></div><div><dt><span data-ko="408">Deployment ownership</span></dt><dd><span data-ko="409">Configured the Docker runtime and Terraform resources, connected runtime settings and credential references, and deployed the application.</span></dd></div></dl></section>
+</article>
+
+<article class="panel" id="earlier">
+<header class="case-head"><p class="meta"><span data-ko="139">Earlier work</span></p><h1>Artue.io &amp; Viewee</h1></header>
+<section class="block" id="earlier-section-1"><h2><span data-ko="141">Artue.io · Media and API migration</span></h2><ol class="flow"><li><h3><span data-ko="142">Process uploads</span></h3><p><span data-ko="143">Used S3 and Lambda to generate WebP images and multiple video resolutions after upload.</span></p></li><li><h3><span data-ko="144">Control event handling</span></h3><p><span data-ko="145">Excluded derived files from conversion triggers to avoid repeat processing.</span></p></li><li><h3><span data-ko="146">Migrate in stages</span></h3><p><span data-ko="147">Ran v2 and v3 APIs in parallel and added checks so the frontend could migrate one feature at a time.</span></p></li></ol></section>
+<section class="block" id="earlier-section-2"><h2><span data-ko="148">Viewee · Automated data review</span></h2><ol class="flow"><li><h3><span data-ko="149">Manual review</span></h3><p><span data-ko="150">Image annotations were reviewed by hand.</span></p></li><li><h3><span data-ko="151">Encode checks</span></h3><p><span data-ko="152">Implemented bounding-box, OCR, and text-similarity validation.</span></p></li><li><h3><span data-ko="153">Run routinely</span></h3><p><span data-ko="154">Scheduled recurring validation in Airflow.</span></p></li></ol></section>
+<section class="block" id="earlier-migration"><h2><span data-ko="417">Migrating a live API one feature at a time</span></h2><dl class="decisions"><div><dt><span data-ko="418">Scope</span></dt><dd><span data-ko="419">Migrated customer, artwork, and purchase APIs and their TypeORM access paths, spanning controllers, services, repositories, DTOs, and relationship queries.</span></dd></div><div><dt><span data-ko="420">Rollout and verification</span></dt><dd><span data-ko="421">Kept v2 and v3 available in parallel. Added validation tests and allowed frontend callers to move feature by feature while the existing service stayed in use.</span></dd></div></dl></section>
+</article>
+<article class="panel engineering-case" id="smaxh-refund">
+<header class="case-head"><a href="#smaxh"><span data-ko="217">Back to SMAXH</span></a><h1><span data-ko="218">One refund rule across two products</span></h1><p class="intro"><span data-ko="219">Partial refunds could be split differently depending on whether the purchase was for a match or a lesson. I consolidated the allocation rule and added regression coverage around the failure cases.</span></p></header>
+<section class="block" id="refund-section-1"><h2><span data-ko="206">Problem and change</span></h2><ol class="flow"><li><h3><span data-ko="200">Before</span></h3><p><span data-ko="201">Match and lesson cancellation paths computed partial refunds separately. Mixed tenders exposed differences in allocation and incorrect refund records.</span></p></li><li><h3><span data-ko="202">Shared calculation</span></h3><p><span data-ko="203">Applied one priority order for partial refunds, capped each payment method at its original contribution, and passed the remaining amount to the next method.</span></p></li><li><h3><span data-ko="204">Verification</span></h3><p><span data-ko="205">Added tests for partial refunds, settlement holds, and a regression where the lesson refund touched the wrong records.</span></p></li></ol></section><section class="block" id="refund-section-2"><h2><span data-ko="214">Example allocation</span></h2><p class="note"><span data-ko="207">Illustrative amounts. A ₩7,000 refund from a payment funded by ₩5,000 card, ₩3,000 points, and ₩2,000 wallet balance.</span></p><ol class="flow"><li><h3><span data-ko="208">Card · ₩5,000</span></h3><p><span data-ko="209">Refund the card contribution first. ₩2,000 remains.</span></p></li><li><h3><span data-ko="210">Points · ₩2,000</span></h3><p><span data-ko="211">Apply the remaining amount to points.</span></p></li><li><h3><span data-ko="212">Wallet · ₩0</span></h3><p><span data-ko="213">The requested refund is fully allocated.</span></p></li></ol></section><section class="block" id="refund-section-3"><h2><span data-ko="216">Implementation evidence</span></h2><p class="note"><span data-ko="215">SMAXH API PR #1351 · July 2026. The merged change includes the shared allocator and regression tests for match and lesson cancellation.</span></p></section></article>
+<article class="panel engineering-case" id="smaxh-settlement">
+<header class="case-head"><a href="#smaxh"><span data-ko="235">Back to SMAXH</span></a><h1><span data-ko="236">Isolating settlement failures</span></h1><p class="intro"><span data-ko="237">I separated the transaction boundaries of the social and tier match settlement jobs so one match has its own database transaction.</span></p></header>
+<section class="block" id="settlement-section-1"><h2><span data-ko="226">Transaction boundaries</span></h2><ol class="flow"><li><h3><span data-ko="220">Before</span></h3><p><span data-ko="221">A transaction covered multiple matches. A failure could roll back changes for other matches in that transaction.</span></p></li><li><h3><span data-ko="222">After</span></h3><p><span data-ko="223">Each match runs in a separate transaction. A rollback is scoped to that match.</span></p></li><li><h3><span data-ko="224">Code evidence</span></h3><p><span data-ko="225">SMAXH API PR #1187 changed both the social and tier settlement scripts.</span></p></li></ol></section><section class="block" id="settlement-section-2"><h2><span data-ko="234">Deployment topology</span></h2><p class="note"><span data-ko="227">This is the relevant Terraform topology. The settlement change was in application code within this environment.</span></p><ol class="flow"><li><h3><span data-ko="228">Build and release</span></h3><p><span data-ko="229">CodePipeline and CodeBuild build the release image. ECR stores the image, and CodeDeploy is configured for API deployment.</span></p></li><li><h3><span data-ko="230">API runtime</span></h3><p><span data-ko="231">The load balancer routes requests to the ECS API service.</span></p></li><li><h3><span data-ko="232">Scheduler runtime</span></h3><p><span data-ko="233">Terraform defines a separate ECS service and task definition for scheduled jobs.</span></p></li></ol></section></article>
+<article class="panel engineering-case" id="refeel-polling">
+<header class="case-head"><a href="#refeel"><span data-ko="254">Back to Re:feel</span></a><h1><span data-ko="255">Checking progress after submitting a journal</span></h1><p class="intro"><span data-ko="256">Generating a journal reflection and illustration takes time. I moved generation behind a persisted task so the app can show progress and fetch the result after submission.</span></p></header>
+<section class="block"><h2><span data-ko="244">Request and result flow</span></h2><ol class="flow"><li><h3><span data-ko="238">Create a task</span></h3><p><span data-ko="239">The API records a JournalTask and returns its identifier.</span></p></li><li><h3><span data-ko="240">Process in background</span></h3><p><span data-ko="241">The application runs AI analysis and illustration generation in a background thread and records progress or failure.</span></p></li><li><h3><span data-ko="242">Poll for the result</span></h3><p><span data-ko="243">The app checks task status. Completed work links to the saved journal entry.</span></p></li></ol></section><section class="block"><h2><span data-ko="251">Conceptual data model</span></h2><ol class="flow"><li><h3><span data-ko="245">User</span></h3><p><span data-ko="246">One user can own multiple journal tasks and journal entries.</span></p></li><li><h3><span data-ko="247">JournalTask</span></h3><p><span data-ko="248">Unique UUID, owner, status, nullable link to the resulting journal. States include pending, processing, completed, and failed.</span></p></li><li><h3><span data-ko="249">JournalEntry</span></h3><p><span data-ko="250">Stores the journal and generated results. A user and creation-time index supports per-user date queries.</span></p></li></ol></section><section class="block"><h2><span data-ko="253">Implementation evidence</span></h2><p class="note"><span data-ko="252">The April 2026 polling change added the JournalTask migration and separated submission and status retrieval. The architecture is a summary of the application flow, with no production data shown.</span></p></section></article>
+<article class="panel korean-resume" id="resume-ko" lang="ko"><a class="back" href="#overview">포트폴리오로 돌아가기</a><section class="hero"><div class="labels"><span>#백엔드</span><span>#운영최적화</span><span>#AWS</span><span>#글로벌서비스</span></div><h1>지인</h1><div class="jobline">Backend Engineer <span class="years">경력 5년 이상</span></div><p class="tagline">운영의 복잡함을 줄이고 서비스 확장을 뒷받침하는 개발자</p><div class="contact"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="https://github.com/inji0129">GitHub · inji0129</a></div></section><section class="block about"><h2 class="section-title">소개</h2><p><strong>반복되는 일을 줄이고, 이미 돌아가는 서비스를 더 나은 구조로 바꾸는 일을 좋아하는 백엔드 개발자 지인입니다.</strong> 기능을 개발할 때는 실제로 누가 어떻게 쓰는지, 운영하면서 어떤 불편이 생기는지 함께 살펴봅니다.</p><p>운영팀이 같은 작업을 할 때마다 개발자에게 요청하거나 서버에 접속해야 하는 모습을 보며, 직접 처리할 수 있는 사내 웹을 만들었습니다. <strong>소프트웨어로 일하는 방식을 바꾸는 경험</strong>이 재미있었고, 이후에도 반복되는 수작업을 보면 줄일 방법부터 찾게 됐습니다.</p><p>글로벌 서비스 확장과 API 전환을 거치며, 코드를 바꿀 때 기존 기능과 운영에 어떤 영향이 생기는지도 살피게 됐습니다. <strong>서비스를 계속 운영하면서 필요한 구조를 바꾸는 일</strong>에 관심이 많습니다.</p><p>친구와 공동 기획한 re:feel에서는 제품을 직접 만들고 운영했습니다. 앱·백엔드 개발과 배포를 맡았고, 출시 후에는 이용 데이터와 피드백을 보며 타깃과 기능을 조정했습니다. 직접 만든 제품이 어떻게 쓰이는지 확인하고, 사용자의 반응을 다음 개선으로 연결하는 과정도 즐기고 있습니다.</p><p>최근에는 MCP로 기획 자료와 관련 코드를 함께 확인하고 AI와 구현 계획을 세우며 개발 시간을 줄이고 있습니다. 생성된 코드는 직접 검증하고, 구조 설계와 기술 선택에서는 서비스의 요구와 운영 조건을 기준으로 판단합니다.</p></section><section class="block"><h2 class="section-title">기술 스택</h2><div class="skill-grid"><div class="skill-group"><h3>Language</h3><div class="skill-items"><span>Python</span><span>TypeScript</span><span>Kotlin</span><span>JavaScript</span><span>SQL</span></div></div><div class="skill-group"><h3>Backend</h3><div class="skill-items"><span>Django / DRF</span><span>NestJS</span><span>Spring Boot</span></div></div><div class="skill-group"><h3>Database</h3><div class="skill-items"><span>MySQL</span><span>PostgreSQL</span><span>DynamoDB</span><span>MongoDB</span><span>Redis</span></div></div><div class="skill-group"><h3>Infrastructure</h3><div class="skill-items"><span>AWS (EC2, ECS, RDS, S3, ECR, Route53, Lambda, SQS, Secrets Manager, CloudFront)</span><span>Terraform</span><span>Docker</span><span>Docker Compose</span><span>Serverless Framework</span><span>Datadog</span></div></div><div class="skill-group"><h3>ETC</h3><div class="skill-items"><span>pytest</span><span>Git</span><span>Swagger</span><span>Notion</span><span>Slack</span><span>Claude Code</span><span>Codex</span><span>Hermes</span><span>Herdr</span></div></div></div></section><section class="block career"><h2 class="section-title">경력</h2><div class="career-list"><article class="company"><p class="dates">2025.04 — 현재</p><div class="company-content"><header class="company-heading"><h3>스매시</h3><p class="role">Backend Developer</p></header><p class="company-description">테니스 매칭·레슨·커뮤니티 서비스. 국내와 미국·호주 서비스의 백엔드 개발 및 운영.</p><ul><li><strong>Python · Django · MySQL 기반 매칭·레슨 결제·정산 백엔드 개발·운영</strong> — 결제·취소·환불·출금 흐름 구현. 2025년 8~10월 월 결제액 <strong>2억 → 4억 원</strong>, 결제 건수 <strong>1.6만 → 3만 건</strong>으로 성장한 서비스 운영 지원.</li><li><strong>Docker · Terraform · AWS 기반 쿠콘 잔액 출금 서비스 도입 전담</strong> — 스매시페이 잔액을 은행계좌로 출금할 수 있도록 Docker 실행·배포 환경과 Terraform 인프라 구성. S3 환경설정·Secrets Manager 인증 정보 등록, 계좌 등록·조회·출금·거래내역 API 개발과 배포 담당.</li><li><strong>노쇼보증금 결제·환불·정산 개발</strong> — 참가자의 보증금 결제부터 환불·정산까지 처리하는 기능 개발에 참여. 2026년 9월 기준 보증금 설정 비중 <strong>78%</strong>.</li><li><strong>기존 앱과 호환되는 웹 인증 구조 확장</strong> — Google·Apple·Kakao 웹 로그인을 기존 가입·계정 연결에 통합. 앱·웹 세션을 분리하고 환경별 인증·배포 설정 구성.</li><li><strong>DynamoDB 기반 글로벌 계정 통합 구조 개선</strong> — 국가별 로컬 DB는 분리해 운영하면서 공유 UUID로 계정을 연결. 로그인·토큰 갱신에 공통 상태 검증을 적용해 국가 간 탈퇴·재가입 불일치 해결.</li><li><strong>미국·호주 매칭 서비스 현지화</strong> — 현지 테니스장 데이터를 연동하고, 출시 전 검증에서 서버와 코트의 시간대 차이로 매치 날짜가 달라지는 오류를 발견. 코트별 현지 시간을 기준으로 일정 처리를 수정해 배포.</li><li><strong>소셜·티어 매칭 공통 API 전환</strong> — 분리된 응답·처리 구조를 통합하고 기존 결제·알림 로직을 재사용. 이전 API를 유지해 기존 앱과 새 API가 함께 동작하도록 전환.</li><li><strong>pytest · Docker 기반 테스트 환경 구성·회귀 테스트 작성</strong> — MySQL·DynamoDB Local에서 결제·환불·정산과 인증·계정 통합의 정상·예외 흐름 검증. 중복 처리와 동시 세션 갱신·폐기 테스트 작성.</li><li><strong>레슨 기능 확장과 운영 조회 최적화</strong> — 반복 일정·신청·결제·정산 모델과 API 개발. Datadog APM·SQL로 병목을 분석하고 반복 조회·불필요한 조인·집계를 줄여 DB 처리 부담 완화.</li></ul></div></article><article class="company"><p class="dates">2024.06 — 2025.03</p><div class="company-content"><header class="company-heading"><h3>플레이태그</h3><p class="role">Software Engineer</p></header><p class="company-description">유치원 아동의 영상을 AI로 분석하는 행동분석 서비스. 분석 재실행과 고객사 설정을 위한 사내 웹 개발.</p><ul><li><strong>Python 기반 영상 분석 재처리 웹 개발·배포</strong> — 담당자의 서버 접속·코드 실행을 웹에서 대상 선택·요청하는 방식으로 바꿔, 재실행 준비 시간 <strong>약 1시간 → 5분 이내</strong>로 단축.</li><li><strong>운영팀이 직접 사용하는 고객사 설정 관리 웹 개발</strong> — 유치원별 시간·요일을 운영팀이 직접 기록·반영하도록 구현해 개발자에게 전달하고 코드를 수정하던 절차 축소. 사내 사용 규모에 맞는 저비용 단일 인스턴스로 배포.</li><li><strong>Kotlin · Spring Boot 기반 유치원 원생 관리 API 전체 구현</strong> — 처음 접한 기술을 실무에 적용해 <strong>1주 스프린트 내 개발 완료</strong>.</li></ul></div></article><article class="company"><p class="dates">2023.04 — 2024.06</p><div class="company-content"><header class="company-heading"><h3>Artue.io</h3><p class="role">Backend Developer</p></header><p class="company-description">작품 거래와 온라인 전시를 제공하는 아트 커머스 플랫폼. 미디어 처리 구조, AWS 운영 환경과 운영 중 API 전환 담당.</p><ul><li><strong>Python · Serverless Framework · S3/Lambda 기반 이미지·영상 비동기 처리 구축</strong> — 고해상도 원본의 로딩 지연을 줄이도록 업로드 후 화면별 WebP 이미지·해상도별 영상 생성. 메모리 스트림으로 임시 파일 작업을 없애고 파생 파일 이벤트를 제외해 중복 변환 방지.</li><li><strong>Terraform · AWS EC2/ECS 기반 서버 구성과 Auto Scaling 정책 조정</strong> — 인스턴스를 <strong>t3.medium → t3.small</strong>, CPU 확장 목표를 <strong>40% → 20%</strong>로 변경하고 환경별 용량 설정 공통화.</li><li><strong>운영 API·TypeORM 점진적 전환</strong> — 고객·작품·구매 기능을 새 구조로 옮기며 <strong>v2·v3 API를 병행 운영</strong>. 검증 테스트를 추가하고 프런트엔드에서 기능별로 새 API를 도입하도록 전환 범위 분리.</li><li><strong>다중 통화 구매·결제 기능 확장</strong> — 유로·바트 등 현지 통화의 환율·할인·배송비를 장바구니·주문·결제에 반영. 네이버페이 연동·검수와 취소 시 쿠폰 복원 구현.</li></ul></div></article><article class="company"><p class="dates">2021.02 — 2023.04</p><div class="company-content"><header class="company-heading"><h3>뷰이</h3><p class="role">Software Development Engineer</p></header><p class="company-description">사용자 참여 데이터와 AI 분석, 블록체인 보상을 연결하는 서비스. 데이터 검수 자동화와 거래 API 개발.</p><ul><li><strong>Python · Airflow 기반 이미지 라벨 검수 자동화</strong> — 사람이 확인하던 라벨에 바운딩 박스·OCR 교차 검증과 텍스트 유사도 검사를 적용하고 반복 검수를 자동 실행하도록 구성.</li><li><strong>TypeScript · NestJS 기반 EarnTube 토큰 거래 API 개발</strong> — 거래 결과·해시를 추적하는 이력 모델을 구현하고 기존 포인트 이력 이관.</li></ul></div></article></div></section><section class="block project"><h2 class="section-title">개인 프로젝트</h2><header class="project-heading"><h3>re:feel</h3><span class="project-date">2024 — 현재</span></header><p class="project-description">AI 분석·삽화를 제공하는 일기 앱 · 공동 기획 / 앱·백엔드 개발 및 배포</p><div class="skill-items"><span>Django/DRF</span><span>MySQL</span><span>Gemini</span><span>React</span><span>Capacitor</span><span>AWS</span><span>Terraform</span></div><ul><li><strong>Django/DRF · MySQL · React/Capacitor 기반 AI 일기 앱 개발·출시</strong> — 공동 기획 후 앱·백엔드·AWS 배포를 직접 맡아 <strong>약 2개월 만에 iOS·Android 출시</strong>.</li><li><strong>AI 분석·인앱 결제 흐름 구현</strong> — Gemini 분석·삽화 생성 결과의 비동기 조회와 번역, 서버 결제 검증·이용 권한 처리를 앱 사용 흐름에 연결.</li><li><strong>Firebase 데이터와 사용자 피드백 기반 제품 개선</strong> — 국내 사용자 중심으로 타깃을 바꾸고 피드백에 따라 기능 개선. SNS 홍보를 병행하며 몇 주 안에 <strong>누적 가입자 약 10명 → 100명 이상</strong>으로 증가.</li></ul></section><section class="block education"><h2 class="section-title">학력 · 자격 · 언어</h2><div class="education-grid"><div><h3>Boston College</h3><p>컴퓨터과학 학사 · 수학 부전공<br>2020.05 · GPA 3.538 / 4.00</p></div><div><h3>AWS Solutions Architect – Associate</h3><p>AWS Certified<br>한국어 모국어 · 영어 유창</p></div></div></section></article>
+<footer class="footer"><span data-extra="footer">IN JI · Engineering Portfolio</span><a href="mailto:jiinwllds@gmail.com" data-extra="email">Email</a></footer>
+</main>
+<script>
+const korean = {
+  "400": "실무 사례",
+  "401": "경력",
+  "402": "각 사례에서 변경 전 업무 흐름, 제가 바꾼 부분, 확인한 근거를 볼 수 있습니다.",
+  "403": "스매시페이 은행 출금 연동",
+  "404": "사용자 흐름",
+  "405": "계좌 등록·조회, 출금 요청 및 거래 내역 API를 구현해 사용자가 스매시페이 잔액을 은행 계좌로 옮길 수 있게 했습니다.",
+  "406": "외부 연동 경계",
+  "407": "지갑 잔액 차감과 은행 이체 흐름을 쿠콘 연동으로 연결했습니다. API 변경은 SMAXH PR #718에서 확인했습니다.",
+  "408": "배포 범위",
+  "409": "Docker 실행 환경과 Terraform 인프라를 구성하고 애플리케이션 설정과 인증정보 참조를 연결해 배포했습니다.",
+  "410": "운영팀과 작업 흐름 정리",
+  "411": "기존 요청 과정 파악",
+  "412": "유치원별 일정이 바뀌면 운영팀이 개발자에게 요청하고 개발자가 코드를 수정했습니다. 운영팀과 실제로 필요한 설정 항목과 작업 순서를 확인했습니다.",
+  "413": "운영팀이 직접 설정",
+  "414": "운영팀이 사이트 설정을 직접 입력하고 적용하도록 Flask 앱을 개발·배포했습니다. 내부 사용 규모에 맞춰 단일 인스턴스로 운영했습니다.",
+  "415": "측정한 범위",
+  "416": "시간 비교는 담당자가 재실행을 준비하고 요청하는 구간에 해당합니다. 사이트 설정 도구는 별도로 개발자에게 작업을 넘기는 단계를 줄였습니다.",
+  "417": "운영 중인 API의 단계적 이전",
+  "418": "담당 범위",
+  "419": "고객·작품·구매 API와 TypeORM 데이터 접근을 이전했습니다. 컨트롤러·서비스·저장소·DTO와 관계 조회를 함께 정리했습니다.",
+  "420": "배포와 검증",
+  "421": "v2와 v3를 병행 운영하고 검증 테스트를 추가했습니다. 기존 서비스가 운영되는 동안 프론트엔드가 기능별로 전환할 수 있도록 구성했습니다.",
+  "200": "변경 전",
+  "201": "매칭과 레슨 취소 경로가 부분 환불을 각각 계산해, 카드·포인트·잔액을 함께 쓰면 환불 배분과 이력이 달라질 수 있었습니다.",
+  "202": "공통 계산",
+  "203": "카드 → 포인트 → 잔액 순서를 한 함수에 모았습니다. 각 수단의 실제 사용액까지만 배분하고, 남은 환불액을 다음 수단으로 넘겼습니다.",
+  "204": "검증",
+  "205": "부분 환불과 정산 보류 케이스, 레슨 환불 시 다른 테이블의 내역에 영향을 주던 회귀 케이스를 테스트로 검증했습니다.",
+  "206": "문제와 변경",
+  "207": "동작 설명용 예시입니다. 카드 5,000원·포인트 3,000원·잔액 2,000원으로 결제한 건에서 7,000원을 부분 환불합니다.",
+  "208": "카드 · 5,000원",
+  "209": "카드 사용액만큼 먼저 환불하면 2,000원이 남습니다.",
+  "210": "포인트 · 2,000원",
+  "211": "남은 2,000원을 포인트에 배분합니다.",
+  "212": "잔액 · 0원",
+  "213": "요청 환불액을 모두 배분했으므로 잔액은 환불하지 않습니다.",
+  "214": "예시 금액으로 보는 배분",
+  "215": "SMAXH API PR #1351 · 2026.07. 공통 환불 함수와 매칭·레슨 취소 회귀 테스트를 병합 이력에서 확인했습니다.",
+  "216": "구현 근거",
+  "217": "SMAXH 프로젝트로 돌아가기",
+  "218": "매칭과 레슨의 환불 규칙 통합",
+  "219": "같은 복합 결제라도 매칭인지 레슨인지에 따라 부분 환불 결과가 달라질 수 있었습니다. 환불 배분 규칙을 하나로 통합하고 실제 오류가 발생했던 조합을 회귀 테스트로 추가했습니다.",
+  "220": "변경 전",
+  "221": "여러 매치를 하나의 트랜잭션에서 처리해, 중간에 실패하면 같은 트랜잭션의 다른 매치 변경도 롤백될 수 있었습니다.",
+  "222": "변경 후",
+  "223": "매치마다 별도 트랜잭션을 열도록 바꿔 롤백 범위를 해당 매치로 좁혔습니다.",
+  "224": "구현 근거",
+  "225": "SMAXH API PR #1187에서 소셜·티어 정산 스크립트 모두 변경했습니다.",
+  "226": "트랜잭션 범위 비교",
+  "227": "관련 Terraform에 선언된 실행·배포 구조입니다. 매치별 트랜잭션 변경은 이 환경에서 실행되는 애플리케이션 코드에 적용했습니다.",
+  "228": "빌드·배포",
+  "229": "CodePipeline과 CodeBuild로 릴리스 이미지를 빌드하고 ECR에 저장합니다. API 배포는 CodeDeploy에 연결돼 있습니다.",
+  "230": "API 실행 환경",
+  "231": "로드밸런서가 요청을 ECS API 서비스로 전달합니다.",
+  "232": "스케줄러 실행 환경",
+  "233": "예약 작업은 별도의 ECS 서비스와 태스크 정의로 구성돼 있습니다.",
+  "234": "배포 구조",
+  "235": "SMAXH 프로젝트로 돌아가기",
+  "236": "정산 실패 범위를 매치 단위로 제한",
+  "237": "소셜·티어 매칭 정산 잡에서 전체 처리 대상을 묶던 트랜잭션을 매치별 트랜잭션으로 분리했습니다.",
+  "238": "작업 생성",
+  "239": "API가 JournalTask를 기록하고 작업 식별자를 반환합니다.",
+  "240": "백그라운드 처리",
+  "241": "애플리케이션의 백그라운드 스레드에서 AI 분석과 삽화 생성을 실행하고 처리 상태나 실패를 기록합니다.",
+  "242": "결과 조회",
+  "243": "앱이 작업 상태를 조회합니다. 완료된 작업은 저장된 일기 항목과 연결됩니다.",
+  "244": "요청과 결과 흐름",
+  "245": "User · 사용자",
+  "246": "사용자 한 명이 여러 생성 작업과 일기를 소유합니다.",
+  "247": "JournalTask · 생성 작업",
+  "248": "고유 UUID, 소유 사용자, 상태, 완료 후 연결되는 일기를 관리합니다. 상태는 대기·처리 중·완료·실패입니다.",
+  "249": "JournalEntry · 일기",
+  "250": "일기와 생성 결과를 저장합니다. 사용자별 날짜 조회에 쓰이는 사용자·생성 시각 인덱스가 있습니다.",
+  "251": "데이터 모델 요약",
+  "252": "2026년 4월 폴링 전환 커밋에서 JournalTask 마이그레이션을 추가하고 제출과 상태 조회를 분리했습니다. 위 구조는 운영 데이터 없이 앱의 처리 흐름을 요약한 것입니다.",
+  "253": "구현 근거",
+  "254": "Re:feel 프로젝트로 돌아가기",
+  "255": "일기 제출과 AI 결과 조회 분리",
+  "256": "일기 분석과 삽화 생성에는 시간이 걸립니다. 제출 요청과 생성 작업을 분리하고, 앱에서 진행 상태와 완료된 결과를 조회할 수 있도록 작업을 DB에 기록했습니다.",
+  "257": "영상 분석 재실행 준비, 약 60분에서 5분 이내로",
+  "258": "서버에서 직접 실행하던 작업을 운영팀 웹 콘솔로 옮긴 과정입니다.",
+  "259": "일기 제출과 AI 생성 결과 조회 분리",
+  "260": "요청 흐름, 상태 처리, 작업 테이블 구조를 살펴봅니다.",
+  "261": "복합 결제 환불 규칙 통합",
+  "262": "예시 금액으로 카드·포인트·잔액 배분을 따라갑니다.",
+  "263": "정산 롤백 범위를 매치 한 건으로 제한",
+  "264": "트랜잭션 범위의 전후 변화와 ECS 배포 구조를 확인합니다.",
+  "265": "실무 문제 해결 사례",
+  "266": "폴링 전환과 데이터 모델 사례 보기",
+  "267": "Re:feel 공식 웹사이트",
+  "268": "복합 결제 환불",
+  "269": "정산 트랜잭션과 배포",
+  "0": "지인",
+  "3": "소개",
+  "8": "소프트웨어 엔지니어 · 한국어·영어",
+  "9": "지인",
+  "10": "사용자 피드백으로 AI 일기 앱을 개선하고, 운영팀이 반복 작업을 직접 처리할 수 있도록 웹 도구를 만들었습니다.",
+  "12": "대표 프로젝트",
+  "14": "약 2개월 만에 iOS와 Android에 출시했습니다. Firebase 이용 데이터와 사용자 피드백을 다음 업데이트에 반영했습니다.",
+  "15": "제품 개발 사례 보기",
+  "17": "영상 분석 재실행 준비 시간을 약 1시간에서 5분 이내로 줄였습니다.",
+  "18": "운영 개선 사례 보기",
+  "20": "결제·정산 흐름을 구현하고, 은행 계좌 출금 연동을 개발해 배포했습니다.",
+  "21": "결제 처리 사례 보기",
+  "22": "기술 스택",
+  "23": "백엔드·데이터",
+  "25": "앱 개발·AI",
+  "27": "클라우드·운영",
+  "29": "경력 타임라인",
+  "30": "2025.04 – 현재",
+  "32": " · 백엔드 개발자",
+  "33": "2024.06 – 2025.03",
+  "35": " · 소프트웨어 엔지니어",
+  "36": "2024 – 현재",
+  "38": " · 재직 중 병행한 개인 프로젝트",
+  "39": "2023.04 – 2024.06",
+  "41": " · 백엔드 개발자",
+  "42": "2021.02 – 2023.04",
+  "44": " · 소프트웨어 개발 엔지니어",
+  "45": "2020.05",
+  "47": " · 컴퓨터과학 학사, 수학 부전공",
+  "48": "개인 프로젝트 · 제품 개발과 사용자 피드백",
+  "50": "일기를 쓰면 AI가 감정을 분석하고 삽화를 만들어주는 앱입니다. 제품을 공동 기획하고 모바일 앱과 백엔드 개발, AWS 배포를 맡았습니다.",
+  "51": "App Store에서 보기",
+  "52": "시스템 구조",
+  "53": "출시 후 개선",
+  "54": "약 2개월",
+  "55": "개발부터 iOS와 Android 출시까지",
+  "56": "약 10명 → 100명 이상",
+  "57": "국내 사용자 중심으로 방향을 바꾼 뒤 제품 개선과 SNS 홍보를 병행한 몇 주간의 누적 가입자 변화",
+  "58": "출시부터 제품 개선까지",
+  "59": "앱 개발과 출시",
+  "60": "React와 Capacitor로 두 플랫폼을 지원하고, Django REST Framework와 MySQL로 백엔드를 구성했습니다. Terraform과 Docker로 AWS에 배포했습니다.",
+  "61": "이용 데이터와 피드백 확인",
+  "62": "글로벌 출시 후 초기 유입이 적어 Firebase에서 설치·이용·화면 이탈 데이터를 살펴보고 사용자 피드백을 직접 받았습니다.",
+  "63": "제품 방향 조정과 배포",
+  "64": "국내 사용자를 중심으로 제품 방향을 조정하고, 피드백을 반영한 업데이트와 SNS 홍보를 병행했습니다.",
+  "65": "시스템 구조",
+  "66": "모바일 앱은 일기 작성과 결과 표시를 담당합니다. Django 백엔드는 AI 생성 기능, 스토어 결제 검증, 기능 권한을 연결합니다.",
+  "67": "모바일 앱",
+  "68": "React와 Capacitor로 iOS·Android 지원",
+  "69": "백엔드",
+  "70": "Django REST Framework·MySQL, Docker·Terraform으로 AWS 배포",
+  "71": "외부 서비스",
+  "72": "Gemini로 분석과 삽화를 생성하고, Apple·Google로 구매를 검증합니다. Firebase로 사용 데이터를 확인합니다.",
+  "73": "앱은 Django API를 호출합니다. 백엔드는 AI 생성과 스토어 검증을 처리하고, Firebase 이용 데이터는 제품 개선에 활용합니다.",
+  "74": "일기 처리 흐름",
+  "75": "사용자가 앱에서 일기를 작성하고 제출합니다.",
+  "76": "백엔드에서 일기 내용을 Gemini 분석과 삽화 생성에 연결합니다.",
+  "77": "앱이 생성 상태를 확인하고 완료된 결과를 비동기로 조회합니다.",
+  "78": "인앱 결제와 기능 권한",
+  "79": "사용자가 Apple 또는 Google 스토어를 통해 구매합니다.",
+  "80": "백엔드가 해당 스토어를 통해 구매를 검증합니다.",
+  "81": "검증 결과에 따른 이용 권한으로 기능 접근 여부를 판단합니다.",
+  "82": "구현 방식과 선택 이유",
+  "83": "두 플랫폼에서 앱 코드 공유",
+  "84": "React와 Capacitor로 앱 구현을 공유하고, 스토어별 구매 검증은 백엔드에서 처리했습니다.",
+  "85": "일기 제출과 결과 조회 분리",
+  "86": "AI 생성에 걸리는 시간을 고려해 제출 이후 앱에서 진행 상태와 결과를 비동기로 조회하도록 구성했습니다.",
+  "87": "구매 검증을 서버에서 처리",
+  "88": "스토어별 검증 로직을 이용 권한과 연결해, 검증된 구매 상태를 바탕으로 기능 접근을 허용하도록 구현했습니다.",
+  "89": "출시 후 실제로 반영한 변경",
+  "90": "아래 변경 사항은 iOS 버전 기록에서 확인할 수 있습니다. 제품 방향을 조정할 때는 설치·이용·화면 이탈 데이터와 사용자 피드백을 함께 살펴봤습니다.",
+  "91": "결제 검증과 구매 복원",
+  "92": "v1.2.1에서 결제에 성공해도 앱에 미완료로 표시되는 문제를 수정했습니다. 같은 버전에서 구매 복원과 결제 검증 안정성도 개선했습니다.",
+  "93": "계정과 일기 관리",
+  "94": "Apple 로그인을 추가했습니다.",
+  "95": "일기 삭제 기능을 추가했습니다.",
+  "96": "일기 작성 경험",
+  "97": "iOS 키보드 동작과 화면 배치를 개선했습니다.",
+  "98": "일기와 캘린더 사이의 화면 전환을 개선했습니다.",
+  "99": "App Store 버전 기록",
+  "100": "Playtag · 소프트웨어 엔지니어",
+  "101": "영상 분석 운영 도구",
+  "102": "운영팀이 실패한 영상 분석을 재실행하고 사이트 설정을 바꿀 수 있도록 기존 작업을 웹 화면으로 옮겼습니다.",
+  "103": "약 1시간 → 5분 이내",
+  "104": "영상 분석 재실행 준비 시간",
+  "105": "운영팀 직접 처리",
+  "106": "사이트와 영상 수집 일정 설정",
+  "107": "운영 흐름의 변화",
+  "108": "서버에서 수동 준비",
+  "109": "재실행하려면 서버에 접속해 코드를 직접 실행해야 했습니다. 사이트 설정 변경에도 개발자 작업이 필요할 수 있었습니다.",
+  "110": "운영 콘솔 개발",
+  "111": "Flask로 재실행 대상 선택과 수집 일정 변경 기능을 만들고, 서버 전송 이벤트로 사이트 설정 진행 상태를 표시했습니다.",
+  "112": "장애 확인",
+  "113": "처리 단계별로 CloudWatch 구조화 로그와 Slack 알림을 추가했습니다.",
+  "114": "재실행 준비 시간 비교",
+  "115": "수동 준비",
+  "116": "약 60분",
+  "117": "운영 콘솔",
+  "118": "5분 이내",
+  "119": "도입 전 준비 시간의 근삿값과 도입 후 준비 시간의 상한을 비교했습니다.",
+  "120": "운영 지표 파이프라인",
+  "121": "내보내기",
+  "122": "DynamoDB의 운영 기록을 S3로 내보냈습니다.",
+  "123": "조회",
+  "124": "Glue와 Athena로 내보낸 데이터를 조회할 수 있게 구성했습니다.",
+  "125": "보고",
+  "126": "QuickSight에서 영상 처리 지표를 확인할 수 있게 했습니다.",
+  "127": "SMAXH · 백엔드 개발자",
+  "128": "결제부터 정산까지",
+  "129": "테니스 플랫폼에서 결제·환불·정산·출금 백엔드를 개발하고 운영했습니다.",
+  "130": "서비스 정책 구현과 배포",
+  "131": "정산 대상 판단",
+  "132": "결제 상태, 정산 보류, 기존 정산 내역을 Django 스케줄 작업의 조건으로 구현했습니다.",
+  "133": "복합 결제 환불 처리",
+  "134": "환불 배분 계산을 공통 로직으로 통합하고 카드·포인트·잔액을 함께 쓴 조합을 회귀 테스트에 추가했습니다.",
+  "135": "은행 출금 배포",
+  "136": "계좌 등록과 잔액 차감부터 이체 내역까지 출금 API를 개발하고 인프라 설정과 배포를 맡았습니다.",
+  "137": "해외 출시 검증",
+  "138": "미국과 호주 출시를 검증하면서 서버와 코트의 시간대가 달라 잘못된 날짜가 표시되는 문제를 발견했습니다. 코트 현지 시간대로 일정 처리 방식을 바꾸고 출시 전에 검증했습니다.",
+  "139": "이전 경력",
+  "141": "Artue.io · 미디어 처리와 API 이전",
+  "142": "업로드 파일 처리",
+  "143": "S3와 Lambda로 업로드 후 WebP 이미지와 여러 해상도의 영상을 생성했습니다.",
+  "144": "이벤트 처리 제어",
+  "145": "변환 결과 파일에서 발생하는 이벤트를 제외해 중복 변환을 막았습니다.",
+  "146": "단계별 API 이전",
+  "147": "v2와 v3 API를 병행 운영하고 검증 항목을 추가해 프론트엔드가 기능별로 이전할 수 있게 했습니다.",
+  "148": "Viewee · 데이터 검수 자동화",
+  "149": "수동 이미지 검수",
+  "150": "이미지 라벨은 사람이 직접 검수했습니다.",
+  "151": "검수 조건 구현",
+  "152": "바운딩 박스와 OCR을 교차 확인하고 텍스트 유사도를 비교하는 검수 로직을 구현했습니다.",
+  "153": "정기 실행",
+  "154": "Airflow에서 검수 작업을 주기적으로 실행하도록 구성했습니다."
+}
+const extras = {style:'스타일',editorial:'에디토리얼',technical:'테크니컬',document:'경력기술서',footer:'지인 · 개발 포트폴리오',email:'이메일'}
+const translations = [...document.querySelectorAll('[data-ko], [data-extra]')].map(element => ({
+  element,
+  en: element.textContent,
+  ko: element.dataset.ko ? korean[element.dataset.ko] : extras[element.dataset.extra]
+}))
+const languagePicker = document.getElementById('language-picker')
+const stylePicker = document.getElementById('style-picker')
+const params = new URLSearchParams(location.search)
+function setPreference(picker, key, value) {
+  const buttons = [...picker.querySelectorAll('button')]
+  const selected = buttons.find(button => button.value === value) || buttons[0]
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected))
+  if (key === 'lang') {
+    document.documentElement.lang = selected.value
+    document.title = selected.value === 'ko' ? '지인 | 개발 포트폴리오' : 'IN JI | Engineering Portfolio'
+    for (const item of translations) item.element.textContent = item[selected.value]
+  } else {
+    document.documentElement.dataset.style = selected.value
+  }
+  return selected.value
+}
+for (const [picker, key] of [[languagePicker, 'lang'], [stylePicker, 'style']]) {
+  setPreference(picker, key, params.get(key))
+  picker.addEventListener('click', event => {
+    const button = event.target.closest('button')
+    if (!button) return
+    params.set(key, setPreference(picker, key, button.value))
+    if (key === 'lang') showSection()
+    try {
+      history.replaceState(null, '', '?' + params.toString() + location.hash)
+    } catch {
+      // Some embedded previews disallow URL updates.
+    }
+  })
+}
+
+const panels = [...document.querySelectorAll('.panel')]
+const links = [...document.querySelectorAll('.primary-nav a')]
+const jump = document.getElementById('case-jump')
+function updateJumpMenu(active, target) {
+  jump.replaceChildren()
+  jump.hidden = ['overview', 'resume-ko', 'refeel'].includes(active.id)
+  if (jump.hidden) return
+  const label = document.createElement('strong')
+  label.textContent = document.documentElement.lang === 'ko' ? '이 페이지에서' : 'On this page'
+  jump.append(label)
+  for (const section of active.querySelectorAll(':scope > section[id]')) {
+    const heading = section.querySelector('h2')
+    if (!heading) continue
+    const link = document.createElement('a')
+    link.href = '#' + section.id
+    link.textContent = heading.textContent
+    if (section === target) link.setAttribute('aria-current', 'location')
+    jump.append(link)
+  }
+  if (jump.children.length === 1) jump.hidden = true
+}
+function showSection() {
+  const target = document.getElementById(location.hash.slice(1))
+  const active = target?.closest('.panel') || panels[0]
+  for (const panel of panels) panel.hidden = panel !== active
+  updateJumpMenu(active, target)
+  const sectionId = active.id.startsWith('smaxh-') ? 'smaxh' : active.id.startsWith('refeel-') ? 'refeel' : active.id
+  for (const link of links) {
+    if (link.hash === '#' + (target?.id === 'work' || target?.id === 'career' ? target.id : sectionId)) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  }
+  if (target && target !== active) target.scrollIntoView()
+  else window.scrollTo(0, 0)
+}
+window.addEventListener('hashchange', showSection)
+showSection()
+</script>
+</body>
+</html>
