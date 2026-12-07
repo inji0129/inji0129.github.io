@@ -42,28 +42,7 @@ section.block{padding:32px 0;border-top:1px solid var(--line)}.cards,.skills,.fl
 .release-grid p{color:var(--muted)}
 @media(min-width:691px){.release-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.view-controls{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px}
-.view-controls fieldset{min-width:0;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
-.view-controls legend{font-size:.875rem;color:var(--muted);padding:0;margin-bottom:4px}
-.view-controls button{font:inherit;color:var(--ink);padding:4px 10px;border:1px solid var(--line);border-radius:5px;background:var(--paper);cursor:pointer}
-.view-controls button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.view-controls button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:-.055em;line-height:1.2}
-[data-style=technical]{color-scheme:dark;--ink:#e1eef6;--muted:#aabecb;--line:#365163;--paper:#10202a;--accent:#8ee2c9}
-[data-style=technical] h1,[data-style=technical] h2{font-family:system-ui,sans-serif;font-weight:700}
-[data-style=technical] :is(.diagram,.portrait){background:#142b39}
-[data-style=technical] :is(.card,.flow li,.metrics>div,.diagram li,.lanes>div){background:#1b3544}
-[data-style=technical] nav a[aria-current]{color:var(--paper)}
-[data-style=technical] .korean-resume :is(.labels span,.skill-items span){background:#1b3544}
-[data-style=document]{--ink:#182c47;--muted:#41536a;--line:#cbd5e0;--paper:#fff;--accent:#255a89}
-[data-style=document] .wrap{max-width:820px}
-[data-style=document] h1,[data-style=document] h2{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:-.04em}
-[data-style=document] h1{font-size:clamp(2.4rem,5vw,4rem)}
-[data-style=document] h2{font-size:clamp(1.55rem,4vw,2.15rem)}
-[data-style=document] :is(.cards,.flow,.skills){grid-template-columns:1fr}
-[data-style=document] :is(.card,.flow li){border-width:0 0 1px;border-radius:0;padding:12px 0}
-[data-style=document] :is(.diagram,.portrait){background:#eef3f9}
-@media print{.view-controls{display:none}}
 
 .case-index{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .case-index article{padding:18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:7px;background:var(--paper)}
@@ -72,8 +51,6 @@ html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:6
 .engineering-case .flow{margin-bottom:0}
 .engineering-case .case-head>a{display:inline-block;margin-bottom:10px}
 .engineering-case .case-head h1{max-width:17ch}
-[data-style=document] .case-index{grid-template-columns:1fr;gap:0}
-[data-style=document] .case-index article{border-width:0 0 1px;border-radius:0;padding-inline:0}
 @media(max-width:690px){.case-index{grid-template-columns:1fr}}
 
 .case-intro{margin-bottom:18px}
@@ -84,27 +61,49 @@ html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:6
 .case-jump a{padding:3px 8px;border-radius:4px}
 .case-jump a[aria-current]{background:var(--ink);color:var(--paper)}
 @media print{.case-jump{display:none}}
+
+:root{--paper:#f8faf7;--line:#d7e1d9}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:8px}.brand-divider{color:var(--muted);font-weight:400}
+.header-actions{align-items:center;gap:14px;font-size:.875rem}
+#language-picker{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;margin:0;padding:2px;gap:2px}
+#language-picker button{font:inherit;color:var(--accent);background:transparent;border:0;cursor:pointer;padding:4px 8px;border-radius:4px}
+#language-picker button[aria-pressed=true]{background:#deebe1;color:var(--ink);font-weight:700}
+#language-picker button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary-nav{margin:12px 0 0;border-bottom:1px solid var(--line);gap:22px}
+.primary-nav a,.primary-nav a[aria-current]{padding:9px 1px;background:transparent;color:var(--ink);border:0;border-radius:0;border-bottom:2px solid transparent}
+.primary-nav a[aria-current]{border-bottom-color:var(--accent);font-weight:700}
+.case-trail{padding:18px 0 0;display:flex;align-items:center;gap:9px;font-size:.875rem;color:var(--muted)}
+.case-trail[hidden]{display:none}
+.case-jump{margin-top:12px;margin-bottom:0}
+.hero{grid-template-columns:1fr;padding:32px 0 24px;max-width:760px}
+.hero h1{font-size:clamp(3rem,7vw,5rem);margin:6px 0 10px}
+.panel :is(h1,h2):focus{outline:none}
+@media(max-width:520px){.top .wrap{flex-wrap:wrap;gap:8px;padding:12px 0}.header-actions{gap:10px}.primary-nav{gap:18px}.hero{padding-top:24px}}
+@media print{.case-trail{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="#overview"><span data-ko="0">IN JI</span></a><div class="links"><a href="../en/index.html">English résumé</a><a href="#resume-ko">한국어 이력서</a></div></div></header>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#overview"><span data-ko="0">IN JI</span><span class="brand-divider" aria-hidden="true">/</span><span data-extra="portfolio">Portfolio</span></a>
+    <div class="links header-actions">
+      <a id="resume-link" href="../en/"><span data-extra="resume">Back to résumé</span></a>
+      <fieldset id="language-picker">
+        <legend class="visually-hidden">Language / 언어</legend>
+        <button type="button" value="ko" aria-pressed="false">한국어</button>
+        <button type="button" value="en" aria-pressed="true">EN</button>
+      </fieldset>
+    </div>
+  </div>
+</header>
 <main class="wrap">
-<div class="view-controls">
-  <fieldset id="language-picker"><legend>Language / 언어</legend><button type="button" value="en" aria-pressed="true">English</button><button type="button" value="ko" aria-pressed="false">한국어</button></fieldset>
-  <fieldset id="style-picker"><legend data-extra="style">Layout</legend><button type="button" value="editorial" aria-pressed="true" data-extra="editorial">Editorial</button><button type="button" value="technical" aria-pressed="false" data-extra="technical">Technical</button><button type="button" value="document" aria-pressed="false" data-extra="document">Document</button></fieldset>
-</div>
-<nav aria-label="Portfolio sections" class="primary-nav">
-<a href="#overview"><span data-ko="3">Overview</span></a><a href="#work"><span data-ko="400">Case studies</span></a><a href="#career"><span data-ko="401">Experience</span></a><a href="#refeel">Re:feel</a><a href="#playtag">Playtag</a><a href="#smaxh">SMAXH</a><a href="#earlier">Artue.io &amp; Viewee</a>
-</nav>
+<nav aria-label="Portfolio sections" class="primary-nav"><a href="#overview"><span data-ko="3">Overview</span></a><a href="#work"><span data-ko="400">Case studies</span></a><a href="#career"><span data-ko="401">Experience</span></a></nav>
+<div id="case-trail" class="case-trail" hidden><a href="#work" data-extra="allCases">All case studies</a><span aria-hidden="true">/</span><span id="case-parent"></span></div>
 <nav class="case-jump" id="case-jump" aria-label="On this page" hidden></nav>
 <article class="panel" id="overview">
-<header class="hero"><div><p class="meta"><span data-ko="8">Software Engineer · Korean &amp; English</span></p><h1><span data-ko="9">IN JI</span></h1><p class="intro"><span data-ko="10">I build software around how people work, from an AI journaling app improved through user feedback to operations tools that let teams run their own workflows.</span></p></div><div class="portrait" aria-hidden="true">IJ</div></header>
+<header class="hero"><div><p class="meta"><span data-ko="8">Software Engineer · Korean &amp; English</span></p><h1><span data-ko="9">IN JI</span></h1><p class="intro"><span data-ko="10">I build software around how people work, from an AI journaling app improved through user feedback to operations tools that let teams run their own workflows.</span></p></div></header>
 <section class="block" id="work"><h2><span data-ko="265">Engineering case studies</span></h2><p class="note case-intro"><span data-ko="402">Open a case to see the original workflow, the change I made, and how I checked it.</span></p><div class="case-index"><article><p class="meta">Playtag</p><h3><a href="#playtag"><span data-ko="257">Reduce video rerun prep from ~60 min to ≤5 min</span></a></h3><p><span data-ko="258">See the move from server access to a self-service console.</span></p></article><article><p class="meta">Re:feel</p><h3><a href="#refeel-polling"><span data-ko="259">Separate journal submission from AI generation</span></a></h3><p><span data-ko="260">Explore the request flow and task schema.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-refund"><span data-ko="261">Make mixed-payment refunds consistent</span></a></h3><p><span data-ko="262">Follow a sample refund through card, points, and wallet.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-settlement"><span data-ko="263">Limit settlement rollback to one match</span></a></h3><p><span data-ko="264">Compare transaction boundaries and see the ECS deployment topology.</span></p></article></div></section>
-<section class="block"><h2><span data-ko="12">Selected projects</span></h2><div class="cards">
-<article class="card"><h3>Re:feel</h3><p><span data-ko="14">Shipped on iOS and Android in about two months. Used Firebase data and user feedback to guide the next release cycle.</span></p><a href="#refeel"><span data-ko="15">See product decisions</span></a></article>
-<article class="card"><h3>Playtag</h3><p><span data-ko="17">Cut preparation for video analysis reruns from about an hour to five minutes or less.</span></p><a href="#playtag"><span data-ko="18">See the operations workflow</span></a></article>
-<article class="card"><h3>SMAXH</h3><p><span data-ko="20">Built payment and settlement workflows and owned a bank withdrawal integration through deployment.</span></p><a href="#smaxh"><span data-ko="21">See the payment workflow</span></a></article>
-</div></section>
 <section class="block"><h2><span data-ko="22">Technical skills</span></h2><div class="skills"><div><h3><span data-ko="23">Backend &amp; data</span></h3><p>Python, TypeScript, Kotlin, SQL, Django/DRF, Flask, NestJS, Spring Boot, MySQL, PostgreSQL, DynamoDB</p></div><div><h3><span data-ko="25">App development &amp; AI</span></h3><p>React, Capacitor, Gemini, Firebase Analytics</p></div><div><h3><span data-ko="27">Cloud &amp; operations</span></h3><p>AWS, Terraform, Docker, CloudWatch, S3, Glue, Athena, QuickSight</p></div></div></section>
 <section class="block" id="career"><h2><span data-ko="29">Career timeline</span></h2><ol class="timeline">
 <li><span class="meta"><span data-ko="30">Apr 2025 – Present</span></span><div><a href="#smaxh"><strong>SMAXH</strong></a><span data-ko="32"> · Backend Developer</span></div></li>
@@ -410,42 +409,39 @@ const korean = {
   "153": "정기 실행",
   "154": "Airflow에서 검수 작업을 주기적으로 실행하도록 구성했습니다."
 }
-const extras = {style:'스타일',editorial:'에디토리얼',technical:'테크니컬',document:'경력기술서',footer:'지인 · 개발 포트폴리오',email:'이메일'}
+const extras = {portfolio:'포트폴리오',resume:'이력서로 돌아가기',allCases:'전체 실무 사례',footer:'지인 · 개발 포트폴리오',email:'이메일'}
 const translations = [...document.querySelectorAll('[data-ko], [data-extra]')].map(element => ({
   element,
   en: element.textContent,
   ko: element.dataset.ko ? korean[element.dataset.ko] : extras[element.dataset.extra]
 }))
 const languagePicker = document.getElementById('language-picker')
-const stylePicker = document.getElementById('style-picker')
 const params = new URLSearchParams(location.search)
-function setPreference(picker, key, value) {
-  const buttons = [...picker.querySelectorAll('button')]
-  const selected = buttons.find(button => button.value === value) || buttons[0]
-  for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected))
-  if (key === 'lang') {
-    document.documentElement.lang = selected.value
-    document.title = selected.value === 'ko' ? '지인 | 개발 포트폴리오' : 'IN JI | Engineering Portfolio'
-    for (const item of translations) item.element.textContent = item[selected.value]
-  } else {
-    document.documentElement.dataset.style = selected.value
+const resumeLink = document.getElementById('resume-link')
+const languageButtons = [...languagePicker.querySelectorAll('button')]
+function setLanguage(lang) {
+  document.documentElement.lang = lang
+  document.title = lang === 'ko' ? '지인 | 개발 포트폴리오' : 'IN JI | Engineering Portfolio'
+  for (const item of translations) item.element.textContent = item[lang]
+  for (const button of languageButtons) button.setAttribute('aria-pressed', String(button.value === lang))
+  resumeLink.href = lang === 'en' ? '../en/index.html' : location.protocol === 'file:' ? '#resume-ko' : '../'
+}
+const explicitLanguage = params.get('lang')
+const fromEnglishResume = document.referrer.startsWith(location.origin + '/en/')
+setLanguage(explicitLanguage === 'en' || (explicitLanguage !== 'ko' && fromEnglishResume) ? 'en' : 'ko')
+languagePicker.addEventListener('click', event => {
+  const button = event.target.closest('button')
+  if (!button) return
+  setLanguage(button.value)
+  params.set('lang', button.value)
+  params.delete('style')
+  try {
+    history.replaceState(null, '', '?' + params.toString() + location.hash)
+  } catch {
+    // Embedded previews may disallow URL updates.
   }
-  return selected.value
-}
-for (const [picker, key] of [[languagePicker, 'lang'], [stylePicker, 'style']]) {
-  setPreference(picker, key, params.get(key))
-  picker.addEventListener('click', event => {
-    const button = event.target.closest('button')
-    if (!button) return
-    params.set(key, setPreference(picker, key, button.value))
-    if (key === 'lang') showSection()
-    try {
-      history.replaceState(null, '', '?' + params.toString() + location.hash)
-    } catch {
-      // Some embedded previews disallow URL updates.
-    }
-  })
-}
+  showSection({scroll:false})
+})
 
 const panels = [...document.querySelectorAll('.panel')]
 const links = [...document.querySelectorAll('.primary-nav a')]
@@ -468,20 +464,39 @@ function updateJumpMenu(active, target) {
   }
   if (jump.children.length === 1) jump.hidden = true
 }
-function showSection() {
+const trail = document.getElementById('case-trail')
+const caseParent = document.getElementById('case-parent')
+let previousPanel
+function showSection({scroll = true, focus = false} = {}) {
   const target = document.getElementById(location.hash.slice(1))
   const active = target?.closest('.panel') || panels[0]
   for (const panel of panels) panel.hidden = panel !== active
   updateJumpMenu(active, target)
-  const sectionId = active.id.startsWith('smaxh-') ? 'smaxh' : active.id.startsWith('refeel-') ? 'refeel' : active.id
+  const isCase = !['overview', 'resume-ko'].includes(active.id)
+  trail.hidden = !isCase
+  if (isCase) {
+    const company = active.id.startsWith('smaxh') ? 'SMAXH' : active.id.startsWith('refeel') ? 'Re:feel' : active.id === 'playtag' ? 'Playtag' : 'Artue.io / Viewee'
+    caseParent.textContent = company
+  }
   for (const link of links) {
-    if (link.hash === '#' + (target?.id === 'work' || target?.id === 'career' ? target.id : sectionId)) link.setAttribute('aria-current', 'page')
+    if (link.hash === '#' + (isCase ? 'work' : target?.id === 'work' || target?.id === 'career' ? target.id : 'overview')) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
   }
-  if (target && target !== active) target.scrollIntoView()
-  else window.scrollTo(0, 0)
+  const destination = target && target !== active ? target : active
+  if (scroll) {
+    if (destination !== active) destination.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }
+  if (focus && (previousPanel !== active || destination !== active)) {
+    const heading = destination.querySelector('h1,h2')
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus({preventScroll:true})
+    }
+  }
+  previousPanel = active
 }
-window.addEventListener('hashchange', showSection)
+window.addEventListener('hashchange', () => showSection({focus:true}))
 showSection()
 </script>
 </body>
