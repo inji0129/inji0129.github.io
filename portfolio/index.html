@@ -81,6 +81,22 @@ html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:6
 .panel :is(h1,h2):focus{outline:none}
 @media(max-width:520px){.top .wrap{flex-wrap:wrap;gap:8px;padding:12px 0}.header-actions{gap:10px}.primary-nav{gap:18px}.hero{padding-top:24px}}
 @media print{.case-trail{display:none}}
+
+.case-index article{padding:20px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.case-index h3{margin:4px 0 12px;font-size:1.2rem}
+.case-index .case-result{display:block;width:fit-content;padding:5px 10px;margin:0 0 9px;background:#e0eee4;color:#173d2e;border-radius:5px;font-weight:750}
+.impact-figure{margin:0 0 26px;padding:20px;background:#edf4ed;border:1px solid var(--line);border-radius:12px}
+.impact-figure h2{font-size:clamp(1.2rem,3vw,1.65rem);margin:0 0 16px}
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.impact-column{padding:14px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.impact-column.after{border-color:#70a28a}
+.impact-column h3{font-size:1rem;margin:0 0 10px}
+.impact-column ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.impact-column li{border-left:3px solid #ccd9ce;padding:4px 8px;color:var(--ink)}
+.impact-column li.risk{border-left-color:#a3533c;background:#fff0e9;color:#672d1b}
+.impact-column li.ok{border-left-color:#3e8562;background:#e5f2e8;color:#153e2a}
+.impact-figure figcaption{margin-top:12px;color:var(--muted);font-size:.9rem}
+@media(max-width:590px){.impact-grid{grid-template-columns:1fr}.impact-figure{padding:14px}}
 </style>
 </head>
 <body>
@@ -103,7 +119,7 @@ html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:6
 <nav class="case-jump" id="case-jump" aria-label="On this page" hidden></nav>
 <article class="panel" id="overview">
 <header class="hero"><div><p class="meta"><span data-ko="8">Software Engineer · Korean &amp; English</span></p><h1><span data-ko="9">IN JI</span></h1><p class="intro"><span data-ko="10">I build software around how people work, from an AI journaling app improved through user feedback to operations tools that let teams run their own workflows.</span></p></div></header>
-<section class="block" id="work"><h2><span data-ko="265">Engineering case studies</span></h2><p class="note case-intro"><span data-ko="402">Open a case to see the original workflow, the change I made, and how I checked it.</span></p><div class="case-index"><article><p class="meta">Playtag</p><h3><a href="#playtag"><span data-ko="257">Reduce video rerun prep from ~60 min to ≤5 min</span></a></h3><p><span data-ko="258">See the move from server access to a self-service console.</span></p></article><article><p class="meta">Re:feel</p><h3><a href="#refeel-polling"><span data-ko="259">Separate journal submission from AI generation</span></a></h3><p><span data-ko="260">Explore the request flow and task schema.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-refund"><span data-ko="261">Make mixed-payment refunds consistent</span></a></h3><p><span data-ko="262">Follow a sample refund through card, points, and wallet.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-settlement"><span data-ko="263">Limit settlement rollback to one match</span></a></h3><p><span data-ko="264">Compare transaction boundaries and see the ECS deployment topology.</span></p></article></div></section>
+<section class="block" id="work"><h2><span data-ko="265">Engineering case studies</span></h2><p class="note case-intro"><span data-ko="402">Open a case to see the original workflow, the change I made, and how I checked it.</span></p><div class="case-index"><article><p class="meta">Playtag</p><h3><a href="#playtag"><span data-ko="500">Give operators control of video reruns</span></a></h3><p class="case-result"><span data-ko="501">~60 min to ≤5 min</span></p><p><span data-ko="502">Replaced server login and manual execution with a request from the operations console.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-refund"><span data-ko="503">Apply one refund policy to matches and lessons</span></a></h3><p class="case-result"><span data-ko="504">Two calculation paths → one shared rule</span></p><p><span data-ko="505">Fixed inconsistent allocation across cards, points, and wallet balances and added regression tests.</span></p></article><article><p class="meta">SMAXH</p><h3><a href="#smaxh-settlement"><span data-ko="506">Keep one failed match from rolling back others</span></a></h3><p class="case-result"><span data-ko="507">Batch rollback → one match at a time</span></p><p><span data-ko="508">Moved the transaction boundary inside the match loop in both settlement jobs.</span></p></article><article><p class="meta">Re:feel</p><h3><a href="#refeel-polling"><span data-ko="509">Let users check journal generation after submitting</span></a></h3><p class="case-result"><span data-ko="510">Wait on submission → check status by task ID</span></p><p><span data-ko="511">Separated journal submission from AI generation and linked completed tasks to saved entries.</span></p></article></div></section>
 <section class="block"><h2><span data-ko="22">Technical skills</span></h2><div class="skills"><div><h3><span data-ko="23">Backend &amp; data</span></h3><p>Python, TypeScript, Kotlin, SQL, Django/DRF, Flask, NestJS, Spring Boot, MySQL, PostgreSQL, DynamoDB</p></div><div><h3><span data-ko="25">App development &amp; AI</span></h3><p>React, Capacitor, Gemini, Firebase Analytics</p></div><div><h3><span data-ko="27">Cloud &amp; operations</span></h3><p>AWS, Terraform, Docker, CloudWatch, S3, Glue, Athena, QuickSight</p></div></div></section>
 <section class="block" id="career"><h2><span data-ko="29">Career timeline</span></h2><ol class="timeline">
 <li><span class="meta"><span data-ko="30">Apr 2025 – Present</span></span><div><a href="#smaxh"><strong>SMAXH</strong></a><span data-ko="32"> · Backend Developer</span></div></li>
@@ -170,9 +186,11 @@ html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:6
 </article>
 <article class="panel engineering-case" id="smaxh-refund">
 <header class="case-head"><a href="#smaxh"><span data-ko="217">Back to SMAXH</span></a><h1><span data-ko="218">One refund rule across two products</span></h1><p class="intro"><span data-ko="219">Partial refunds could be split differently depending on whether the purchase was for a match or a lesson. I consolidated the allocation rule and added regression coverage around the failure cases.</span></p></header>
+<figure class="impact-figure" aria-labelledby="refund-impact"><h2 id="refund-impact"><span data-ko="512">Why the same refund now gives the same result</span></h2><div class="impact-grid"><div class="impact-column before"><h3><span data-ko="513">Before</span></h3><ul><li class=""><span data-ko="514">Match cancellation: its own calculation</span></li><li class=""><span data-ko="515">Lesson cancellation: its own calculation</span></li><li class="risk"><span data-ko="516">Mixed payments could produce inconsistent refund records.</span></li></ul></div><div class="impact-column after"><h3><span data-ko="517">After</span></h3><ul><li class=""><span data-ko="518">Match and lesson cancellations use the shared allocator.</span></li><li class=""><span data-ko="519">Card → points → wallet</span></li><li class="ok"><span data-ko="520">Regression tests cover mixed-payment and settlement-hold cases.</span></li></ul></div></div><figcaption><span data-ko="521">Partial-refund priority: card, then points, then wallet. The amount on each method is capped at what the customer originally used.</span></figcaption></figure>
 <section class="block" id="refund-section-1"><h2><span data-ko="206">Problem and change</span></h2><ol class="flow"><li><h3><span data-ko="200">Before</span></h3><p><span data-ko="201">Match and lesson cancellation paths computed partial refunds separately. Mixed tenders exposed differences in allocation and incorrect refund records.</span></p></li><li><h3><span data-ko="202">Shared calculation</span></h3><p><span data-ko="203">Applied one priority order for partial refunds, capped each payment method at its original contribution, and passed the remaining amount to the next method.</span></p></li><li><h3><span data-ko="204">Verification</span></h3><p><span data-ko="205">Added tests for partial refunds, settlement holds, and a regression where the lesson refund touched the wrong records.</span></p></li></ol></section><section class="block" id="refund-section-2"><h2><span data-ko="214">Example allocation</span></h2><p class="note"><span data-ko="207">Illustrative amounts. A ₩7,000 refund from a payment funded by ₩5,000 card, ₩3,000 points, and ₩2,000 wallet balance.</span></p><ol class="flow"><li><h3><span data-ko="208">Card · ₩5,000</span></h3><p><span data-ko="209">Refund the card contribution first. ₩2,000 remains.</span></p></li><li><h3><span data-ko="210">Points · ₩2,000</span></h3><p><span data-ko="211">Apply the remaining amount to points.</span></p></li><li><h3><span data-ko="212">Wallet · ₩0</span></h3><p><span data-ko="213">The requested refund is fully allocated.</span></p></li></ol></section><section class="block" id="refund-section-3"><h2><span data-ko="216">Implementation evidence</span></h2><p class="note"><span data-ko="215">SMAXH API PR #1351 · July 2026. The merged change includes the shared allocator and regression tests for match and lesson cancellation.</span></p></section></article>
 <article class="panel engineering-case" id="smaxh-settlement">
 <header class="case-head"><a href="#smaxh"><span data-ko="235">Back to SMAXH</span></a><h1><span data-ko="236">Isolating settlement failures</span></h1><p class="intro"><span data-ko="237">I separated the transaction boundaries of the social and tier match settlement jobs so one match has its own database transaction.</span></p></header>
+<figure class="impact-figure" aria-labelledby="settlement-impact"><h2 id="settlement-impact"><span data-ko="522">What happens when match B fails?</span></h2><div class="impact-grid"><div class="impact-column before"><h3><span data-ko="523">Before</span></h3><ul><li class=""><span data-ko="524">Match A: processed in the same transaction</span></li><li class="risk"><span data-ko="525">Match B: fails</span></li><li class="risk"><span data-ko="526">The transaction can roll back match A as well.</span></li></ul></div><div class="impact-column after"><h3><span data-ko="527">After</span></h3><ul><li class="ok"><span data-ko="528">Match A: committed</span></li><li class="risk"><span data-ko="529">Match B: rolled back</span></li><li class="ok"><span data-ko="530">Match C: processing continues</span></li></ul></div></div><figcaption><span data-ko="531">Illustrative sequence based on the transaction boundaries in the settlement job.</span></figcaption></figure>
 <section class="block" id="settlement-section-1"><h2><span data-ko="226">Transaction boundaries</span></h2><ol class="flow"><li><h3><span data-ko="220">Before</span></h3><p><span data-ko="221">A transaction covered multiple matches. A failure could roll back changes for other matches in that transaction.</span></p></li><li><h3><span data-ko="222">After</span></h3><p><span data-ko="223">Each match runs in a separate transaction. A rollback is scoped to that match.</span></p></li><li><h3><span data-ko="224">Code evidence</span></h3><p><span data-ko="225">SMAXH API PR #1187 changed both the social and tier settlement scripts.</span></p></li></ol></section><section class="block" id="settlement-section-2"><h2><span data-ko="234">Deployment topology</span></h2><p class="note"><span data-ko="227">This is the relevant Terraform topology. The settlement change was in application code within this environment.</span></p><ol class="flow"><li><h3><span data-ko="228">Build and release</span></h3><p><span data-ko="229">CodePipeline and CodeBuild build the release image. ECR stores the image, and CodeDeploy is configured for API deployment.</span></p></li><li><h3><span data-ko="230">API runtime</span></h3><p><span data-ko="231">The load balancer routes requests to the ECS API service.</span></p></li><li><h3><span data-ko="232">Scheduler runtime</span></h3><p><span data-ko="233">Terraform defines a separate ECS service and task definition for scheduled jobs.</span></p></li></ol></section></article>
 <article class="panel engineering-case" id="refeel-polling">
 <header class="case-head"><a href="#refeel"><span data-ko="254">Back to Re:feel</span></a><h1><span data-ko="255">Checking progress after submitting a journal</span></h1><p class="intro"><span data-ko="256">Generating a journal reflection and illustration takes time. I moved generation behind a persisted task so the app can show progress and fetch the result after submission.</span></p></header>
@@ -182,6 +200,38 @@ html[lang=ko] h1,html[lang=ko] h2{font-family:system-ui,sans-serif;font-weight:6
 </main>
 <script>
 const korean = {
+  "500": "영상 분석 재실행을 운영팀이 직접 처리",
+  "501": "약 60분 → 5분 이내",
+  "502": "서버에 접속해 코드를 실행하던 작업을 웹 콘솔에서 요청하도록 바꿨습니다.",
+  "503": "매칭·레슨 복합결제에 같은 환불 규칙 적용",
+  "504": "경로별 계산 → 공통 환불 규칙",
+  "505": "카드·포인트·잔액이 섞이면 환불 결과가 달라지던 문제를 공통 로직으로 수정하고 회귀 테스트를 추가했습니다.",
+  "506": "한 매치 정산 실패가 다른 매치에 번지지 않도록 분리",
+  "507": "배치 전체 롤백 → 실패한 매치만 롤백",
+  "508": "소셜·티어 정산 작업에서 트랜잭션을 매치별로 열고, 실패한 건을 처리한 뒤 다음 매치를 계속 처리하도록 했습니다.",
+  "509": "일기를 제출한 뒤 AI 생성 진행 상태를 확인",
+  "510": "제출 요청에서 대기 → 작업 ID로 진행 상태 조회",
+  "511": "일기 제출과 AI 생성을 분리하고, 완료된 작업을 저장된 일기와 연결했습니다.",
+  "512": "같은 환불 요청에 같은 결과가 나오도록",
+  "513": "변경 전",
+  "514": "매칭 취소 경로에서 별도 계산",
+  "515": "레슨 취소 경로에서 별도 계산",
+  "516": "복합 결제에서 환불 금액이나 이력이 달라질 수 있었습니다.",
+  "517": "변경 후",
+  "518": "매칭·레슨 취소가 공통 계산 로직을 호출합니다.",
+  "519": "카드 → 포인트 → 잔액",
+  "520": "복합 결제와 정산 보류 케이스를 회귀 테스트로 검증했습니다.",
+  "521": "부분 환불은 카드 → 포인트 → 잔액 순으로 배분하며, 각 수단의 실제 사용액을 넘지 않습니다.",
+  "522": "매치 B의 정산이 실패하면?",
+  "523": "변경 전",
+  "524": "매치 A · 같은 트랜잭션 안에서 처리",
+  "525": "매치 B · 처리 실패",
+  "526": "같은 트랜잭션에 있던 매치 A도 롤백될 수 있습니다.",
+  "527": "변경 후",
+  "528": "매치 A · 커밋 완료",
+  "529": "매치 B · 해당 트랜잭션만 롤백",
+  "530": "매치 C · 다음 처리 계속",
+  "531": "정산 작업의 트랜잭션 범위를 바탕으로 만든 동작 예시입니다.",
   "400": "실무 사례",
   "401": "경력",
   "402": "각 사례에서 변경 전 업무 흐름, 제가 바꾼 부분, 확인한 근거를 볼 수 있습니다.",
