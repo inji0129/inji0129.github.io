@@ -58,6 +58,7 @@
   ],
   "intro": [
     "**I enjoy simplifying repetitive work and improving the systems behind running services.** When building a feature, I consider how people will use it and what it will take to operate it day to day.",
+    "I’ve worked with JavaScript and TypeScript and built a token transaction API with NestJS. At Playtag, I picked up Kotlin and Spring Boot on the job and delivered a student management API in my first week using the stack.",
     "When operations staff had to ask developers or connect to servers for routine tasks, I built internal web tools they could use themselves. I enjoyed **changing how work gets done through software**, and began looking for ways to remove manual steps elsewhere.",
     "Expanding services across countries and migrating APIs taught me to check how code changes affect existing features and operations. I am interested in **changing system structures while keeping services running**.",
     "With re:feel, an app I co-planned with a friend, I also built and operated a product myself. I developed the app and backend, handled deployment, and used usage data and feedback to refine its target audience and features after launch. I enjoy seeing how people use a product and turning their responses into the next improvement.",
