@@ -1,0 +1,41 @@
+.dates{color:var(--muted);font-size:14px;font-weight:550}
+.cases{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+.extra{margin-top:9px}
+#factory .role{color:var(--green);font-weight:600}
+#print{border:0;background:none;color:var(--green);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media screen and (max-width:690px){
+  .line{align-items:flex-start;flex-direction:column;gap:0}
+  .hero .ey{font-size:12px;text-wrap:balance}
+  .hero .buttons{gap:10px 13px}
+}
+@media screen and (max-width:430px){
+  .bar .brand:after{content:"FDE"}
+}
+@media screen and (max-width:360px){
+  nav{gap:6px;font-size:12px}
+  .bar .btn{padding:6px}
+}
+@page{size:A4;margin:14mm 15mm}
+@media print{
+  body{line-height:1.4}
+  .bar,.sitefoot,.cases,.buttons .btn{display:none}
+  .hero{padding:0 0 10pt;grid-template-columns:1fr 35mm;gap:14pt}
+  .hero>div:first-child{display:block}
+  .hero .ey,.band>.num{font-size:10pt}
+  .hero h1{margin:4pt 0 6pt;font-size:19pt}
+  .hero p+p,.buttons{margin-top:5pt}
+  .buttons{display:flex;font-size:9pt}
+  .band{padding:8pt 0}
+  .num{margin-bottom:5pt}
+  h3{font-size:13pt}
+  .role,.dates,.sub{font-size:9pt}
+  .sub{margin:2pt 0 3pt}
+  .entry,.extra,.points li+li{margin-top:5pt}
+  .job+.job{margin-top:7pt;padding-top:7pt}
+  .entry h4{font-size:10.5pt}
+  .entry p{margin-top:1pt}
+  .hero p,.entry p,.job>p:not(.sub),.points,.skills p{font-size:9.5pt!important;line-height:1.42}
+  .skills{gap:4pt}
+  .skills p,html[lang="en"] .skills p{grid-template-columns:105pt 1fr;gap:5pt}
+  #projects{break-before:page}
+}
