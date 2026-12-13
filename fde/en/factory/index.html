@@ -1,26 +1,96 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IN JI · Factory AX</title><link rel="stylesheet" href="/fde/style.css?v=ax24"><header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a lang="ko" href="/fde/factory/">한국어</a></nav></header><main class="wrap"><div class="detail"><a class="back" href="../">← FDE portfolio</a><p class="eyebrow">Factory AX · Phase 2 in development</p><h1>Finding an inspection report in 25 years of files</h1><p>At a power plant parts manufacturer with about 15 employees, 25 years of work sat scattered across roughly 56,000 files. Staff recreated documents by hand because earlier jobs were hard to find.</p><section class="section"><h2>Phase 1 · Where did staff spend their time?</h2><p>The factory is run by the family of Jueun Lee, the project’s Forward Deployed Strategist (FDS). Her first question was which part of preparing a document took the most time. In October and November 2026, Jueun independently studied how staff worked, timed document preparation and prioritized tasks. She then connected historical files and built a prototype for job search and inspection report drafts.</p><p><strong>Jueun grouped 53,713 files into 895 job cards. The intended job appeared in the top three results for 95 of 109 test queries.</strong></p><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Read the phase 1 study ↗</a></section><section class="section"><h2>Phase 2 · Who does what</h2><p>I’ve received the diagnostic report and access to the GitHub repository. The first field test will use one real job to compare search results across user roles.</p><table class="roles"><tr><th>Role</th><th>Phase 2 responsibility</th><th>Current focus</th></tr>
-<tr><td>FDS · Jueun Lee</td><td>Acceptance criteria, staff training and impact measurement</td><td><strong>Measurement criteria</strong><br>Define when to start and stop timing report preparation and who signs off.</td></tr>
-<tr><td>FDE · In Ji</td><td>Go sync agent, Django API, PostgreSQL, sign-in, job permissions and AWS deployment</td><td><strong>Design in progress</strong><br>I’m designing how file changes update job cards and which jobs each user can find.</td></tr></table></section><section class="section"><h2>First test · Follow one job from search to draft</h2><p>We plan to watch one employee find a previous job, check its source files and draft an inspection report. Jueun (FDS) will time the task while I trace the files used and investigate any sync or permission errors.</p><figure class="viz"><figcaption>Prototype to rollout · Phase 2 in development<button hidden type="button">↻ Replay</button></figcaption><div class="figure"><svg aria-label="Phase 1 prototype and phase 2 development" class="pipe" data-play="" role="img" viewBox="0 0 760 300">
-<text class="lane" x="20" y="22"><tspan>PHASE 1 · JUEUN LEE (FDS) · PROTOTYPE</tspan></text>
-<g class="st" style="--d:0s"><rect class="box done" height="66" rx="6" width="160" x="20" y="34"></rect><text font-size="13.5" font-weight="600" x="34" y="60"><tspan>Office PC folders</tspan></text><text class="m" font-size="12" x="34" y="82">Past project files</text></g>
-<path class="arr" d="M182 67 H206" style="--d:.3s"></path>
-<g class="st" style="--d:.4s"><rect class="box done" height="66" rx="6" width="160" x="210" y="34"></rect><text font-size="13.5" font-weight="600" x="224" y="60"><tspan>Job cards</tspan></text><text class="m" font-size="12" x="224" y="82">895 job cards</text></g>
-<path class="arr" d="M372 67 H396" style="--d:.7s"></path>
-<g class="st" style="--d:.8s"><rect class="box done" height="66" rx="6" width="160" x="400" y="34"></rect><text font-size="13.5" font-weight="600" x="414" y="60"><tspan>Work tools</tspan></text><text class="m" font-size="12" x="414" y="82">Search and drafts</text></g>
-<path class="arr" d="M562 67 H586" style="--d:1.1s"></path>
-<g class="st" style="--d:1.2s"><rect class="box done" height="66" rx="6" width="150" x="590" y="34"></rect><text font-size="13.5" font-weight="600" x="604" y="60"><tspan>Evals</tspan></text><text class="m" font-size="12" x="604" y="82">Top 3 · 95/109</text></g>
-<path class="arr" d="M665 102 C665 150 100 140 100 186" style="--d:1.4s"></path>
-<text class="lane" text-anchor="end" x="740" y="180">PHASE 2 · IN JI (FDE) · IN DEVELOPMENT</text>
-<g class="st" style="--d:1.7s"><rect class="box mine" height="66" rx="6" width="160" x="20" y="190"></rect><text font-size="13.5" font-weight="600" x="34" y="216"><tspan>Go · Read-only sync</tspan></text><text class="m" font-size="12" x="34" y="238"><tspan>originals never written</tspan></text></g>
-<path class="arr" d="M182 223 H206" style="--d:1.9s"></path>
-<g class="st" style="--d:2s"><rect class="box mine" height="66" rx="6" width="160" x="210" y="190"></rect><text font-size="13.5" font-weight="600" x="224" y="216"><tspan>API and database</tspan></text><text class="m" font-size="12" x="224" y="238"><tspan>job cards, search index</tspan></text></g>
-<path class="arr" d="M372 223 H396" style="--d:2.2s"></path>
-<g class="st" style="--d:2.3s"><rect class="box mine" height="66" rx="6" width="160" x="400" y="190"></rect><text font-size="13.5" font-weight="600" x="414" y="216"><tspan>Login and roles</tspan></text><text class="m" font-size="12" x="414" y="238"><tspan>who sees which job</tspan></text></g>
-<path class="arr" d="M562 223 H586" style="--d:2.5s"></path>
-<g class="st" style="--d:2.6s"><rect class="box mine" height="66" rx="6" width="150" x="590" y="190"></rect><text font-size="13.5" font-weight="600" x="604" y="216"><tspan>Hosting</tspan></text><text class="m" font-size="12" x="604" y="238"><tspan>logs, alerts, backups</tspan></text></g>
-<circle class="pulse" cx="182" cy="223" r="4" style="--dx:410px"></circle>
-</svg></div></figure></section><section class="section"><h2>AWS architecture · Keeping source files on site</h2><p>A Go sync agent on the factory PC would read folders and send only approved metadata for changed files. Repeated syncs should update the same record, and an interrupted sync should resume from its last checkpoint.</p><figure class="viz ax-map"><figcaption>Data flow · initial design<button type="button" hidden>↻ Replay</button></figcaption><div class="ax-layer" style="--step:0s"><div class="ax-node"><b>Factory PC · Go sync agent</b><span>Read local files and send only approved metadata changes</span></div><div class="ax-node"><b>Staff portal · React</b><span>Search jobs and request report drafts</span></div></div><div class="ax-path" aria-hidden="true">↓ HTTPS ↓</div><div class="ax-layer" style="--step:0.55s"><div class="ax-node"><b>Amazon EC2 · Docker · Django REST Framework</b><span>Sync updates, sign users in and check access to each job</span></div></div><div class="ax-path" aria-hidden="true">↙　　↘</div><div class="ax-layer" style="--step:1.1s"><div class="ax-node"><b>RDS · PostgreSQL</b><span>Jobs, file metadata, permissions and sync checkpoints</span></div><div class="ax-node"><b>Python worker</b><span>Generate drafts from approved data and save outputs to S3</span></div></div><div class="ax-ops"><b>Terraform</b> Infrastructure　·　<b>CloudWatch</b> Errors and sync delays</div></figure><h3>Why I chose Go for the factory PC</h3>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Factory AX rollout · IN JI</title>
+  <link rel="stylesheet" href="/fde/style.css?v=ax24">
+  <link rel="stylesheet" href="/fde/factory.css?v=dec13">
+</head>
+<body>
+<header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a lang="ko" href="/fde/factory/">한국어</a></nav></header>
+<main class="wrap factory">
+<a class="back" href="../">← FDE portfolio</a>
+<div class="factory-intro">
+  <p class="eyebrow">Phase 2 · Started December 1, 2026 · In progress</p>
+  <h1>Factory AX rollout<span>Preparing the prototype for daily use on the factory floor</span></h1>
+  <p class="team"><strong>Forward Deployed Engineer · IN JI</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Deployment Strategist · Jueun Lee →</a></p>
+</div>
+
+<section class="section">
+  <h2>What I received</h2>
+  <p>On December 1, Jueun Lee (DS) shared the diagnosis report, GitHub repository and acceptance criteria with me.</p>
+  <p>Her prototype links <strong>53,713 files</strong> to <strong>895 job cards</strong> and includes five tools. When searching by similar drawings, the intended job ranked in the top three in <strong>95 of 109 tests (87%)</strong>.</p>
+  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">See the discovery work and prototype →</a>
+</section>
+<section class="section">
+  <h2>From understanding the work to measuring results</h2>
+  <p>Jueun worked independently for about six weeks in October and November 2026 to build the prototype. Since December, she has been responsible for training and measurement. I’m responsible for sync, the API, access controls and AWS deployment.</p>
+  <figure class="eng" data-play>
+  <ol class="eng-st">
+    <li class="done" style="--i:0"><span class="ed">Oct 2026</span><b>Understanding the work</b><span class="es">The CEO walked Jueun through the workflow</span><span class="ek">done</span></li>
+    <li class="done" style="--i:1"><span class="ed">Nov 2026</span><b>Discovery</b><span class="es">On-site meeting, choice of one of five tasks and one hour of observation</span><span class="ek">done</span></li>
+    <li class="done" style="--i:2"><span class="ed">Nov 2026</span><b>Diagnosis report</b><span class="es">5 pain points and priorities</span><span class="ek">done</span></li>
+    <li class="done" style="--i:3"><span class="ed">Nov 2026</span><b>Prototype</b><span class="es">5 work tools</span><span class="ek">done</span></li>
+    <li class="now" style="--i:4"><span class="ed">from Dec 1</span><b>Production</b><span class="es">Sync, API, login, with IN JI</span><span class="ek">in progress</span></li>
+    <li class="todo" style="--i:5"><span class="ed">after rollout</span><b>Measure</b><span class="es">Staff log task times for 2 weeks</span><span class="ek">next</span></li>
+  </ol>
+  <div class="eng-r ds"><span class="who">Deployment Strategist · <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee</a></span><span class="bar"><span>Problem, priority and pass criteria → training, adoption and measurement</span></span></div>
+  <div class="eng-r fde"><span class="who">Forward Deployed Engineer · IN JI</span><span class="bar"><span>Go sync, Django API, login, AWS</span></span></div>
+  <figcaption>Jueun Lee and I have worked together on the rollout since December 1. The phase 1 discovery deck and diagnosis report are on <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">Jueun's factory AX page</a>.</figcaption>
+</figure>
+</section>
+<section class="section">
+  <h2>On-site constraints</h2>
+  <p>About 15 employees work with files spread across factory PCs. Staff in their 40s and 50s need to keep using their existing folders, so the design leaves originals in place and opens them read-only. Before deployment, I need to confirm which connections the factory network allows and what information can be hosted on AWS.</p>
+</section>
+<section class="section">
+  <h2>AWS architecture and data flow</h2>
+  <p>The Go agent would keep originals on site and send only approved metadata for changed files. I’m designing the sync to update the same job card on retries and resume from the last saved checkpoint after a connection drops.</p>
+  <figure class="viz ax-map"><figcaption>Data flow · initial design<button type="button" hidden>↻ Replay</button></figcaption><div class="ax-layer" style="--step:0s"><div class="ax-node"><b>Factory PC · Go sync agent</b><span>Read local files and send only approved metadata changes</span></div><div class="ax-node"><b>Staff portal · React</b><span>Search jobs and request report drafts</span></div></div><div class="ax-path" aria-hidden="true">↓ HTTPS ↓</div><div class="ax-layer" style="--step:0.55s"><div class="ax-node"><b>Amazon EC2 · Docker · Django REST Framework</b><span>Sync updates, sign users in and check access to each job</span></div></div><div class="ax-path" aria-hidden="true">↙　　↘</div><div class="ax-layer" style="--step:1.1s"><div class="ax-node"><b>RDS · PostgreSQL</b><span>Jobs, file metadata, permissions and sync checkpoints</span></div><div class="ax-node"><b>Python worker</b><span>Generate drafts from approved data and save outputs to S3</span></div></div><div class="ax-ops"><b>Terraform</b> Infrastructure　·　<b>CloudWatch</b> Errors and sync delays</div></figure>
+</section>
+<section class="section decisions">
+  <h2>Design decisions</h2>
+  <h3>Why I chose Go for the factory PC</h3>
 <p>A single Go executable lets me update the agent without asking staff to manage Python packages. The agent detects file changes. The server interprets job numbers and dates, so changes to those rules won’t require a new installation on every PC.</p>
 <h3>Python and Django on the server</h3>
-<p>If a user lacks access to a job, a direct link must enforce the same restriction as search. The design applies one Django query for permitted jobs to both views. A separate Python worker generates report drafts so searches don’t have to wait for document processing.</p></section><section class="section"><h2>Looking up a job after hours</h2>
-<p>Staff may need to check a past job in the evening or on weekends. I chose to keep EC2 and RDS running around the clock. The design lets staff search the last synced job cards and see when they were updated, even if the factory PC is off. New updates and access to originals still depend on the on-site connection.</p></section><section class="section"><h2>Targets for the pilot</h2><p>These are baseline times and targets. After rollout, staff will log task times for two weeks using the same start and end points. Jueun (FDS) will compare the results.</p><table><thead><tr><th>Task</th><th>Baseline (min)</th><th>Target (min)</th></tr></thead><tbody><tr><td>Inspection report</td><td>20</td><td>≤5</td></tr><tr><td>Process photo log</td><td>60</td><td>≤15</td></tr><tr><td>Materials list</td><td>30–60</td><td>≤10</td></tr></tbody></table></section><a class="back" href="../#work">View shipped work →</a></div></main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer><script src="/fde/motion.js"></script></html>
+<p>If a user lacks access to a job, a direct link must enforce the same restriction as search. The design applies one Django query for permitted jobs to both views. A separate Python worker generates report drafts so searches don’t have to wait for document processing.</p>
+  <h3>Looking up a job after hours</h3>
+<p>Staff may need to check a past job in the evening or on weekends. I chose to keep EC2 and RDS running around the clock. The design lets staff search the last synced job cards and see when they were updated, even if the factory PC is off. New updates and access to originals still depend on the on-site connection.</p>
+  <h3>Read-only access to originals</h3>
+  <p>Jueun’s prototype repository already blocks edits, deletions and moves of original files. To keep that safeguard in production, I’m designing the Go agent to open files read-only and send only approved metadata changes to the server. The document worker would store drafts separately in S3.</p>
+</section>
+<section class="section">
+  <h2>How I’ll verify the DS criteria in production</h2>
+  <table class="checks">
+    <thead><tr><th scope="col">Prototype criteria · DS</th><th scope="col">Production checks · FDE</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>53,713 files, none missing</td><td>Compare the server’s file count after sync with the original count on the factory PCs.</td><td>Not yet</td></tr>
+      <tr><td>Correct job in the top three for 87% of searches</td><td>Run the same 109 queries on the production server and score them against the prototype’s answer key.</td><td>Not yet</td></tr>
+      <tr><td>Restricted job documents stay inaccessible</td><td>Open a direct document URL with an account that lacks access to the job and verify that access is denied.</td><td>Not yet</td></tr>
+      <tr><td>Inspection reports in 5 minutes or less, down from 20, and other task targets</td><td>I’ll build the time-entry screen and logging. Jueun will collect and compare staff time records for two weeks after rollout.</td><td>Not yet measured</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="section">
+  <h2>First test · Follow one job from search to draft</h2><p>We plan to watch one employee find a previous job, check its source files and draft an inspection report. Jueun Lee (DS) will time the task while I trace the files used and investigate any sync or permission errors.</p>
+</section>
+<section class="section">
+  <h2>Current status</h2>
+  <dl class="progress">
+    <dt>Done</dt><dd>I received the diagnosis report, GitHub repository and acceptance criteria on December 1.</dd>
+    <dt>In progress</dt><dd>I’m designing how changes detected by the Go agent update job cards through the Django API and which jobs each user can find.</dd>
+    <dt>Next</dt><dd>On December 15, I plan to compare file counts, rerun the 109 search tests and check direct access to restricted documents.</dd>
+  </dl>
+</section>
+<section class="section">
+  <h2>Measuring impact after rollout</h2>
+  <p>Staff will record task times for two weeks after rollout using the same start and end points. The table shows baselines and targets.</p>
+  <table><thead><tr><th>Task</th><th>Before (min)</th><th>Target (min)</th></tr></thead><tbody><tr><td>Inspection report</td><td>20</td><td>≤5</td></tr><tr><td>Process photo book</td><td>60</td><td>≤15</td></tr><tr><td>Materials list</td><td>30–60</td><td>≤10</td></tr></tbody></table>
+  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee (DS) will compare the results →</a>
+</section>
+<a class="back" href="../#work">View shipped work →</a>
+</main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer>
+<script src="/fde/motion.js?v=dec13"></script>
+</body>
+</html>
