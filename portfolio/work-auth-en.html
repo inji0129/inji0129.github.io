@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Browser sign-out and account closure · IN JI</title><meta name="description" content="I build AI products and design the backend systems they need to grow.">
+<title>Sign out locally, close the account everywhere · IN JI</title><meta name="description" content="I build AI products and design the backend systems they need to grow.">
 <link rel="canonical" href="https://inji0129.github.io/portfolio/work-auth-en.html">
 <link rel="alternate" hreflang="ko" href="https://inji0129.github.io/portfolio/work-auth.html"><link rel="alternate" hreflang="en" href="https://inji0129.github.io/portfolio/work-auth-en.html">
 <link rel="stylesheet" href="../assets/general14.css?v=1214">
@@ -10,8 +10,8 @@
 <div class="links"><a href="../en/index.html" >Résumé</a>
 <a href="../portfolio/work-en.html" >Portfolio</a></div>
 <div class="lang"><a href="work-auth.html" lang="ko" >한국어</a><a href="work-auth-en.html" lang="en" aria-current="page">English</a></div>
-<a class="btn" href="../pdf/IN_JI_Portfolio.pdf?v=1214" download><span class="labelpdf">Portfolio </span>PDF ↓</a></nav></header>
-<main><div class="opening"><div class="ey">05 / SMAXH　·　OAuth · Django · DynamoDB</div><h1>Browser sign-out and account closure</h1><p>Browser sessions are independent. Linked US and Australian accounts share the same closure checks.</p></div>
+<a class="btn" href="../pdf/IN_JI_Portfolio.pdf?v=1214p" download><span class="labelpdf">Portfolio </span>PDF ↓</a></nav></header>
+<main><div class="opening"><div class="ey">05 / SMAXH　·　OAuth · Django · DynamoDB</div><h1>Sign out locally, close the account everywhere</h1><p>Browser sessions are independent. Linked US and Australian accounts share the same closure checks.</p></div>
 <section class="lab" data-scenario="auth"><div class="simhead"><strong>Simulation with sample data</strong><button class="reset">Reset ↺</button></div>
 <div class="panel"><div class="node"><small>App</small><b></b><span></span></div><div class="node"><small>Browser A</small><b></b><span></span></div><div class="node"><small>Browser B</small><b></b><span></span></div></div><div class="controls"><button class="" data-action="start">All signed in</button><button class="" data-action="logout">Sign out of A</button><button class="" data-action="withdraw">Refresh after closure</button></div><p id="note" role="status"></p></section>
 <script defer src="scenarios.js?v=1214"></script><section class="band"><h2 class="num">01　Context</h2><div class="text"><p>Existing app users needed web access. Signing out of one browser should leave other sessions intact. Closing an account must also block sign-in and refresh in the other country.</p></div></section><section class="band"><h2 class="num">02　Design</h2><div class="text"><p>I added server-side authorization code exchange for Google, Apple and Kakao and reused account linking. Each browser has its own session and legacy app tokens retain their original scope.</p></div></section><section class="band"><h2 class="num">03　Verification</h2><div class="text"><p>I kept regional records in their own databases and linked them through a shared ID in DynamoDB. I tested social sign-in and token refresh after closing the account in another country.</p></div></section><section class="band"><h2 class="num">04　Principle</h2><div class="text"><p>I separated the state owned by each session from the state shared by the entire account.</p></div></section><a class="btn" style="margin-bottom:32px" href="work-en.html">← Portfolio</a></main>
