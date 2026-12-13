@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before an AI tool cancels a match · IN JI</title><meta name="description" content="I build AI products and design the backend systems they need to grow.">
+<link rel="canonical" href="https://inji0129.github.io/portfolio/work-mcp-en.html">
+<link rel="alternate" hreflang="ko" href="https://inji0129.github.io/portfolio/work-mcp.html"><link rel="alternate" hreflang="en" href="https://inji0129.github.io/portfolio/work-mcp-en.html">
+<link rel="stylesheet" href="../assets/general14.css?v=1214">
+</head><body id="top">
+<header class="bar"><nav><a class="brand" href="../en/index.html">IN JI</a>
+<div class="links"><a href="../en/index.html" >Résumé</a>
+<a href="../portfolio/work-en.html" >Portfolio</a></div>
+<div class="lang"><a href="work-mcp.html" lang="ko" >한국어</a><a href="work-mcp-en.html" lang="en" aria-current="page">English</a></div>
+<a class="btn" href="../pdf/IN_JI_Portfolio.pdf?v=1214" download><span class="labelpdf">Portfolio </span>PDF ↓</a></nav></header>
+<main><div class="opening"><div class="ey">02 / SMAXH　·　MCP · Django · API</div><h1>Before an AI tool cancels a match</h1><p>I extended an internal MCP server with match updates and cancellations, adding permission checks and a confirmation step.</p></div>
+<section class="lab" data-scenario="mcp"><div class="simhead"><strong>Simulation with sample data</strong><button class="reset">Reset ↺</button></div>
+<div class="panel"><div class="node"><small>Operator</small><b></b><span></span></div><div class="node"><small>Preview</small><b></b><span></span></div><div class="node"><small>Queue</small><b></b><span></span></div></div><div class="controls"><button class="" data-action="preview">Preview</button><button class="primary" data-action="confirm">Confirm cancellation</button><button class="" data-action="deny">Read-only account</button></div><p id="note" role="status"></p></section>
+<script defer src="scenarios.js?v=1214"></script><section class="band"><h2 class="num">01　Context</h2><div class="text"><p>Cancelling a whole match affects applicants and payments. Staff need to see which match they selected and how many people paid. Read access alone must never authorize a cancellation.</p></div></section><section class="band"><h2 class="num">02　Design</h2><div class="text"><p>I connected the update and cancellation APIs to MCP. The server checks write access. A read-only preview shows paid and unpaid applicants and binds the confirmation to the reviewed match.</p></div></section><section class="band"><h2 class="num">03　Verification</h2><div class="text"><p>I added tests for read-only previews, unauthorized writes and repeated confirmations. The last test checks that a cancellation is enqueued once. Refund completion is tracked separately.</p></div></section><section class="band"><h2 class="num">04　Scope</h2><div class="text"><p>I implemented the API integration and cancellation preview. Broader staff role mapping is still in progress.</p></div></section><a class="btn" style="margin-bottom:32px" href="work-en.html">← Portfolio</a></main>
+<footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

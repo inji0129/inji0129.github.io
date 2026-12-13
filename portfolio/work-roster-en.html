@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participation after a refund | IN JI · SMAXH</title>
+<style>
+:root{--paper:#faf9f5;--ink:#162f2a;--green:#00644d;--faint:#526d65;--rule:#cfdcd5;--lime:#d6f28c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;letter-spacing:-.014em}
+main,nav,footer{max-width:1050px;padding:0 36px;margin:auto}header,footer{border-bottom:1px solid var(--rule)}
+nav,footer,.line,.pair{display:flex;gap:12px;align-items:center;justify-content:space-between}
+nav{height:67px;font-weight:700;font-size:14px}a{color:var(--green);text-underline-offset:4px}nav a{text-decoration:none}
+small,.meta,.num{font-size:12px;font-weight:700;letter-spacing:.065em;color:var(--green)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,50px);line-height:1.23;letter-spacing:-.054em;margin:12px 0 18px}
+h2{font-size:clamp(22px,3vw,29px);line-height:1.4;letter-spacing:-.04em}h3{font-size:18px;letter-spacing:-.03em}
+.hero{padding:52px 0 35px}.hero p{max-width:755px;font-size:17px;color:#38554e}.tag{font-size:13px;color:var(--faint);margin-top:16px}
+.lab{border-radius:21px;border:1px solid var(--rule);background:white;overflow:hidden;box-shadow:0 12px 32px #1a564707}
+.top{padding:19px 26px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.top strong{font-size:16px}
+button{font:inherit;font-size:14px;color:inherit;border:0;cursor:pointer;background:none;font-weight:650;padding:9px 16px;border-radius:10px}
+button:focus-visible,summary:focus-visible{outline:3px solid #cc8937;outline-offset:3px}
+[aria-pressed=true]{color:white;background:var(--green)}.switch{display:flex;gap:3px;border-radius:12px;padding:4px;background:#eff4f1}
+.mid{display:grid;grid-template-columns:1.1fr 1fr}.scene{background:#103f35;color:#fff;padding:27px 28px 22px;display:flex;flex-direction:column;justify-content:center}
+.scene small{color:#d2e6dc}.scene .line{font-size:14px}.stamp{font-variant-numeric:tabular-nums;color:var(--lime)}
+svg{display:block;width:100%;height:auto;margin:5px 0}svg text{font-family:inherit;font-weight:700}
+#player{transition:transform .55s ease,opacity .55s ease;transform-origin:295px 134px}.out #player{transform:translate(68px,12px);opacity:0}
+#empty{opacity:0;transition:opacity .45s ease}.out #empty{opacity:1}
+.timeline{height:60px;position:relative;margin:10px 16px 0;color:#e3eee9;font-size:12px;font-variant-numeric:tabular-nums}
+.track{position:absolute;left:0;right:0;top:24px;height:2px;background:#65968b}
+.cut{position:absolute;top:12px;left:30%;height:25px;width:1px;background:#fff;transition:left .48s ease}
+.cut span,.mark span{position:absolute;white-space:nowrap;left:50%;transform:translateX(-50%)}.cut span{top:25px}
+.mark{position:absolute;left:50%;top:19px;width:13px;height:13px;transform:translateX(-50%);border-radius:50%;background:var(--lime);transition:left .48s ease;box-shadow:0 0 0 5px #defb9922}
+.mark span{bottom:16px;color:var(--lime);font-weight:700}
+.results{padding:26px 29px;display:flex;flex-direction:column;justify-content:center}.results h3{font-size:23px;margin:3px 0 12px}.results p{color:var(--faint);font-size:15px;margin-top:14px}
+.row{display:grid;grid-template-columns:1.12fr .92fr 1fr;align-items:center;gap:4px;padding:10px 0;border-bottom:1px solid #e1e9e5;font-size:14px}.row>*:not(:first-child){text-align:center}.row b{color:var(--green)}.row span{color:#61706c}.row.head{font-size:12px;font-weight:700;color:var(--faint)}.row.head b{background:#e7f5ea;border-radius:6px;padding:3px}
+.bottom{padding:18px 26px;background:#f7f9f6;flex-wrap:wrap;border-top:1px solid var(--rule)}.times{display:flex;gap:6px}.times button{font-variant-numeric:tabular-nums;line-height:1.45;min-width:72px;border:1px solid #c9dad0}.times button[aria-pressed=true]{border-color:var(--green)}
+#replay{color:var(--green);font-size:13px;padding:6px}.caption{color:var(--faint);font-size:13px;margin:14px 0 0}.active .row b{animation:flash .62s ease both}.active .row:nth-child(3) b{animation-delay:.12s}.active .row:nth-child(4) b{animation-delay:.23s}.active .row:nth-child(5) b{animation-delay:.34s}
+@keyframes flash{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:none}}
+section.story{display:grid;grid-template-columns:32% 1fr;gap:32px;border-top:1px solid var(--rule);padding:35px 0;margin-top:39px}.story+.story{margin-top:0}.story p{margin:0 0 12px}.story h2{font-size:24px}.story .num{display:block;margin-bottom:9px}.story div:last-child{min-width:0}
+details{border-top:1px solid var(--rule);padding:12px 0}summary{font-weight:700;cursor:pointer;color:var(--green)}details p{margin-top:8px!important;font-size:15px}
+.flow{display:flex;align-items:center;gap:9px;font-weight:650;font-size:13px;margin:20px 0}.flow span{padding:9px 14px;background:#e5efe8;color:#194b3f;border-radius:9px;text-align:center}.flow span:nth-of-type(2){color:white;background:var(--green)}
+footer{border-top:1px solid var(--rule);padding-top:22px;padding-bottom:35px;font-size:14px}
+@media(max-width:760px){main,nav,footer{padding-left:18px;padding-right:18px}.hero{padding:33px 0 24px}.hero p{font-size:16px}.mid,section.story{grid-template-columns:1fr}.top,.bottom,.scene,.results{padding:17px 19px}.top,.bottom{gap:10px}.scene svg{max-width:400px;margin:auto}.scene .line{font-size:12px}.row{font-size:13px;padding:7px 0}.timeline{margin-top:6px}.times{order:3;width:100%}.times button{flex:1}.results h3{font-size:20px;margin-bottom:4px}.story .num{margin-bottom:4px}section.story{gap:12px;padding:26px 0}.flow{gap:5px;font-size:12px}.flow span{padding:8px}.switch button{padding:7px 13px}.tag{font-size:12px}.top strong{font-size:14px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><nav><a href="work-en.html">← Selected work</a><span><a href="work-roster.html">한국어</a>　/　<a href="work-roster-en.html">English</a></span></nav></header>
+<main>
+<div class="hero"><div class="meta">SMAXH　 /　 TENNIS MATCHES</div>
+<h1>Should a refund erase<br>a player’s participation?</h1>
+<p>A player disappeared from the review list after a partial refund. I changed the roster rules so payment status alone could no longer erase a confirmed player’s participation.</p>
+<div class="tag">Backend engineering · Python / Django / MySQL · Sep 2026</div></div>
+<section class="lab" aria-label="Compare participation">
+<div class="line top"><strong>One refund, two outcomes</strong>
+<div class="switch" role="group" aria-label="Match type"><button data-type="tier" aria-pressed="true">Ranked</button><button data-type="social" aria-pressed="false">Social</button></div></div>
+<div class="mid">
+<div class="scene" id="scene">
+<div class="line"><small>Sample roster</small><b class="stamp">Start　18:00</b></div>
+<svg viewBox="0 0 400 218" role="img" aria-label="Sample tennis court">
+<rect x="14" y="23" width="372" height="172" rx="4" fill="#246e59"/>
+<g stroke="#c4e2d8" stroke-width="1.5" fill="none"><path d="M15 24H385V194H15Z M15 46H385 M15 172H385 M93 46V172 M307 46V172 M93 109H307"/><path d="M200 14V204" stroke="#fbf9ec" stroke-width="3.5"/></g>
+<g fill="#f5f6e9" stroke="#163c30" stroke-width="2"><circle cx="61" cy="76" r="17"/><circle cx="125" cy="142" r="17"/><circle cx="339" cy="76" r="17"/></g>
+<g fill="#15382d" text-anchor="middle" font-size="14"><text x="61" y="81">A</text><text x="125" y="147">B</text><text x="339" y="81">C</text></g>
+<g id="empty"><circle cx="295" cy="134" r="20" fill="#164c40" stroke="#d8e6df" stroke-dasharray="4 4"/><text x="295" y="140" fill="#fff" font-size="16" text-anchor="middle">−</text></g>
+<g id="player"><circle cx="295" cy="134" r="27" fill="#d6f28c" opacity=".27"/><circle cx="295" cy="134" r="20" fill="#d6f28c" stroke="#163c30" stroke-width="2"/><text x="295" y="140" text-anchor="middle" fill="#193e2e" font-size="17">D</text></g>
+</svg>
+<div class="timeline"><div class="track"></div><div id="cut" class="cut"><span id="clabel">16:00 cutoff</span></div><div id="mark" class="mark"><span id="mlabel">17:00 refund</span></div></div>
+</div>
+<div class="results" id="result" aria-live="polite" aria-atomic="true">
+<small id="when">1 h after cutoff</small><h3 id="decision">D stays on the roster.</h3>
+<div class="row head"><span>Field</span><span>Before</span><b>After</b></div>
+<div class="row"><span>Payment</span><span>Partial refund</span><b>Partial refund</b></div>
+<div class="row"><span>Roster</span><span>A, B, C</span><b id="names">A, B, C, D</b></div>
+<div class="row"><span>Players</span><span>3</span><b id="count">4</b></div>
+<div class="row"><span>Review D</span><span>No</span><b id="review">Yes</b></div>
+<p id="reason">Ranked matches lock two hours before the start. D stays on the roster.</p>
+</div>
+</div>
+<div class="line bottom"><strong>Refund time</strong><div role="group" aria-label="Refund time" class="times"><button data-hour="15" aria-pressed="false">15:00</button><button data-hour="17" aria-pressed="true">17:00</button><button data-hour="19" aria-pressed="false">19:00</button></div><button id="replay">↺ Reset</button></div>
+</section>
+<p class="caption">Play starts at 18:00. Only D has a partial refund. All other review requirements are assumed to be met.</p>
+<section class="story"><div><span class="num">01　/　POLICY</span><h2>Why 17:00 produces<br>two different outcomes</h2></div>
+<div><p><b>Ranked matches</b> lock the bracket at 16:00 for an 18:00 start. A partial refund at 17:00 leaves the player on the roster.</p><p><b>Social matches</b> use the start time. The same refund falls before the cutoff, so D is excluded.</p></div></section>
+<section class="story"><div><span class="num">02　/　DESIGN</span><h2>Separate rules for<br>payment and participation</h2></div>
+<div><p>Settlement and confirmation already depended on the payment query. I created a separate roster query to preserve the original payment behavior.</p>
+<div class="flow"><span>Cutoff</span> → <span>Event history</span> → <span>Roster and reviews</span></div>
+<p>Match details, headcounts and review lists now use the same participation rule.</p>
+<details><summary>Boundary and regression tests</summary><p>A partial refund at or after the cutoff preserves participation. I added regression tests on either side of the cutoff for both types of match.</p></details></div></section>
+</main>
+<footer><strong>IN JI · Backend Engineer</strong><a href="work-smaxh-en.html">Next　Closing a match with 600 applicants →</a></footer>
+<script>
+const el=id=>document.getElementById(id), modes=[...document.querySelectorAll('[data-type]')], hours=[...document.querySelectorAll('[data-hour]')];
+let type='tier',hour=17;
+function describe(type,hour){
+ const tier=type==='tier',cutoff=tier?16:18,kept=hour>=cutoff,delta=hour-cutoff;
+ const basis=tier?'Ranked matches lock two hours before play.':'Social matches use the start time.';
+ return {cutoff,kept,when:delta===0?'At cutoff':(Math.abs(delta)+(kept?' h after cutoff':' h before cutoff')),reason:basis+(kept?' The refund came after confirmation. D stays on the roster.':' The refund came before confirmation. D is excluded.')};
+}
+function render(){
+ const {cutoff,kept,when,reason}=describe(type,hour);
+ modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));
+ hours.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.hour===hour)));
+ el('cut').style.left=(cutoff===16?29:71)+'%';el('mark').style.left=({15:12,17:50,19:88})[hour]+'%';
+ el('clabel').textContent=cutoff+':00 cutoff';el('mlabel').textContent=hour+':00 refund';
+ el('scene').classList.toggle('out',!kept);
+ el('when').textContent=when;el('decision').textContent=kept?'D stays on the roster.':'D leaves the roster.';
+ el('names').textContent=kept?'A, B, C, D':'A, B, C';el('count').textContent=kept?'4':'3';el('review').textContent=kept?'Yes':'No';
+ el('reason').textContent=reason;el('result').classList.remove('active');void el('result').offsetWidth;el('result').classList.add('active');
+}
+modes.forEach(b=>b.onclick=()=>{type=b.dataset.type;render()});
+hours.forEach(b=>b.onclick=()=>{hour=+b.dataset.hour;render()});
+el('replay').onclick=()=>{type='tier';hour=17;render()};render();
+</script></body></html>

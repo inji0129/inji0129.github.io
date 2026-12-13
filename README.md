@@ -1,29 +1,20 @@
-# 지인 이력서
+# 지인 · Backend Engineer
 
-GitHub Pages / Jekyll 기반 공개 백엔드 이력서. 소개와 기술 스택을 상단에 두고, 회사별 핵심 성과를 간결한 목록으로 표시합니다.
+GitHub Pages publishes the main branch from the repository root. Keep personal notes, internal issue IDs and private links out of the site.
 
-## 편집
+## General résumé
 
-- `_data/general.json`: `intro`, `skill_groups`, 회사별 `highlights`가 공개 화면에 사용됩니다. `works`는 상세 작업 근거를 보존합니다.
-- `_layouts/general.html`: 현재 공개 레이아웃
-- `assets/resume.css`: 화면·모바일·인쇄 스타일
-- `assets/지인_이력서.pdf`: 공개 다운로드 PDF
+- Korean uses index.html, _layouts/general.html and _data/general.json. Keep titles in the SMAXH highlights wrapped in double asterisks. The layout separates each title from the description at those markers.
+- Keep the static Korean mirror in portfolio/resume-ko.html and the English page in en/index.html in sync. The English copy is also stored in _data/general_en.json.
+- assets/general14.css controls the résumé, case index and interactive examples. The FDE pages have independent styles and content.
+- Keep the Korean and English PDF pairs in pdf/. The legacy résumé links under assets/ point to copies of the matching résumé PDFs.
 
-`detailed/`와 `designs/`의 기존 자료는 유지합니다.
+## Portfolio
 
-## 인쇄
+- The public lists are portfolio/work.html and portfolio/work-en.html. Preserve the original portfolio/index.html for existing deep links.
+- Each case has a matching English page. Simulations run locally with sample data and never call production APIs. MCP and session examples share portfolio/scenarios.js.
+- Keep the seven online cases in sync with the downloadable portfolios. Review diagrams, the direct links to each case and the reduced motion styles when updating them.
 
-상단 인쇄 버튼에서 A4, 배율 100%, 머리글·바닥글 끄기, 배경 그래픽 켜기를 권장합니다. 화면과 PDF는 같은 데이터·스타일을 사용하며 인쇄 시 회사 단위 페이지 구성을 적용합니다.
+## Local preview
 
-## 배포
-
-main 브랜치 루트의 GitHub Pages Jekyll 빌드를 사용합니다. 내부 코드·비밀값·검토용 자료는 게시하지 않습니다.
-
-
-## Language versions
-
-- Korean: `/`
-- English: `/en/`
-- Each page links to its matching PDF in `/assets/`.
-- Build sources: `output/general/build_clean.py`, `output/general-en/build.py`, then `output/general-en/publish_web.py` in the authoring workspace.
-- English content is retained in `_data/general_en.json`; `/en/index.html` is generated static HTML.
+Run bundle install and bundle exec jekyll serve from this directory.
