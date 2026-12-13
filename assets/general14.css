@@ -74,3 +74,22 @@ h1{font-size:clamp(31px,4vw,44px)}h2{font-size:clamp(22px,3vw,28px)}h3{font-size
 @keyframes reveal{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(max-width:690px){.panel{grid-template-columns:1fr;gap:20px;padding:16px}.node{padding:12px 17px}.node b{font-size:18px;margin:1px 0}.node:not(:last-child):after{top:100%;left:50%;right:auto;line-height:20px;content:'↓'}.controls,.simhead{padding:14px}.lab button{padding:7px 10px}#note{padding:0 15px 16px}}
 @media(prefers-reduced-motion:reduce){.update .node{animation:none}}
+
+/* General résumé */
+.hero{grid-template-columns:minmax(0,1fr) clamp(222px,27vw,290px);column-gap:clamp(32px,5vw,62px);padding:58px 0}
+.hero .ey{display:flex;align-items:center;gap:16px;letter-spacing:0;font-size:16px}
+.hero .ey b{font-size:26px;color:var(--ink)}
+.hero h1{line-height:1.22;font-size:clamp(34px,4.4vw,51px);margin:15px 0 24px}
+.hero h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 79%,#dbeeba 79%,#dbeeba 95%,transparent 95%)}
+.hero p{max-width:600px;text-wrap:pretty;line-height:1.75}
+.pic{aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 0 0 7px #c8d6cd}
+.pic img{width:271.86%;left:-73.45%;top:-169.9%}
+.points{margin:0;padding:0 0 0 19px;line-height:1.72;color:#314e44;font-size:16px}
+.points li+li{margin-top:10px}
+.points li::marker{color:var(--green)}
+.entry{margin-top:23px}
+.entry h4{font-size:18px;line-height:1.5}
+.entry .jump{margin-top:4px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) 218px;gap:32px}.hero h1{font-size:clamp(30px,4vw,37px)}.hero .buttons{gap:12px}}
+@media(max-width:690px){.hero{grid-template-columns:1fr clamp(110px,30vw,150px);padding:32px 0;gap:22px 12px}.hero .ey{flex-direction:column;align-items:flex-start;gap:2px;font-size:14px}.hero .ey b{font-size:28px}.hero h1{font-size:clamp(26px,7.3vw,38px);margin:0}.hero .buttons{font-size:13px;gap:12px 15px}.hero .buttons .btn{font-size:13px}.hero p{line-height:1.65}.pic{margin-right:4px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px #c8d6cd}}
+@media print{.hero{padding:16px 0;grid-template-columns:1fr 148px}.hero h1{font-size:28px}.hero .ey{font-size:14px}.hero p,.points{font-size:11pt}.entry,.points li{break-inside:avoid}}
