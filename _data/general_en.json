@@ -38,8 +38,9 @@
     }
   ],
   "intro": [
-    "From an AI journal to tools for a tennis platform",
-    "In re:feel, people can keep using the app while AI writes a journal entry. At SMAXH, staff can see who paid before confirming a match cancellation."
+    "I’m In Ji, a backend engineer who turns ideas into products.",
+    "I spot overlooked problems during planning, propose solutions and carry them through backend design, infrastructure setup and deployment.",
+    "I recently launched an AI journaling app and proposed adopting MCP at work. I use AI to improve user experiences and everyday workflows."
   ],
   "companies": [
     {
@@ -149,7 +150,7 @@
     "Automated test and pull request drafts, first-pass reviews and Notion documentation. Some day-long tasks now take about a fifth of the time."
   ],
   "headline": [
-    "From an AI journal to tools",
-    "for a tennis platform"
+    "I’m In Ji, a backend engineer",
+    "who turns ideas into products."
   ]
 }

@@ -93,3 +93,14 @@ h1{font-size:clamp(31px,4vw,44px)}h2{font-size:clamp(22px,3vw,28px)}h3{font-size
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr) 218px;gap:32px}.hero h1{font-size:clamp(30px,4vw,37px)}.hero .buttons{gap:12px}}
 @media(max-width:690px){.hero{grid-template-columns:1fr clamp(110px,30vw,150px);padding:32px 0;gap:22px 12px}.hero .ey{flex-direction:column;align-items:flex-start;gap:2px;font-size:14px}.hero .ey b{font-size:28px}.hero h1{font-size:clamp(26px,7.3vw,38px);margin:0}.hero .buttons{font-size:13px;gap:12px 15px}.hero .buttons .btn{font-size:13px}.hero p{line-height:1.65}.pic{margin-right:4px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px #c8d6cd}}
 @media print{.hero{padding:16px 0;grid-template-columns:1fr 148px}.hero h1{font-size:28px}.hero .ey{font-size:14px}.hero p,.points{font-size:11pt}.entry,.points li{break-inside:avoid}}
+
+/* Resume introduction */
+.hero .ey{font-size:14px;letter-spacing:.045em}
+.hero h1{font-size:clamp(29px,3.75vw,43px);line-height:1.29}
+.hero p+p{margin-top:12px}
+@media(max-width:690px){
+ .hero .ey{max-width:none;font-size:13px}
+ .hero h1{font-size:clamp(20px,6.35vw,34px)}
+ .hero p+p{margin-top:-12px}
+}
+@media print{.hero h1{font-size:25px}}
