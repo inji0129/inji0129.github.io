@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>IN JI · Field Engineering</title><link rel="stylesheet" href="/fde/factory.css?v=flow1"/><link href="/fde/style.css?v=ax7" rel="stylesheet"/><header><nav class="wrap"><a href="./">IN JI / FDE</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a href="/fde/" lang="ko">한국어</a></nav></header><main class="wrap"><section class="profile" id="about"><h1>I build software for the work people keep doing by hand.</h1><div class="portrait"><img src="/assets/in-ji.jpg" alt="" width="1800" height="2400" fetchpriority="high"></div><p>At Playtag, every failed video analysis meant asking a developer for a rerun. I built a console that let operators choose the job and run it themselves. A task that took nearly an hour to set up was ready in five minutes or less.</p><p>What interests me is what happens after release. When I launched Re:feel, I asked early users to try it. They told me they felt stuck on the journal screen, so I changed generation to continue in the background.</p><a href="/fde/en/resume/">Read my résumé →</a><ol aria-label="Career and upcoming project" class="journey"><li><small>2021–2024</small><h3>Viewee · Artue.io</h3><p>Automated image-label checks and built media processing jobs on AWS.</p></li><li><small>2024–2025</small><h3>Playtag</h3><p>Built tools for operators to rerun video analysis and manage settings for each kindergarten.</p></li><li><small>2025–present</small><h3>SMAXH</h3><p>Worked on payments and refunds and corrected court-local scheduling before the US and Australian launches.</p></li><li><small>Dec 2026 · Handoff complete</small><h3>Factory AX · FDE</h3><p>I’ve received the diagnostic report and access to the GitHub repository. I’m designing how the Go sync agent will exchange file metadata with the Django API.</p></li></ol></section><section class="hero" id="projects"><div><p class="eyebrow">Factory AX · Phase 2 · Started December 1, 2026 · In progress</p><h2>Preparing the prototype for daily use on the factory floor</h2><p>At a power plant parts factory, staff rewrote inspection reports when they couldn’t find a previous one in 25 years of files. After observing the work, Jueun Lee (DS) grouped documents by job and built a prototype that drafts reports from previous ones.</p><p>I’m designing file sync and job-level permissions so employees can use the single-PC prototype across the factory.</p><a class="btn" href="factory/">Explore the factory project →</a> <a class="demo-link" href="factory/#demo">Try the sync demo</a></div><aside class="sheet factory-preview"><img class="factory-art" src="/fde/factory-network.svg?v=flow1" alt="Proposed route from factory PC updates through AWS to a report draft" width="560" height="350"><div class="row"><small>Phase 1 · Jueun Lee (DS) · Prototype</small><b>53,713 files → 895 cards</b>One card per job</div><div class="row"><small>Target job in the top three</small><b>87% · 95 / 109 queries</b><meter min="0" max="109" value="95">95/109</meter></div></aside>
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>IN JI · Field Engineering</title><link rel="stylesheet" href="/fde/factory.css?v=flow1"/><link href="/fde/style.css?v=ax7" rel="stylesheet"/><link href="/fde/mcp.css?v=1" rel="stylesheet"/><header><nav class="wrap"><a href="./">IN JI / FDE</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a href="/fde/" lang="ko">한국어</a></nav></header><main class="wrap"><section class="profile" id="about"><h1>I build software for the work people keep doing by hand.</h1><div class="portrait"><img src="/assets/in-ji.jpg" alt="" width="1800" height="2400" fetchpriority="high"></div><p>At Playtag, every failed video analysis meant asking a developer for a rerun. I built a console that let operators choose the job and run it themselves. A task that took nearly an hour to set up was ready in five minutes or less.</p><p>What interests me is what happens after release. When I launched Re:feel, I asked early users to try it. They told me they felt stuck on the journal screen, so I changed generation to continue in the background.</p><a href="/fde/en/resume/">Read my résumé →</a><ol aria-label="Career and upcoming project" class="journey"><li><small>2021–2024</small><h3>Viewee · Artue.io</h3><p>Automated image-label checks and built media processing jobs on AWS.</p></li><li><small>2024–2025</small><h3>Playtag</h3><p>Built tools for operators to rerun video analysis and manage settings for each kindergarten.</p></li><li><small>2025–present</small><h3>SMAXH</h3><p>I added match cancellation to our internal MCP tools. I’m now integrating staff permissions from the business portal.</p></li><li><small>Dec 2026 · Handoff complete</small><h3>Factory AX · FDE</h3><p>I’ve received the diagnostic report and access to the GitHub repository. I’m designing how the Go sync agent will exchange file metadata with the Django API.</p></li></ol></section><section class="hero" id="projects"><div><p class="eyebrow">Factory AX · Phase 2 · Started December 1, 2026 · In progress</p><h2>Preparing the prototype for daily use on the factory floor</h2><p>At a power plant parts factory, staff rewrote inspection reports when they couldn’t find a previous one in 25 years of files. After observing the work, Jueun Lee (DS) grouped documents by job and built a prototype that drafts reports from previous ones.</p><p>I’m designing file sync and job-level permissions so employees can use the single-PC prototype across the factory.</p><a class="btn" href="factory/">Explore the factory project →</a> <a class="demo-link" href="factory/#demo">Try the sync demo</a></div><aside class="sheet factory-preview"><img class="factory-art" src="/fde/factory-network.svg?v=flow1" alt="Proposed route from factory PC updates through AWS to a report draft" width="560" height="350"><div class="row"><small>Phase 1 · Jueun Lee (DS) · Prototype</small><b>53,713 files → 895 cards</b>One card per job</div><div class="row"><small>Target job in the top three</small><b>87% · 95 / 109 queries</b><meter min="0" max="109" value="95">95/109</meter></div></aside>
 <figure class="eng" id="rollout" data-play>
   <figcaption class="eng-heading discovery-heading">
     <strong>Discovery and prototype · <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee (DS)</a></strong><span>Oct–Nov 2026 · About 6 weeks</span>
@@ -55,20 +55,70 @@
     <span>Staff will log task times on the screen I’ll build. Jueun will compare those times with the baseline.</span>
   </div>
 </figure>
-</section><section class="section" id="work"><h2>Work I’ve shipped</h2><article class="story"><div><small>Playtag</small><h3>Letting operators rerun video analysis</h3><p>I built a console so operators could select a recording and start a rerun without waiting for an engineer to log into a server.</p><a href="/fde/portfolio/work-playtag-en.html">Read the case ↗</a></div><figure class="viz"><figcaption>Rerun preparation time<button hidden type="button">↻ Replay</button></figcaption><div class="measure before" style="--d:0s;--w:100%"><span>Manual</span><i><em></em></i><b>~60 min</b></div><div class="measure " style="--d:0.5s;--w:8.333%"><span>Console</span><i><em></em></i><b>≤ 5 min</b></div></figure></article><article class="story"><div><small>SMAXH</small><h3>Why an evening match moved to the next day</h3><p>Ahead of the US and Australian launches, I found that the server and the court could disagree on the date. I used the court’s time zone to store and compare match times.</p></div><figure class="viz"><figcaption>Date boundary · illustrated example<button hidden type="button">↻ Replay</button></figcaption><div class="figure"><svg aria-label="A late-evening match moved to the wrong date when read in server time; fixed by using court-local time" class="tz" data-play="" role="img" viewBox="0 0 640 200">
-<line stroke="var(--line)" stroke-dasharray="4 4" stroke-width="2" x1="320" x2="320" y1="20" y2="190"></line>
-<text class="m mono" font-size="11" text-anchor="end" x="314" y="16"><tspan>day 1</tspan></text>
-<text class="m mono" font-size="11" x="326" y="16"><tspan>day 2</tspan></text>
-<text font-size="12.5" font-weight="600" x="0" y="50"><tspan>Court, local time</tspan></text>
-<line stroke="var(--line)" stroke-width="2" x1="130" x2="620" y1="46" y2="46"></line>
-<circle cx="280" cy="46" fill="var(--accent)" r="8"></circle>
-<text class="m" font-size="11.5" text-anchor="middle" x="280" y="72"><tspan>evening match</tspan></text>
-<text font-size="12.5" font-weight="600" x="0" y="112"><tspan>Read in server time</tspan></text>
-<line stroke="var(--line)" stroke-width="2" x1="130" x2="620" y1="108" y2="108"></line>
-<g class="shift" style="--dx:90px"><circle cx="280" cy="108" fill="var(--mark)" r="8"></circle></g>
-<text class="x" fill="var(--mark)" font-size="11.5" text-anchor="middle" x="370" y="134"><tspan>wrong date</tspan></text>
-<g class="fix"><text fill="var(--ok)" font-size="12.5" font-weight="600" x="0" y="174"><tspan>Fix</tspan></text><text font-size="12.5" x="130" y="174"><tspan>store and compare match times in the court's local time zone</tspan></text></g>
-</svg></div></figure></article><article class="story"><div><small>SMAXH</small><h3>Payments, refunds and settlement</h3><p>I built and maintained APIs for match payments, cancellations and settlement. The chart shows monthly volume across the service.</p><a href="/fde/portfolio/work-smaxh-en.html">Read the case ↗</a></div><figure class="viz"><figcaption>August and October 2025<button hidden type="button">↻ Replay</button></figcaption><strong>Monthly payments</strong><div class="measure before" style="--d:0s;--w:50%"><span>Aug</span><i><em></em></i><b>₩200M</b></div><div class="measure " style="--d:0.3s;--w:100%"><span>Oct</span><i><em></em></i><b>₩400M</b></div><strong>Monthly transactions</strong><div class="measure before" style="--d:0.6s;--w:53.33%"><span>Aug</span><i><em></em></i><b>16,000</b></div><div class="measure " style="--d:0.9s;--w:100%"><span>Oct</span><i><em></em></i><b>30,000</b></div></figure></article><div class="cards"><a class="card" href="/fde/portfolio/work-smaxh-batch-en.html"><small>SMAXH</small><h3>Where should an interrupted batch resume?</h3><span>↗</span></a><a class="card" href="/fde/portfolio/work-refeel-en.html"><small>Re:feel</small><h3>Letting writers leave while their entry generates</h3><span>↗</span></a></div></section><section class="skillset" id="skills"><h2>Technical skills</h2><div class="filters" hidden role="group" aria-label="Skills by project"><button type="button" aria-pressed="true">All skills</button><button type="button" aria-pressed="false">SMAXH</button><button type="button" aria-pressed="false">Playtag</button><button type="button" aria-pressed="false">Re:feel</button><button type="button" aria-pressed="false">Artue.io</button><button type="button" aria-pressed="false">Viewee</button></div><div aria-live="polite"><p hidden>I built payment, refund and settlement APIs, linked accounts across countries and added write operations to our internal MCP server.</p><p hidden>I built a video rerun console and monitoring dashboards for operators, and used Kotlin for a student records API.</p><p hidden>I built the app and backend, provisioned EC2 and RDS with Terraform, and used Firebase Analytics to find where users left the signup flow.</p><p hidden>I developed APIs with TypeScript and NestJS and used Lambda to process images and videos uploaded to S3.</p><p hidden>I automated image label checks and built a token transaction API.</p></div><dl><div><dt>Languages</dt><dd><span data-projects="1 2 3 4 5">Python</span> <span data-projects="4 5">TypeScript</span> <span data-projects="">JavaScript</span> <span data-projects="1">SQL</span> <span data-projects="2">Kotlin</span> </dd></div>
+</section><section class="section" id="work"><h2>Operations tools and product improvements</h2><article class="story"><div><small>Playtag</small><h3>Letting operators rerun video analysis</h3><p>I built a console so operators could select a recording and start a rerun without waiting for an engineer to log into a server.</p><a href="/fde/portfolio/work-playtag-en.html">Read the case ↗</a></div><figure class="viz"><figcaption>Rerun preparation time<button hidden type="button">↻ Replay</button></figcaption><div class="measure before" style="--d:0s;--w:100%"><span>Manual</span><i><em></em></i><b>~60 min</b></div><div class="measure " style="--d:0.5s;--w:8.333%"><span>Console</span><i><em></em></i><b>≤ 5 min</b></div></figure></article>
+<article class="story mcp" id="mcp">
+  <div>
+    <small>SMAXH · Internal MCP <span class="stage">Implemented</span></small>
+    <h3>Reviewing a match before canceling it</h3>
+    <p>I added a write API so staff could cancel matches through our internal MCP tools. To help prevent mix-ups, I built a screen where staff can review the selected match and decide whether to proceed.</p>
+  </div>
+  <figure class="match-demo">
+    <figcaption>Match cancellation<span>Demo only · No live changes</span></figcaption>
+    <div class="match-ticket">
+      <svg viewBox="0 0 146 88" aria-hidden="true">
+        <rect width="146" height="88" rx="8" fill="#194e40"/>
+        <g stroke="#deeee2" stroke-width="1.2" fill="none">
+          <path d="M12 13H134V75H12Z" fill="#388065"/>
+          <path d="M12 21H134M12 67H134M40 21V67M106 21V67M40 44H106M73 9V79" />
+        </g>
+        <g class="ball"><circle r="6" fill="#e6f184"/><path d="M-5-3q6 1 6 9M5 3Q-1 2-1-6" stroke="white" stroke-width="1.3" fill="none"/></g>
+      </svg>
+      <div>
+        <span>Selected match</span>
+        <strong>Friday doubles</strong>
+        <span>Court 2 · 19:00–21:00</span>
+      </div>
+    </div>
+    <div class="match-decision">
+      <span role="status" data-question="Cancel this match?" data-keep="Match kept." data-cancel="Sample match canceled.">Cancel this match?</span>
+      <div class="choices" hidden>
+        <button type="button" data-result="keep">Keep match</button>
+        <button type="button" data-result="cancel">Confirm cancellation</button>
+        <button type="button" data-result="question" hidden>↻ Reset</button>
+      </div>
+    </div>
+  </figure>
+</article>
+<article class="story mcp" id="mcp-access">
+  <div>
+    <small>SMAXH · MCP permissions <span class="stage pending">In progress</span></small>
+    <h3>Keeping permissions consistent across tools</h3>
+    <p>A staff member who can’t cancel a match in the business portal shouldn’t be able to cancel it through MCP. I’m connecting MCP to the portal’s existing permissions so the same rules apply in both places.</p>
+  </div>
+  <figure class="access-demo" data-access="allow">
+    <figcaption>Match cancellation rights<span>Proposed behavior</span></figcaption>
+    <div class="staff-switch" role="group" aria-label="Sample staff accounts" hidden>
+      <button type="button" data-mode="allow" aria-pressed="true">Staff A</button>
+      <button type="button" data-mode="deny" aria-pressed="false">Staff B</button>
+    </div>
+    <div class="permission-flow" role="status" aria-atomic="true">
+      <div>
+        <span>Business portal</span>
+        <strong data-allow="Allowed" data-deny="Not allowed">Allowed</strong>
+      </div>
+      <i aria-hidden="true"></i>
+      <div>
+        <span>Internal MCP</span>
+        <strong data-allow="Can cancel" data-deny="Blocked">Can cancel</strong>
+      </div>
+    </div>
+  </figure>
+</article>
+<div class="more-work">
+  <a class="card" href="/fde/portfolio/work-refeel-en.html"><small>Re:feel</small><h3>Letting writers leave while their entry generates</h3><span>↗</span></a>
+  <a class="tech-link" href="/fde/portfolio/work-smaxh-batch-en.html"><small>Engineering note · SMAXH</small><span>Resuming a points batch one member at a time ↗</span></a>
+</div>
+</section><section class="skillset" id="skills"><h2>Technical skills</h2><div class="filters" hidden role="group" aria-label="Skills by project"><button type="button" aria-pressed="true">All skills</button><button type="button" aria-pressed="false">SMAXH</button><button type="button" aria-pressed="false">Playtag</button><button type="button" aria-pressed="false">Re:feel</button><button type="button" aria-pressed="false">Artue.io</button><button type="button" aria-pressed="false">Viewee</button></div><div aria-live="polite"><p hidden>I built a write API and confirmation screen for match cancellations in our internal MCP tools. I also worked on cross-region accounts and payment, refund and settlement APIs.</p><p hidden>I built a video rerun console and monitoring dashboards for operators, and used Kotlin for a student records API.</p><p hidden>I built the app and backend, provisioned EC2 and RDS with Terraform, and used Firebase Analytics to find where users left the signup flow.</p><p hidden>I developed APIs with TypeScript and NestJS and used Lambda to process images and videos uploaded to S3.</p><p hidden>I automated image label checks and built a token transaction API.</p></div><dl><div><dt>Languages</dt><dd><span data-projects="1 2 3 4 5">Python</span> <span data-projects="4 5">TypeScript</span> <span data-projects="">JavaScript</span> <span data-projects="1">SQL</span> <span data-projects="2">Kotlin</span> </dd></div>
 <div><dt>Backend</dt><dd><span data-projects="1 3">Django</span> <span data-projects="3">Django REST Framework</span> <span data-projects="2">Flask</span> <span data-projects="4 5">Node.js</span> <span data-projects="4 5">NestJS</span> <span data-projects="4">TypeORM</span> <span data-projects="2">Spring Boot</span> <span data-projects="3">Gunicorn</span> </dd></div>
 <div><dt>Web & mobile</dt><dd><span data-projects="3">React</span> <span data-projects="3">Capacitor</span> <span data-projects="">Vite</span> <span data-projects="2">Bootstrap</span> </dd></div>
 <div><dt>Databases</dt><dd><span data-projects="1 3">MySQL</span> <span data-projects="2 4">PostgreSQL</span> <span data-projects="1 2">DynamoDB</span> <span data-projects="">MongoDB</span> <span data-projects="">Redis</span> </dd></div>
@@ -77,4 +127,4 @@
 <div><dt>Data & analytics</dt><dd><span data-projects="5">Airflow</span> <span data-projects="2">AWS Glue</span> <span data-projects="2">Athena</span> <span data-projects="2">QuickSight</span> <span data-projects="3">Firebase Analytics</span> </dd></div>
 <div><dt>Testing & monitoring</dt><dd><span data-projects="1">pytest</span> <span data-projects="1">Datadog</span> <span data-projects="2">CloudWatch</span> </dd></div>
 <div><dt>AI & automation</dt><dd><span data-projects="3">Gemini API</span> <span data-projects="1">MCP</span> <span data-projects="5">OCR</span> <span data-projects="">Claude Code</span> <span data-projects="">Codex</span> </dd></div>
-</dl></section></main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer><script src="/fde/motion.js?v=dec13"></script></html>
+</dl></section></main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer><script src="/fde/motion.js?v=dec13"></script><script src="/fde/mcp.js?v=1"></script></html>
