@@ -13,7 +13,7 @@
       "label": "SMAXH",
       "role": "Backend Developer",
       "dates": "2025.04 — 현재",
-      "description": "백엔드 2인 팀에서 기획팀에 예외 처리 방안을 제안하고, 팀 리드와 설계를 조율한 뒤 구현부터 배포까지 담당",
+      "description": "백엔드 2인 팀에서 기획자·프런트엔드 개발자와 예외 처리를 조율하고, 팀 리드와 설계 협의 후 구현·배포 담당",
       "stack": [
         "Python",
         "Django",
@@ -247,67 +247,121 @@
       ]
     }
   ],
-  "ai": "Claude Code·Codex·Cursor와 MCP를 활용해 Figma 화면과 기존 코드에서 구현 계획 도출. 빠진 예외와 정책에 어긋나는 가정은 직접 검토하고, 기획팀과 기준을 정한 뒤 독립적인 작업을 병렬로 진행. 테스트 코드와 PR 초안 작성, 1차 코드 리뷰, Notion 문서화 자동화로 하루 걸리던 일부 작업의 소요 시간을 약 5분의 1로 단축",
+  "ai": "Figma 시안에 빠진 예외 상황을 찾아 기획자에게 처리 방안을 제안. 정책이 정해지면 프런트엔드 개발자와 API 응답에 따른 화면 동작을 조율. AI로 프런트엔드 코드를 분석해 사용자 흐름별 테스트를 자동화. 수동 확인 시간을 줄이고 테스트 결과를 바탕으로 프런트엔드 개발자와 이슈를 논의. AI의 구현 계획을 직접 검토한 뒤 작업을 병렬로 진행. 테스트 코드와 PR 초안 작성, 1차 리뷰, Notion 문서화를 자동화해 하루 걸리던 일부 작업 시간을 약 5분의 1로 단축",
   "skills": [
     "Python",
+    "TypeScript",
+    "JavaScript",
+    "SQL",
     "Django",
-    "DRF",
+    "Django REST Framework",
     "Flask",
+    "Node.js",
+    "NestJS",
+    "React",
+    "Vite",
+    "Capacitor",
     "MySQL",
+    "PostgreSQL",
     "DynamoDB",
-    "pytest",
-    "Gemini API",
-    "MCP",
-    "비동기 생성 작업 관리",
-    "도구 실행 권한 및 승인 처리",
-    "AWS ECS",
-    "EC2",
-    "RDS",
-    "Lambda",
-    "S3",
+    "Redis",
+    "AWS (ECS, EC2, RDS, Lambda, S3)",
     "Terraform",
     "Docker",
-    "Datadog"
+    "CodeBuild",
+    "Airflow",
+    "AWS Glue",
+    "Athena",
+    "QuickSight",
+    "Firebase Analytics",
+    "Gemini API",
+    "MCP",
+    "Claude Code",
+    "Codex",
+    "Cursor",
+    "pytest",
+    "Datadog",
+    "CloudWatch"
   ],
   "skill_groups": [
     {
-      "name": "백엔드",
+      "name": "개발 언어",
       "items": [
         "Python",
-        "Django",
-        "DRF",
-        "Flask",
-        "MySQL",
-        "DynamoDB",
-        "pytest"
+        "TypeScript",
+        "JavaScript",
+        "SQL"
       ]
     },
     {
-      "name": "AI 서비스",
+      "name": "백엔드",
+      "items": [
+        "Django",
+        "Django REST Framework",
+        "Flask",
+        "Node.js",
+        "NestJS"
+      ]
+    },
+    {
+      "name": "웹·모바일",
+      "items": [
+        "React",
+        "Vite",
+        "Capacitor"
+      ]
+    },
+    {
+      "name": "데이터베이스",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "DynamoDB",
+        "Redis"
+      ]
+    },
+    {
+      "name": "클라우드·배포",
+      "items": [
+        "AWS (ECS, EC2, RDS, Lambda, S3)",
+        "Terraform",
+        "Docker",
+        "CodeBuild"
+      ]
+    },
+    {
+      "name": "데이터 처리",
+      "items": [
+        "Airflow",
+        "AWS Glue",
+        "Athena",
+        "QuickSight",
+        "Firebase Analytics"
+      ]
+    },
+    {
+      "name": "AI·자동화",
       "items": [
         "Gemini API",
         "MCP",
-        "비동기 생성 작업 관리",
-        "도구 실행 권한 및 승인 처리"
+        "Claude Code",
+        "Codex",
+        "Cursor"
       ]
     },
     {
-      "name": "인프라",
+      "name": "테스트·모니터링",
       "items": [
-        "AWS ECS",
-        "EC2",
-        "RDS",
-        "Lambda",
-        "S3",
-        "Terraform",
-        "Docker",
-        "Datadog"
+        "pytest",
+        "Datadog",
+        "CloudWatch"
       ]
     }
   ],
   "workflow": [
-    "Claude Code·Codex·Cursor와 MCP를 활용해 Figma 화면과 기존 코드에서 구현 계획 도출. 빠진 예외와 정책에 어긋나는 가정은 직접 검토하고, 기획팀과 기준을 정한 뒤 독립적인 작업을 병렬로 진행",
-    "테스트 코드와 PR 초안 작성, 1차 코드 리뷰, Notion 문서화 자동화로 하루 걸리던 일부 작업의 소요 시간을 약 5분의 1로 단축"
+    "Figma 시안에 빠진 예외 상황을 찾아 기획자에게 처리 방안을 제안. 정책이 정해지면 프런트엔드 개발자와 API 응답에 따른 화면 동작을 조율",
+    "AI로 프런트엔드 코드를 분석해 사용자 흐름별 테스트를 자동화. 수동 확인 시간을 줄이고 테스트 결과를 바탕으로 프런트엔드 개발자와 이슈를 논의",
+    "AI의 구현 계획을 직접 검토한 뒤 작업을 병렬로 진행. 테스트 코드와 PR 초안 작성, 1차 리뷰, Notion 문서화를 자동화해 하루 걸리던 일부 작업 시간을 약 5분의 1로 단축"
   ],
   "headline": [
     "아이디어를 실제 서비스로 만드는",

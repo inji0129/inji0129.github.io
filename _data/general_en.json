@@ -3,37 +3,76 @@
   "title": "Backend Engineer",
   "skill_groups": [
     {
-      "name": "Backend",
+      "name": "Languages",
       "items": [
         "Python",
-        "Django",
-        "DRF",
-        "Flask",
-        "MySQL",
-        "DynamoDB",
-        "pytest"
+        "TypeScript",
+        "JavaScript",
+        "SQL"
       ]
     },
     {
-      "name": "AI services",
+      "name": "Backend",
+      "items": [
+        "Django",
+        "Django REST Framework",
+        "Flask",
+        "Node.js",
+        "NestJS"
+      ]
+    },
+    {
+      "name": "Web & mobile",
+      "items": [
+        "React",
+        "Vite",
+        "Capacitor"
+      ]
+    },
+    {
+      "name": "Databases",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "DynamoDB",
+        "Redis"
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "items": [
+        "AWS (ECS, EC2, RDS, Lambda, S3)",
+        "Terraform",
+        "Docker",
+        "CodeBuild"
+      ]
+    },
+    {
+      "name": "Data engineering",
+      "items": [
+        "Airflow",
+        "AWS Glue",
+        "Athena",
+        "QuickSight",
+        "Firebase Analytics"
+      ]
+    },
+    {
+      "name": "AI & automation",
       "items": [
         "Gemini API",
         "MCP",
-        "Asynchronous generation",
-        "Tool permissions and approval"
+        "Claude Code",
+        "Codex",
+        "Cursor"
       ]
     },
     {
-      "name": "Infrastructure",
+      "name": "Testing & monitoring",
       "items": [
-        "AWS ECS",
-        "EC2",
-        "RDS",
-        "Lambda",
-        "S3",
-        "Terraform",
-        "Docker",
-        "Datadog"
+        "pytest",
+        "Datadog",
+        "CloudWatch"
       ]
     }
   ],
@@ -57,7 +96,7 @@
       ],
       "name": "SMAXH",
       "dates": "Apr 2025 - Present",
-      "description": "Owned features from product decisions to deployment on a two-person backend team.",
+      "description": "Aligned on edge cases with product and frontend engineers, then shipped features on a two-person backend team.",
       "highlights": [
         "**Gave operators the final say on match cancellations** Proposed adopting MCP and extended read-only tools to edit and cancel matches. Added write access checks and a preview of paying players. Tested that repeated confirmations queue only one cancellation.",
         "**Kept one failed refund from blocking others in a match with 600 applicants** Separated registration closure from refunds. Cancelled unpaid requests in bulk and handled fewer than ten refunds after commit. For ten or more, scheduled each refund in a separate transaction.",
@@ -144,10 +183,11 @@
       ]
     }
   ],
-  "ai": "Draft implementation plans from Figma and source code with Claude Code, Codex, Cursor and MCP. Review assumptions against product rules, resolve edge cases with product and run independent tasks in parallel. Automated test and pull request drafts, first-pass reviews and Notion documentation. Some day-long tasks now take about a fifth of the time.",
+  "ai": "Flagged edge cases left open in Figma, proposed rules to product and agreed with frontend engineers on how the UI should handle API responses. Used AI to automate user-flow tests from frontend code. Cut manual checks and reviewed the results with frontend engineers. Reviewed AI plans, ran tasks in parallel and automated test and PR drafts, first reviews and Notion docs. Some day-long tasks now take about a fifth of the time.",
   "workflow": [
-    "Draft implementation plans from Figma and source code with Claude Code, Codex, Cursor and MCP. Review assumptions against product rules, resolve edge cases with product and run independent tasks in parallel.",
-    "Automated test and pull request drafts, first-pass reviews and Notion documentation. Some day-long tasks now take about a fifth of the time."
+    "Flagged edge cases left open in Figma, proposed rules to product and agreed with frontend engineers on how the UI should handle API responses.",
+    "Used AI to automate user-flow tests from frontend code. Cut manual checks and reviewed the results with frontend engineers.",
+    "Reviewed AI plans, ran tasks in parallel and automated test and PR drafts, first reviews and Notion docs. Some day-long tasks now take about a fifth of the time."
   ],
   "headline": [
     "I’m In Ji, a backend engineer",
