@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" fill="none" stroke="#164c3f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L48 24M0 24L48 0" opacity=".13" stroke-width=".8"/></pattern>
+    <linearGradient id="face" x2=".9" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#d2e8d8"/></linearGradient>
+    <linearGradient id="wall"><stop stop-color="#448570"/><stop offset="1" stop-color="#195245"/></linearGradient>
+    <radialGradient id="fade"><stop offset=".55" stop-color="#fff"/><stop offset="1"/></radialGradient>
+    <mask id="soft"><ellipse cx="280" cy="178" rx="280" ry="175" fill="url(#fade)" stroke="none"/></mask>
+    <g id="stack">
+      <path d="M0 0l-4 98q12 8 24 0L16 0Z" fill="url(#face)"/>
+      <path d="M11 0l2 100 7-2L16 0Z" fill="#8ebcaa" stroke="none"/>
+      <path d="M0 10q8 4 16 0l1 10q-9 5-18 0Zm-1 19q9 5 18 0l1 10q-10 5-20 0Z" fill="#eba452" stroke-width="1.1"/>
+      <ellipse cx="8" rx="8" ry="3.2" fill="#215749"/>
+    </g>
+    <g id="bay">
+      <path d="M0 0l40-20v88L0 88Z" fill="#b6d9ca"/>
+      <path d="M0 0l-68-34 40-20 68 34Z" fill="url(#face)"/>
+      <path d="M0 0l-68-34v22l68 34Z" fill="#28604f"/>
+      <path d="M-60-28v16m11-10v15m12-9v15m12-9V5m12-9v15" stroke="#bce3cf" stroke-width="2"/>
+      <path d="M3 16l33-16v-11L3 5Z" fill="#164c3f"/>
+      <path d="M12 1v10m13-16V5" stroke="#dceee3"/>
+      <path d="M8 25l24-12v44L8 69Z" fill="#347261"/>
+      <path d="M13 23v43m7-47v43m7-46v42" stroke="#8cbaaa"/>
+      <path d="M-54-32L-19-50m-21 25l35-18m-21 25L9-36m-21 25l35-18" stroke="#90bca7" stroke-width="1"/>
+    </g>
+    <g id="rack">
+      <path d="M0 0l53 26 52-26v22L53 48 0 22Z" fill="url(#face)"/>
+      <path d="M53 26l52-26v22L53 48Z" fill="url(#wall)"/>
+      <path d="M0 0l53-26 52 26-52 26Z" fill="#e5f2e7"/>
+      <path d="M8 11l27 13m-27-8l27 13" stroke-width="2"/>
+      <circle cx="62" cy="32" r="2.6" stroke="none" fill="#eeb560" class="light"/>
+      <path d="M75 26l22-11" stroke="#bff6ce" stroke-width="3"/>
+    </g>
+    <g id="tree">
+      <path d="M0 0v-22" stroke-width="3"/>
+      <path d="M0-8C-23-8-6-49 0-49S23-8 0-8" fill="#88b99a"/>
+      <path d="M0-5v-24m0 12l6-7" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <style>
+    @media(prefers-reduced-motion:no-preference){
+      .packet{animation:send 2.2s .55s ease-in-out both}
+      .doc{animation:lift .7s 1.7s backwards}
+      .light{animation:led .75s ease-in-out 5 alternate}
+      .tick{animation:draw .5s 2.3s backwards}
+      @keyframes send{from{stroke-dashoffset:0}to{stroke-dashoffset:-480}}
+      @keyframes lift{from{transform:translateY(18px);opacity:0}}
+      @keyframes led{from{fill:#f5c56a}to{fill:#85ffba}}
+      @keyframes draw{from{stroke-dashoffset:38}}
+    }
+  </style>
+  <rect width="560" height="350" fill="url(#grid)" mask="url(#soft)" stroke="none"/>
+  <path d="M20 213l156-78 138 69-156 78Z M351 155l88-44 89 44-89 45Z M275 298l83-41 89 44-82 41Z" fill="#b9d8c6" stroke="none" opacity=".57"/>
+  <path d="M21 197l156-78 134 67v12l-156 78-134-67Z" fill="#8bb7a2"/>
+  <path d="M21 197l156-78 134 67-156 78Z" fill="#f1f6e9"/>
+  <path d="M155 264v12m-44-56 42 21 54-27" stroke="#508b76"/>
+  <path d="M269 207l41 20 126-63v-21M332 216l-20 10 49 25v31" stroke="#faf9f5" stroke-width="12"/>
+  <path d="M269 207l41 20 126-63v-21M332 216l-20 10 49 25v31" stroke="#588975" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <path class="packet" d="M269 207l41 20 126-63v-21v21l-126 63 51 24v31" stroke="#12905b" stroke-dasharray="16 724" stroke-width="6"/>
+  <circle cx="310" cy="227" r="5" fill="#fbba5b"/>
+  <use href="#tree" x="55" y="186"/><use href="#tree" x="84" y="165"/>
+  <use href="#stack" x="101" y="48"/><use href="#stack" x="129" y="28"/>
+  <use href="#bay" x="219" y="86"/><use href="#bay" x="179" y="106"/><use href="#bay" x="139" y="126"/>
+  <path d="M71 114l68 34v66l-68-34Z" fill="url(#face)"/>
+  <path d="M81 185v-40l37 18v40Z" fill="#245c4c"/>
+  <path d="M84 154l30 15m-30-8l30 15m-30-8l30 15m-30-8l30 15" stroke="#abceba"/>
+  <path d="M79 143l38 19 10-5-39-19Z" fill="#e6a447"/>
+  <path d="M79 143v5l38 19 10-5v-5l-10 5Z" fill="#eeb766"/>
+  <path d="M113 221l20 10m-14-16 20 10m-14-16 20 10" stroke="#7b9c85" stroke-width="3"/>
+  <use href="#tree" x="261" y="188"/>
+  <use href="#rack" x="387" y="108"/><use href="#rack" x="387" y="81"/><use href="#rack" x="387" y="54"/>
+  <path d="M418 54l22-11 22 11-22 11Z" fill="#77b897"/>
+  <path d="M432 54l8-4 8 4-8 4Z" fill="white"/>
+  <g transform="translate(307 258)">
+    <path d="M0 0l62 31 60-30v15L62 46 0 15Z" fill="#79af97"/>
+    <path d="M0 0l60-30 62 31-60 30Z" fill="url(#face)"/>
+    <g class="doc">
+      <path d="M20-79l54 27 15 23v60L20-4Z" fill="#fffef8" stroke-width="2"/>
+      <path d="M74-52v16l15 7" fill="#b2d4bc"/>
+      <path d="M31-56l25 12m-25-3l38 19m-38-8l28 14m-28-3l23 11m-23-1l34 17" stroke="#729b88" stroke-width="3"/>
+      <circle cx="87" cy="10" r="22" fill="#205843"/>
+      <path class="tick" d="M76 10l7 7 14-16" stroke="#c4f7cd" stroke-dasharray="38" stroke-width="4"/>
+    </g>
+  </g>
+  <g fill="#205843" stroke="none" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1">
+    <text x="76" y="305">01 / GO SYNC</text><text x="380" y="17">02 / AWS</text><text x="431" y="321">03 / DRAFT</text>
+  </g>
+  <path d="M149 291v-19m286-250v10m-10 284-25-14" stroke="#528371" stroke-width="1"/>
+</svg>
