@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>공장 AX 운영 배포 · 지인</title>
   <link rel="stylesheet" href="/fde/style.css?v=ax24">
-  <link rel="stylesheet" href="/fde/factory.css?v=data3">
+  <link rel="stylesheet" href="/fde/factory.css?v=green8">
 </head>
 <body>
 <header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">프로젝트</a><a href="/fde/resume/">이력서</a><a lang="en" href="/fde/en/factory/">English</a></nav></header>
@@ -20,53 +20,66 @@
 <section class="section">
   <h2>같은 부품인데 왜 성적서를 다시 쓸까?</h2>
   <p>직원 약 15명이 일하는 발전소 부품 공장에는 25년치 도면과 견적서, 검사성적서가 흩어져 있었습니다. 지난 공사의 파일명을 기억하는 직원이 없으면 예전 성적서를 찾기 어려워 처음부터 다시 써야 했습니다.</p>
-  <p>10월에 이주은(DS)이 대표에게 입찰부터 납품까지의 과정을 들었습니다. 11월에는 현장에서 한 시간 동안 서류 작업을 관찰했습니다. 지난 공사 검색과 성적서 초안 작성을 우선 과제로 정하고, <strong>파일 53,713개를 공사 카드 895장</strong>으로 묶어 업무 도구 5개를 만들었습니다.</p>
+  <p>이주은(DS)은 새 도면으로 비슷한 공사를 찾고, 그때 쓴 성적서를 불러와 초안을 만들 수 있는 시제품을 개발했습니다.</p>
   <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">업무 파악부터 시제품까지 자세히 보기 →</a>
 </section>
 <section class="section">
   <h2>제가 맡은 운영 배포와 현장 검증</h2>
   <p>12월 1일 이주은에게 진단서와 GitHub 저장소, 통과 기준을 받았습니다. 시제품은 PC 한 대에서 돌아갑니다. 저는 여러 PC에서 도면과 성적서가 바뀌어도 같은 공사 카드에 반영되고, 각 직원에게 열람 권한이 있는 자료만 보이도록 설계하고 있습니다.</p>
   <figure class="eng" id="rollout" data-play>
-  <figcaption class="eng-prior"><span>2026.10–11 · 약 6주</span><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">이주은(DS)</a><span>지난 공사 검색과 성적서 초안 등 업무 도구 5개를 만들었습니다.</span><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">1단계 자료 ↗</a></figcaption>
-  <div class="eng-heading"><strong>운영 배포 · 지인(FDE)</strong><span>2026.12.01부터 진행 중</span></div>
-  <ol class="eng-st" aria-label="운영 배포 · 지인(FDE)">
-    <li class="now" style="--i:0">
-      <span class="step-no" aria-hidden="true">01</span><span class="step-status">설계 중</span>
+  <figcaption class="eng-heading discovery-heading">
+    <strong>현장 조사와 시제품 · <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">이주은(DS)</a></strong><span>2026.10–11 · 약 6주</span>
+  </figcaption>
+  <ol class="eng-st discovery" aria-label="현장 조사와 시제품 · 이주은(DS)">
+    <li class="done" style="--i:0">
+      <span class="step-no" aria-hidden="true">01</span><span class="step-status">완료</span>
+      <b>현장 조사와 업무 진단</b>
+      <span>10월에 대표에게 입찰부터 납품까지의 과정을 듣고, 11월에는 공장에서 한 시간 동안 서류 작업을 관찰했습니다. 불편한 점 다섯 가지를 진단서에 정리하고 지난 공사 검색과 성적서 초안 작성을 우선 과제로 정했습니다.</span>
+    </li>
+    <li class="done" style="--i:1">
+      <span class="step-no" aria-hidden="true">02</span><span class="step-status">완료</span>
+      <b>시제품 제작과 검색 검증</b>
+      <span>파일 53,713개를 공사 카드 895장으로 묶어 업무 도구 5개를 만들었습니다. 도면 검색 109건 중 95건(87%)에서 직원이 실제로 참고했던 공사가 상위 3개에 들었습니다.</span>
+    </li>
+  </ol>
+  <a class="discovery-link" href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">디스커버리 자료와 진단서 보기 ↗</a>
+  <div class="eng-heading rollout-heading"><strong>운영 배포 · 지인(FDE)</strong><span>2026.12.01부터 진행 중</span></div>
+  <ol class="eng-st production" start="3" aria-label="운영 배포 · 지인(FDE)">
+    <li class="now" style="--i:2">
+      <span class="step-no" aria-hidden="true">03</span><span class="step-status">설계 중</span>
       <b>Go로 변경 파일 찾기</b>
       <span>공장 PC의 도면·성적서·자재 리스트·공정사진을 읽기 전용으로 확인하고, 바뀐 파일의 정보 중 승인된 항목만 보냅니다.</span>
     </li>
-    <li class="now" style="--i:1">
-      <span class="step-no" aria-hidden="true">02</span><span class="step-status">설계 중</span>
+    <li class="now" style="--i:3">
+      <span class="step-no" aria-hidden="true">04</span><span class="step-status">설계 중</span>
       <b>Django API와 공사 카드</b>
       <span>공사 번호를 기준으로 파일을 PostgreSQL의 공사 카드에 연결합니다. 번호가 없으면 같은 폴더의 다른 파일을 확인합니다.</span>
     </li>
-    <li class="now" style="--i:2">
-      <span class="step-no" aria-hidden="true">03</span><span class="step-status">설계 중</span>
+    <li class="now" style="--i:4">
+      <span class="step-no" aria-hidden="true">05</span><span class="step-status">설계 중</span>
       <b>공사별 검색과 열람 권한</b>
       <span>로그인한 직원이 볼 수 있는 공사로 검색 범위를 제한합니다. 문서 내용 미리보기와 직접 링크에도 같은 기준을 적용합니다.</span>
     </li>
-    <li class="draft" style="--i:3">
-      <span class="step-no" aria-hidden="true">04</span><span class="step-status">초기 설계안</span>
+    <li class="draft" style="--i:5">
+      <span class="step-no" aria-hidden="true">06</span><span class="step-status">초기 설계안</span>
       <b>AWS 운영 환경</b>
       <span>EC2와 RDS에서 마지막 동기화 기록을 조회하고, 문서 워커가 만든 성적서 초안은 원본과 분리해 S3에 저장할 계획입니다.</span>
     </li>
-    <li class="todo" style="--i:4">
-      <span class="step-no" aria-hidden="true">05</span><span class="step-status">예정</span>
+    <li class="todo" style="--i:6">
+      <span class="step-no" aria-hidden="true">07</span><span class="step-status">예정</span>
       <b>운영 서버 검증</b>
       <span>공장 PC와 서버의 파일 수와 공사별 연결 내역을 대조합니다. 도면 검색 109건을 다시 평가하고 권한 밖 문서가 차단되는지 확인합니다.</span>
     </li>
-    <li class="todo" style="--i:5">
-      <span class="step-no" aria-hidden="true">06</span><span class="step-status">예정</span>
+    <li class="todo" style="--i:7">
+      <span class="step-no" aria-hidden="true">08</span><span class="step-status">예정</span>
       <b>직원과 현장 검증</b>
       <span>직원이 새 도면으로 지난 공사를 찾아 성적서 초안을 만듭니다. 저는 어떤 원본이 연결됐는지 확인하고 이주은은 작업 시간을 잽니다.</span>
     </li>
   </ol>
-  <div class="eng-heading impact-heading"><strong>효과 측정</strong><span>배포 후 2주 · 측정 전</span></div>
-  <ol class="impact-steps" aria-label="효과 측정">
-    <li><b>기록 준비 · DS + FDE</b>이주은이 작업 시작·종료 기준을 정하고, 저는 작업 종류와 소요 시간을 기록할 화면과 로그를 준비합니다.</li>
-    <li><b>작업 시간 기록 · 직원</b>직원들이 2주간 성적서, 공정사진철, 자재 리스트 작성 시간을 기록합니다.</li>
-    <li><b>결과 비교 · DS</b>이주은이 업무별 소요 시간을 배포 전 기록과 비교하고 목표 달성 여부를 확인합니다.</li>
-  </ol>
+  <div class="impact-note">
+    <strong>효과 측정 · 배포 후 2주</strong>
+    <span>제가 준비할 화면에 직원들이 작업 시간을 기록하면 이주은이 배포 전 기록과 비교할 예정입니다.</span>
+  </div>
 </figure>
 </section>
 <section class="section" id="data">

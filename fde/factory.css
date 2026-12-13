@@ -18,9 +18,8 @@
 .progress dd{margin:0}
 .hero>.eng{grid-column:1/-1;margin:0}
 
-/* A short discovery summary precedes the engineer’s rollout steps. */
+/* Discovery, rollout and follow-up measurement. */
 .eng{
-  --blue:#2051ad;
   --green:#215749;
   margin:20px 0 0;
   padding:clamp(14px,2.3vw,24px);
@@ -33,13 +32,15 @@
   overflow-wrap:anywhere;
   scroll-margin-top:12px;
 }
-.eng-prior,.eng-heading{display:flex;flex-wrap:wrap;align-items:baseline}
-.eng-prior{gap:3px 14px;padding-bottom:14px;border-bottom:1px solid #d8e0da;font-size:13px;color:#50635b}
-.eng-prior a:last-child{margin-left:auto}
-.eng-heading{justify-content:space-between;gap:4px 12px;margin:20px 0 14px;color:var(--blue)}
+.eng-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:20px 0 14px;color:var(--green)}
 .eng-heading strong{font-size:clamp(18px,2.1vw,23px);letter-spacing:-.025em}
 .eng-heading>span{font-size:13px;font-weight:650}
-.eng-heading:not(.impact-heading)>span::before{
+.eng .discovery-heading{margin-top:0}
+.eng ol.discovery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.discovery .step-no,.discovery .step-status{color:var(--green)}
+.discovery-link{display:inline-block;margin-top:10px;font-size:13px;font-weight:600}
+.rollout-heading{padding-top:20px;border-top:1px solid #d8e0da}
+.rollout-heading>span::before{
   content:"";display:inline-block;width:7px;height:7px;margin-right:7px;
   vertical-align:2px;border-radius:50%;background:currentColor;
 }
@@ -47,43 +48,33 @@
 .eng li{color:#45564f}
 .eng li b{display:block;color:#203a34;line-height:1.35}
 .eng-st li{padding:14px;border:1px solid #d5ddd9;border-radius:8px;background:#fafbf9}
-.eng-st .now{background:#f2f6ff;border-color:#c2d3f1;border-top:3px solid var(--blue);padding-top:12px}
+.eng-st .now{background:#eff6f0;border-color:#bdd4c6;border-top:3px solid var(--green);padding-top:12px}
 .eng-st .todo{border-style:dashed;background:#fff}
 .step-no{font:600 15px ui-monospace,Menlo,monospace;letter-spacing:.03em}
 .step-status{float:right;font-size:12px;font-weight:650;line-height:21px}
-.now .step-no,.now .step-status{color:var(--blue)}
+.now .step-no,.now .step-status{color:var(--green)}
 .eng-st li b{font-size:16px;margin:9px 0 6px;letter-spacing:-.02em}
-.eng .impact-heading{margin:24px 0 12px;color:var(--green)}
-.impact-heading strong{font-size:18px}
-.impact-steps li{position:relative;padding:15px 6px 0 0;border-top:2px solid #c9d9cf;font-size:13.5px}
-.impact-steps li::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--green)}
-.impact-steps li b{font-size:14px;margin-bottom:5px}
+.impact-note{
+  display:grid;gap:3px;margin-top:18px;padding-top:14px;
+  border-top:1px solid #d8e0da;color:#45564f;font-size:13.5px;
+}
+.impact-note strong{color:var(--green);font-size:15px}
 @media screen and (prefers-reduced-motion:no-preference){
   .eng.on .eng-st li{animation:rise .42s ease-out calc(var(--i) * .1s) backwards}
-  .eng.on .impact-steps{animation:rise .42s ease-out .65s backwards}
+  .eng.on .impact-note{animation:rise .42s ease-out .85s backwards}
 }
 @media(max-width:850px){
   .eng ol.eng-st{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .eng-prior a:last-child{margin-left:0}
 }
 @media(max-width:600px){
-  .eng-prior{gap:4px 10px}
-  .eng-prior span:nth-child(3){flex-basis:100%}
   .eng-heading{margin:16px 0 10px}
-  .eng ol.eng-st,.eng ol.impact-steps{grid-template-columns:minmax(0,1fr);gap:8px}
+  .eng ol.eng-st{grid-template-columns:minmax(0,1fr);gap:8px}
   .eng-st li,.eng-st .now{position:relative;padding:12px 12px 12px 42px}
   .eng-st .now{border-width:1px 1px 1px 3px;padding-left:40px}
   .step-no{position:absolute;left:11px;top:14px;font-size:13px}
   .step-status{margin:0 0 3px 6px;font-size:11.5px}
   .eng-st li b{font-size:15px;margin:0 0 5px}
   .eng-st li>span:last-child{display:block;clear:both;margin-left:-29px}
-  .eng ol.impact-steps{gap:0;padding-left:4px}
-  .impact-steps li{border:0;border-left:2px solid #c9d9cf;padding:0 0 16px 14px}
-  .impact-steps li:last-child{border-color:transparent;padding-bottom:0}
-  .impact-steps li::before{top:5px;left:-5px}
-}
-
-@media(max-width:600px){
   .factory.wrap{padding-top:12px}
   .factory-intro{padding-top:4px}
   .factory h1 span{font-size:23px;line-height:1.36}
