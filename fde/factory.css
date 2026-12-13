@@ -96,3 +96,13 @@
   .progress{gap:10px 14px;font-size:15px}
   .hero .sheet{min-width:0}
 }
+
+/* Compare prototype evidence and proposed production rules side by side. */
+.factory .data-rules{table-layout:fixed;line-height:1.6}
+.data-rules th:first-child{width:44%}
+.data-rules strong{color:#215749}
+.data-rules td+td{border-left:1px solid #d8e0da}
+@media(max-width:600px){
+  .factory .data-rules :is(td,th){padding:10px 8px}
+  .data-rules th:first-child{width:46%}
+}

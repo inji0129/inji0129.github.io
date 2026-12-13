@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Factory AX rollout · IN JI</title>
   <link rel="stylesheet" href="/fde/style.css?v=ax24">
-  <link rel="stylesheet" href="/fde/factory.css?v=rollout2">
+  <link rel="stylesheet" href="/fde/factory.css?v=data3">
 </head>
 <body>
 <header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a lang="ko" href="/fde/factory/">한국어</a></nav></header>
@@ -18,56 +18,68 @@
 </div>
 
 <section class="section">
-  <h2>What I received</h2>
-  <p>On December 1, Jueun Lee (DS) shared the diagnosis report, GitHub repository and acceptance criteria with me.</p>
-  <p>Her prototype links <strong>53,713 files</strong> to <strong>895 job cards</strong> and includes five tools. When searching by similar drawings, the intended job ranked in the top three in <strong>95 of 109 tests (87%)</strong>.</p>
+  <h2>Why staff rewrote reports for repeat orders</h2>
+  <p>At a factory with about 15 employees making parts for power plants, drawings, quotes and inspection reports had accumulated across folders for 25 years. If nobody remembered a file name, staff often rewrote the report for a part they had already made.</p>
+  <p>In October, Jueun Lee (DS) learned how a job moved from bid to delivery. In November, she spent an hour watching the paperwork on site. She prioritized past-job search and report drafting, then grouped <strong>53,713 files into 895 job cards</strong> to build five tools.</p>
   <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">See the discovery work and prototype →</a>
 </section>
 <section class="section">
   <h2>My role in the rollout and field tests</h2>
-  <p>Jueun and I have worked together on the rollout since December 1. I’m designing how the server receives changes from factory PCs and how it limits each employee’s access to documents.</p>
+  <p>On December 1, Jueun shared the diagnosis report, GitHub repository and acceptance criteria with me. Her prototype runs on one PC. I’m designing how changes to drawings and reports across multiple PCs update the same job card, with access limited to authorized staff.</p>
   <figure class="eng" id="rollout" data-play>
-  <figcaption class="eng-prior"><span>Oct–Nov 2026 · ~6 weeks</span><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee (DS)</a><span>Oct: Workflow review → Nov: Discovery, diagnosis report and prototype</span><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">Phase 1 materials ↗</a></figcaption>
+  <figcaption class="eng-prior"><span>Oct–Nov 2026 · ~6 weeks</span><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee (DS)</a><span>Built five tools, including past-job search and report drafting.</span><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">Phase 1 materials ↗</a></figcaption>
   <div class="eng-heading"><strong>Production rollout · IN JI (FDE)</strong><span>In progress since Dec 1, 2026</span></div>
   <ol class="eng-st" aria-label="Production rollout · IN JI (FDE)">
     <li class="now" style="--i:0">
       <span class="step-no" aria-hidden="true">01</span><span class="step-status">In design</span>
-      <b>Go sync agent</b>
-      <span>Open original files on factory PCs in read-only mode and send only approved metadata changes to the server.</span>
+      <b>File changes with Go</b>
+      <span>Read drawings, inspection reports, materials lists and process photos without modifying them. Send only approved metadata for changed files.</span>
     </li>
     <li class="now" style="--i:1">
       <span class="step-no" aria-hidden="true">02</span><span class="step-status">In design</span>
-      <b>Django API and PostgreSQL</b>
-      <span>Link changes to job cards and resume interrupted transfers from the last checkpoint without creating duplicates.</span>
+      <b>Django API and job cards</b>
+      <span>Link each file to a job card in PostgreSQL by job number. When it’s missing, check other files in the same folder.</span>
     </li>
     <li class="now" style="--i:2">
       <span class="step-no" aria-hidden="true">03</span><span class="step-status">In design</span>
-      <b>Sign-in and job permissions</b>
-      <span>Define which jobs each employee can access and apply the same rules to search results and direct document links.</span>
+      <b>Search and document access</b>
+      <span>Limit searches to jobs the signed-in employee can access. Apply the same rule to text previews and direct document links.</span>
     </li>
     <li class="draft" style="--i:3">
       <span class="step-no" aria-hidden="true">04</span><span class="step-status">Initial design</span>
       <b>AWS infrastructure</b>
-      <span>Keep synced records available through EC2 and RDS when factory PCs are off. Monitor sync delays in CloudWatch.</span>
+      <span>Serve the latest synced records through EC2 and RDS. Store the document worker’s report drafts in S3, separate from originals.</span>
     </li>
     <li class="todo" style="--i:4">
       <span class="step-no" aria-hidden="true">05</span><span class="step-status">Planned</span>
       <b>Production checks</b>
-      <span>Compare file counts, rerun the 109 search queries and test direct links to restricted documents.</span>
+      <span>Reconcile file counts and job assignments, rerun the 109 drawing searches and test direct links to restricted documents.</span>
     </li>
     <li class="todo" style="--i:5">
       <span class="step-no" aria-hidden="true">06</span><span class="step-status">Planned</span>
       <b>On-site walkthrough</b>
-      <span>As an employee finds a job and drafts a report, I’ll trace sync and access errors while Jueun times the task.</span>
+      <span>An employee uses a new drawing to find a past job and draft a report. I’ll trace the source documents while Jueun times the task.</span>
     </li>
   </ol>
   <div class="eng-heading impact-heading"><strong>Measuring impact</strong><span>Two weeks after rollout · Not yet measured</span></div>
   <ol class="impact-steps" aria-label="Measuring impact">
-    <li><b>Set up tracking · DS + FDE</b>Jueun defines when each task starts and ends. I’ll build the time-entry screen and logging.</li>
+    <li><b>Set up tracking · DS + FDE</b>Jueun defines when each task starts and ends. I’ll build the screen and logs to record task type and elapsed time.</li>
     <li><b>Record task times · Staff</b>For two weeks, staff will log time spent on inspection reports, process photo books and materials lists.</li>
     <li><b>Compare results · DS</b>Jueun will compare times for each task against the baseline and check whether staff met the targets.</li>
   </ol>
 </figure>
+</section>
+<section class="section" id="data">
+  <h2>Where does a drawing without a job number belong?</h2>
+  <p>A job card brings together the drawings, materials lists, inspection reports and process photos for one job. About half the files lacked a job number. Jueun hid known job numbers and tested how reliably neighboring files could identify the right job.</p>
+  <table class="data-rules">
+    <thead><tr><th scope="col">Jueun’s prototype findings</th><th scope="col">Rules I plan to use in production</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Job assignment</strong><br>Files in the same folder identified the right job 94.5% of the time. The parent folder was right only 56% of the time.</td><td>Automatically link a file only if the other files in its folder point to a single job. If numbers conflict or none are available, leave the file unassigned for staff review.</td></tr>
+      <tr><td><strong>Reading parts lists</strong><br>Parts list accuracy was 100% for original CAD drawings and 83% for scans.</td><td>Prefer the original CAD file when both versions exist. Leave uncertain entries blank for staff to verify.</td></tr>
+      <tr><td><strong>Similar-drawing search</strong><br>The job staff had actually used as a reference ranked in the top three in 95 of 109 searches (87%).</td><td>Compare the new drawing’s parts list with those from past jobs. Repeat the 109 queries in production to see how often the reference job ranks in the top three.</td></tr>
+    </tbody>
+  </table>
 </section>
 <section class="section">
   <h2>On-site constraints</h2>
@@ -87,7 +99,7 @@
   <h3>Looking up a job after hours</h3>
 <p>Staff may need to check a past job in the evening or on weekends. I chose to keep EC2 and RDS running around the clock. The design lets staff search the last synced job cards and see when they were updated, even if the factory PC is off. New updates and access to originals still depend on the on-site connection.</p>
   <h3>Read-only access to originals</h3>
-  <p>Jueun’s prototype repository already blocks edits, deletions and moves of original files. To keep that safeguard in production, I’m designing the Go agent to open files read-only and send only approved metadata changes to the server. The document worker would store drafts separately in S3.</p>
+  <p>Jueun’s prototype repository already blocks edits, deletions and moves of original files. To keep that safeguard in production, I’m designing the Go agent to open files read-only and send only approved metadata changes to the server. The document worker would store drafts separately in S3. The logging design excludes part names, plant names and prices.</p>
 </section>
 <section class="section">
   <h2>How I’ll verify the DS criteria in production</h2>
@@ -102,7 +114,7 @@
   </table>
 </section>
 <section class="section">
-  <h2>First test · Follow one job from search to draft</h2><p>We plan to watch one employee find a previous job, check its source files and draft an inspection report. Jueun Lee (DS) will time the task while I trace the files used and investigate any sync or permission errors.</p>
+  <h2>First test · Follow one job from search to draft</h2><p>An employee will use a new drawing to find a previous order for the same plant and part, then draft a report from that order. The employee will enter the new measurements, pass or fail decision and signature. I’ll check that the draft uses only the intended job’s documents while Jueun Lee (DS) times the process from search to draft.</p>
 </section>
 <section class="section">
   <h2>Current status</h2>
