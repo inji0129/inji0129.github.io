@@ -109,3 +109,28 @@ main>.skillset{border:0;border-top:1px solid #cad4cd;padding:26px 0}
  .filters button{padding:7px 12px}
 }
 @media(prefers-reduced-motion:no-preference){#skills dd span{animation:rise .28s ease-out}}
+
+.sheet meter{width:100%;height:18px;display:block;margin-top:8px}
+.sheet meter::-webkit-meter-optimum-value{background:#28664f}
+.roles{table-layout:fixed;font-size:15px}
+.roles th:first-child{width:25%}
+.roles td{vertical-align:top;overflow-wrap:anywhere}
+.roles td:first-child{font-weight:700;color:#215749}
+@media(max-width:600px){
+ .roles,.roles tbody,.roles tr,.roles td{display:block;width:100%}
+ .roles tr:first-child{display:none}
+ .roles td{border:0;padding:5px 0}
+ .roles td:first-child{background:#e8eee6;padding:8px}
+ .roles td:last-child{padding-bottom:18px}
+ .sheet b{font-size:21px}
+}
+.ax-map{background:#f0f4ef;padding:clamp(12px,3vw,24px);border:1px solid #c8d7ce;border-radius:12px;margin:24px 0}
+.ax-layer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.ax-node{background:white;padding:15px;border-radius:7px;border:1px solid #cad7ce;font-size:15px;overflow-wrap:anywhere}
+.ax-node span{display:block;font-size:14px;margin-top:4px}
+.ax-node:only-child{background:#204f42;color:white;border:none;text-align:center}
+.ax-path{text-align:center;font-weight:700;color:#306451;font-size:14px;padding:7px}
+.ax-ops{border-top:1px dashed #95ac9e;margin-top:16px;padding-top:12px;font-size:13px}
+@media screen and (prefers-reduced-motion:no-preference){.ax-map.playing .ax-layer{animation:rise .6s var(--step) backwards}}
+
+.ax-map~h3{margin:24px 0 8px}
