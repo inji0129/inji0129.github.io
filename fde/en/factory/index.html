@@ -21,7 +21,7 @@
 <img class="factory-art" src="/fde/factory-network.svg?v=lan1" alt="Planned Phase 1: two browsers connect over the factory LAN to one Windows PC hosting the app and shared folder; no cloud" width="560" height="350">
 </div>
 
-<nav class="case-index" aria-label="Case study sections"><a href="#context">Context</a><a href="#status">Status</a><a href="#demo">Demo</a><a href="#architecture">Architecture</a><a href="#data">File rules</a><a href="#prototype">Prototype</a><a href="#impact">Targets</a></nav>
+<nav class="case-index" aria-label="Case study sections"><a href="#context">Context</a><a href="#status">Status</a><a href="#demo">Workflow</a><a href="#architecture">Architecture</a><a href="#data">File rules</a><a href="#prototype">Prototype</a><a href="#impact">Targets</a></nav>
 <section class="section" id="context">
   <h2><span class="part-no">01</span>Why staff rewrote reports for repeat orders</h2>
   <p>At a factory with about 15 employees making parts for power plants, drawings, quotes and inspection reports had accumulated across folders for 25 years. If nobody remembered a file name, staff often rewrote the report for a part they had already made.</p>
@@ -34,16 +34,18 @@
   <dl class="progress">
     <dt>November 2026</dt><dd>Phase 1 design approved: prioritize finding past documents and drafting repeat inspection certificates.</dd>
     <dt>December 2026</dt><dd>Jueun Lee (DS) handed off the discovery findings and prototype to IN JI (FDE).</dd>
-    <dt>Now</dt><dd>Phase 1 is in development and has not been deployed. The synthetic demo and the local read-only check are separate from deployment.</dd>
+    <dt>Now</dt><dd>I connected the web UI to the existing search engine. The shared-folder workflow and certificate drafting are in development.</dd>
   </dl>
 </section>
 <section class="section" id="demo">
-  <h2><span class="part-no">03</span>What runs now</h2>
-  <div class="constraints"><div><b>Implemented demo · Synthetic data only</b><span>FastAPI, running on Uvicorn, serves the React and TypeScript frontend built with Vite and styled with Tailwind CSS. The Python RealFinder engine runs searches against synthetic data, and the UI shows the results and their document lists. This is not a live factory system.</span></div></div>
-  <div class="walkthrough">
-    <h3>Separate local read-only check</h3>
-    <p>The check reads names only and keeps counts in memory, grouped by number and file type. It does not read document contents, modify files or persist the counts. This is an inventory check, not validation of file contents, job matching or search accuracy.</p>
-  </div>
+  <h2><span class="part-no">03</span>Two desks, one job: which drawing is current?</h2>
+  <p>The owner handles quotes and contracts. The director tracks work in progress on another PC. If the owner saves a drawing locally, the director has to find it again or ask for a copy. Once both copies change, someone has to check which version to use.</p>
+  <p>Rather than synchronizing two working folders, I chose one shared folder per new job. Both people keep their own computers. The shared PC hosts the application and files, so neither person has to move desks.</p>
+  <dl class="progress">
+    <dt>Find</dt><dd>In the React and TypeScript UI, the owner searches by item. FastAPI calls the existing Python engine through <code>RealFinder.search()</code> and <code>RealFinder.card()</code> to show matching jobs and their documents.</dd>
+    <dt>Copy</dt><dd>The planned workflow checks permissions and destination on the host before copying the selected drawing into the new job folder. The original stays untouched.</dd>
+    <dt>Continue</dt><dd>The director will open the same job from the other PC, see where the drawing came from and start a certificate without asking the owner to send a file.</dd>
+  </dl>
 </section>
 <section class="section" id="architecture">
   <h2><span class="part-no">04</span>How the on-site system will work</h2>
@@ -91,7 +93,7 @@
 </section>
 <section class="section" id="prototype">
   <h2><span class="part-no">06</span>What the earlier prototype found</h2>
-  <p>In discovery, Jueun Lee grouped 53,713 files into 895 job cards and built five tools. About half the files lacked a job reference. The figures below are historical prototype results, not results from the current demo or a deployed system.</p>
+  <p>In discovery, Jueun Lee grouped 53,713 files into 895 job cards and built five tools. About half the files lacked a job reference. These figures come from the earlier prototype, not the planned deployment.</p>
   <div class="evidence">
     <div class="evidence-labels"><b>Prototype evidence · DS</b><b>How to read it</b></div>
     <div class="evidence-row">
