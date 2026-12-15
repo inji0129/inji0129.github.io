@@ -18,7 +18,7 @@
   <div class="team"><strong>Forward Deployed Engineer · 지인</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Deployment Strategist · 이주은 →</a></div>
   <a class="demo-cta" href="#architecture">설치 구조와 설계 이유 보기<svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
 </div>
-<img class="factory-art" src="/fde/factory-network.svg?v=lan1" alt="Phase 1 설계: 사내망 브라우저 두 대가 윈도우 PC의 FastAPI와 Python 엔진에 접속합니다. 원본은 읽기 전용이고 새 문서는 공유 폴더에 둡니다." width="560" height="350">
+<img class="factory-art" src="/fde/factory-network.svg?v=staff1" alt="Phase 1 설계: 직원들이 사내망 브라우저로 윈도우 PC의 FastAPI와 Python 엔진에 접속합니다. 원본은 읽기 전용이고 새 문서는 공유 폴더에 둡니다." width="560" height="350">
 </div>
 
 <nav class="case-index" aria-label="페이지 목차"><a href="#context">현장 문제</a><a href="#demo">업무 흐름</a><a href="#roles">역할과 단계</a><a href="#data">분류 기준</a><a href="#architecture">설치 구조</a><a href="#validation">검증 계획</a><a href="#status">진행 상황</a><a href="#impact">목표 시간</a></nav>
@@ -34,10 +34,10 @@
   <p>11월 진단서 발표에서 공장 고객은 설계대로 진행하기로 결정했습니다. Phase 1은 지난 공사 찾기와 새 공사 폴더부터 만들고, 그다음 지난 성적서를 불러오는 순서입니다.</p>
   <div class="rationale">
     <details open><summary>① 지난 공사의 서류 찾기</summary>
-      <p>대표가 품명의 일부를 입력하면 공사별 결과가 나옵니다. 공사를 선택하면 도면과 성적서가 종류별로 몇 개 있는지, 어떤 서류가 있는지 한 화면에서 확인할 수 있습니다. 검색과 목록 조회까지 구현했습니다. 문서 본문 검색과 유사 도면 추천은 다음 작업입니다.</p>
+      <p>직원이 품명의 일부를 입력하면 공사별 결과가 나옵니다. 공사를 선택하면 도면과 성적서가 종류별로 몇 개 있는지, 어떤 서류가 있는지 한 화면에서 확인할 수 있습니다. 검색과 목록 조회까지 구현했습니다. 문서 본문 검색과 유사 도면 추천은 다음 작업입니다.</p>
     </details>
     <details open><summary>② 이번 공사로 사본 만들기 · 설계</summary>
-      <p>대표가 가져올 서류와 진행 중인 공사를 고르면 복사 전에 원본과 목적지를 나란히 보여 줍니다. 옛 폴더는 옮기지 않습니다. 새 공사에만 표준 폴더를 만들고, 같은 이름이 있으면 번호를 붙입니다. 일부만 성공했다면 실제로 만든 수와 실패 이유를 구분합니다.</p>
+      <p>복사 권한이 있는 직원이 가져올 서류와 진행 중인 공사를 고르면 복사 전에 원본과 목적지를 나란히 보여 줍니다. 옛 폴더는 옮기지 않습니다. 새 공사에만 표준 폴더를 만들고, 같은 이름이 있으면 번호를 붙입니다. 일부만 성공했다면 실제로 만든 수와 실패 이유를 구분합니다.</p>
     </details>
     <details open><summary>③ 성적서 초안에서 사람이 확인할 칸 · 설계</summary>
       <p>직전 차수가 확실할 때만 지난 성적서를 추천합니다. 머리글은 이번 공사 자료에서만 채우고 칸마다 출처를 표시합니다. 도면 치수와 공차는 지난 성적서에서 가져오되 확인이 필요하다고 표시합니다. 모르는 값과 실측값·판정·서명은 비워 둡니다. 사람이 엑셀에서 저장한 뒤에는 앱이 다시 쓰지 않습니다.</p>
@@ -55,7 +55,7 @@
     <li class="done" style="--i:0">
       <span class="step-no" aria-hidden="true">01</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 7a4 4 0 1 1 8 0 4 4 0 1 1-8 0M17 4a4 4 0 0 1 0 7m1 3q4 1 4 6"/></svg><span class="step-status">완료</span>
       <b>현장 조사와 업무 진단</b>
-      <span>10월에 대표에게 입찰부터 납품까지의 과정을 듣고, 11월에는 공장에서 한 시간 동안 서류 작업을 관찰했습니다. 불편한 점 다섯 가지를 진단서에 정리하고 지난 공사 검색과 성적서 초안 작성을 우선 과제로 정했습니다.</span>
+      <span>10월에 현장 인터뷰로 입찰부터 납품까지의 과정을 파악하고, 11월에는 공장에서 한 시간 동안 서류 작업을 관찰했습니다. 불편한 점 다섯 가지를 진단서에 정리하고 지난 공사 검색과 성적서 초안 작성을 우선 과제로 정했습니다.</span>
     </li>
     <li class="done" style="--i:1">
       <span class="step-no" aria-hidden="true">02</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M15 15l6 6"/></svg><span class="step-status">완료</span>
@@ -73,8 +73,8 @@
     </li>
     <li class="now" style="--i:3">
       <span class="step-no" aria-hidden="true">04</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span class="step-status">설계 중</span>
-      <b>두 PC에서 같은 공사 열기</b>
-      <span>대표가 고른 서류를 상무가 자기 자리에서 바로 찾을 수 있도록, 두 브라우저가 공용 PC의 같은 공사 목록과 공유 폴더를 보게 설계했습니다.</span>
+      <b>직원별 접근 권한 설계</b>
+      <span>직원들이 같은 검색 화면을 쓰되, 문서를 열람하는 권한과 새 공사에 사본이나 초안을 만드는 권한을 구분합니다.</span>
     </li>
     <li class="todo" style="--i:4">
       <span class="step-no" aria-hidden="true">05</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span class="step-status">개발 예정</span>
@@ -89,12 +89,12 @@
     <li class="todo" style="--i:6">
       <span class="step-no" aria-hidden="true">07</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-10"/></svg><span class="step-status">설치 예정</span>
       <b>공장 안 윈도우 PC 한 대</b>
-      <span>앱과 공유 폴더를 함께 둡니다. 대표와 상무는 사내망 브라우저로 접속합니다. 재시작 후 자동 실행, 권한과 백업 복구를 점검합니다.</span>
+      <span>앱과 새 공사 공유 폴더를 한 대에 두고 직원들은 사내망 브라우저로 접속합니다. 재시작 후 자동 실행, 권한과 백업 복구를 점검합니다.</span>
     </li>
     <li class="todo" style="--i:7">
       <span class="step-no" aria-hidden="true">08</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg><span class="step-status">측정 예정</span>
       <b>검색부터 초안까지 실측</b>
-      <span>대표와 상무가 각자 한 건씩 작업합니다. 저는 원본 보호와 서류 연결을 검증하고 이주은은 직원 교육과 시간 측정을 맡습니다.</span>
+      <span>현장 직원들이 각자 맡은 업무에 필요한 서류를 찾아봅니다. 저는 원본 보호와 서류 연결을 검증하고 이주은은 직원 교육과 시간 측정을 맡습니다.</span>
     </li>
   </ol>
   <div class="impact-note">
@@ -123,12 +123,12 @@
   </div>
 </section>
 <section class="section" id="architecture">
-  <h2><span class="part-no">05</span>PC는 두 대인데, 어느 쪽 파일이 최신일까?</h2>
-  <p>대표는 견적과 계약을 맡고, 상무는 공사 진행 상황을 관리합니다. 두 사람은 각자 PC를 쓰지만 같은 공사의 도면과 성적서가 필요합니다. 대표가 지난 도면을 찾아 자기 PC에 저장하면 상무가 그 파일을 바로 볼 수 없습니다. 파일을 주고받아 각자 수정하면 어느 쪽이 최신인지 다시 확인해야 합니다.</p>
-  <p>그래서 두 PC의 파일을 서로 복제하는 대신 <strong>새 공사의 작업 폴더를 한 곳에 두기로 했습니다.</strong> 공장 안의 공용 윈도우 PC가 웹앱과 공유 폴더를 맡습니다. 두 사람은 자리를 옮기거나 프로그램을 따로 설치할 필요 없이 각자 브라우저로 같은 공사를 엽니다. 자료는 공장 밖으로 보내지 않습니다.</p>
+  <h2><span class="part-no">05</span>개인 PC에 흩어진 서류를 어떻게 함께 쓸까?</h2>
+  <p>견적을 검토할 때도, 제작을 준비할 때도, 검사성적서를 작성할 때도 같은 공사의 도면이 필요합니다. 그런데 파일을 각자 PC에 보관하면 다른 직원은 저장 위치를 아는 사람에게 먼저 물어봐야 합니다. 파일을 전달받아 따로 수정하면 어떤 버전으로 작업해야 하는지도 확인해야 합니다.</p>
+  <p>저는 <strong>기존 서류는 한 곳에서 검색하고, 새 공사 서류는 한 곳에 저장하는 방식</strong>을 선택했습니다. 과거 자료를 일괄 이동하지 않고 검색 색인으로 연결합니다. 공장 안의 공용 윈도우 PC 한 대에 웹앱과 새 공사 공유 폴더를 두고, 직원들은 각자 쓰던 PC에서 사내망 브라우저로 접속합니다. 자료는 공장 밖으로 보내지 않습니다.</p>
   <figure class="ax-map">
     <figcaption>Phase 1 설치 설계 · 공장 사내망</figcaption>
-    <div class="ax-pair"><b>대표 PC · 브라우저</b><b>상무 PC · 브라우저</b></div>
+    <div class="ax-box"><b>직원 PC · 사내망 브라우저</b>공사 검색 · 서류 열람 · 권한에 따른 문서 작성</div>
     <div class="ax-route">↕ &nbsp; 사내망에서 화면 요청 · 검색 결과 응답</div>
     <div class="ax-host">
       <strong>공용 Windows PC 한 대 · 앱과 공유 폴더</strong>
@@ -142,15 +142,15 @@
       </div>
     </div>
   </figure>
-  <h3>대표가 찾은 도면이 상무의 작업으로 이어지는 과정</h3>
+  <h3>검색부터 성적서 작성까지, 공사 단위로 이어지는 업무</h3>
   <dl class="progress">
-    <dt>대표 PC · 찾기</dt><dd>대표가 품명을 입력하면 React 화면이 <code>GET /api/jobs</code>로 검색을 요청합니다. FastAPI는 기존 Python 엔진의 <code>RealFinder.search()</code>로 검색 색인을 조회하고, 공사를 선택하면 <code>RealFinder.card()</code>에서 서류 목록을 가져옵니다.</dd>
-    <dt>공용 PC · 저장</dt><dd>대표가 도면을 골라 ‘이번 공사로 사본’을 누르면 서버가 권한과 저장 위치를 확인한 뒤 새 공사 폴더에 복사하도록 설계했습니다. 지난 공사의 원본은 그대로 둡니다. 앱에서 허용할 파일 작업은 새 공사 폴더 생성, 서류 복사, 성적서 초안 생성 세 가지입니다.</dd>
-    <dt>상무 PC · 이어 쓰기</dt><dd>상무가 같은 공사를 열면 공유 폴더에 들어온 도면과 가져온 출처를 볼 수 있도록 합니다. 상무는 지난 성적서를 골라 새 초안을 만들고, 이번 검사에서 잰 값과 판정은 엑셀에서 직접 입력합니다. 완성한 파일은 같은 공사 폴더에 남습니다.</dd>
+    <dt>서류 검색</dt><dd>직원이 품명을 입력하면 React 화면이 <code>GET /api/jobs</code>로 검색을 요청합니다. FastAPI는 기존 Python 엔진의 <code>RealFinder.search()</code>로 검색 색인을 조회하고, 공사를 선택하면 <code>RealFinder.card()</code>에서 서류 목록을 가져옵니다.</dd>
+    <dt>사본 생성</dt><dd>직원이 도면을 골라 ‘이번 공사로 사본’을 누르면 서버가 권한과 저장 위치를 확인한 뒤 새 공사 폴더에 복사하도록 설계했습니다. 지난 공사의 원본은 그대로 둡니다. 앱에서 허용할 파일 작업은 새 공사 폴더 생성, 서류 복사, 성적서 초안 생성 세 가지입니다.</dd>
+    <dt>성적서 작성</dt><dd>검사 담당자는 같은 공사를 열어 이전 단계에서 가져온 도면과 출처를 확인합니다. 작성 권한이 있으면 지난 성적서를 바탕으로 초안을 만들고, 이번 검사에서 잰 값과 판정은 엑셀에서 직접 입력합니다. 완성한 파일은 해당 공사의 공유 폴더에 남습니다.</dd>
   </dl>
   <div class="rationale">
     <h3>한 대에 모았을 때 생기는 위험과 대책</h3>
-    <details open><summary>서버 PC가 꺼지면 두 사람 모두 조회할 수 없습니다</summary>
+    <details open><summary>공용 PC에 장애가 생기면 직원 전체의 검색이 중단됩니다</summary>
       <p>별도 클라우드 비용과 동기화 오류를 줄이는 대신 한 대에 의존합니다. 윈도우 서비스로 재부팅 후 자동 시작을 설정하고, 공장 안 별도 장치에 작업 기록과 새 서류를 백업할 계획입니다. 현장에서는 재시작 후 접속과 백업 복구까지 시험합니다.</p>
     </details>
     <details><summary>앱 권한과 공유 폴더 권한을 따로 확인합니다</summary>
@@ -182,7 +182,7 @@
   <dl class="progress">
     <dt>구현</dt><dd>기존 자료 엔진을 새 웹 화면에 연결해 공사 검색과 서류 목록 조회를 구현했습니다.</dd>
     <dt>설계 중</dt><dd>옛 공사와 새 공사를 함께 검색하되, 새 공사 공유 폴더에만 사본과 초안을 만들도록 저장 경로와 역할별 권한을 정하고 있습니다.</dd>
-    <dt>현장 검증 계획</dt><dd>대표가 고른 도면을 상무가 자기 PC에서 다시 검색하거나 전달받지 않고 열 수 있는지, 같은 이름의 사본을 다시 만들어도 기존 파일이 보존되는지 확인합니다.</dd>
+    <dt>현장 검증 계획</dt><dd>서로 다른 PC에서 같은 공사를 찾아 필요한 서류를 열 수 있는지 확인합니다. 열람 전용 계정으로는 사본과 초안을 만들 수 없는지, 같은 이름으로 저장해도 기존 파일이 보존되는지도 시험합니다.</dd>
   </dl>
 </section>
 <section class="section" id="impact">

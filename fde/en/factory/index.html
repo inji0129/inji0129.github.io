@@ -18,7 +18,7 @@
   <div class="team"><strong>Forward Deployed Engineer · IN JI</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Deployment Strategist · Jueun Lee →</a></div>
   <a class="demo-cta" href="#architecture">Read the architecture <svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
 </div>
-<img class="factory-art" src="/fde/factory-network.svg?v=lan1" alt="Planned Phase 1: two browsers connect over the factory LAN to one Windows PC hosting the app and shared folder; no cloud" width="560" height="350">
+<img class="factory-art" src="/fde/factory-network.svg?v=staff1" alt="Planned Phase 1: staff connect from their browsers over the factory LAN to one Windows PC hosting the app and shared folder; no cloud" width="560" height="350">
 </div>
 
 <nav class="case-index" aria-label="Case study sections"><a href="#context">Context</a><a href="#status">Status</a><a href="#demo">Workflow</a><a href="#architecture">Architecture</a><a href="#data">File rules</a><a href="#prototype">Prototype</a><a href="#impact">Targets</a></nav>
@@ -38,21 +38,21 @@
   </dl>
 </section>
 <section class="section" id="demo">
-  <h2><span class="part-no">03</span>Two desks, one job: which drawing is current?</h2>
-  <p>The owner handles quotes and contracts. The director tracks work in progress on another PC. If the owner saves a drawing locally, the director has to find it again or ask for a copy. Once both copies change, someone has to check which version to use.</p>
-  <p>Rather than synchronizing two working folders, I chose one shared folder per new job. Both people keep their own computers. The shared PC hosts the application and files, so neither person has to move desks.</p>
+  <h2><span class="part-no">03</span>How can staff find documents across individual PCs?</h2>
+  <p>Estimating, production and inspection may all require the same drawing. If it lives on one person’s PC, colleagues have to ask where to find it. Once copies circulate, they also have to check which version to use.</p>
+  <p>I chose to index past documents in place and give each new job a shared folder. Staff will search from their own browsers, with separate permissions for reading, copying and creating documents.</p>
   <dl class="progress">
-    <dt>Find</dt><dd>In the React and TypeScript UI, the owner searches by item. FastAPI calls the existing Python engine through <code>RealFinder.search()</code> and <code>RealFinder.card()</code> to show matching jobs and their documents.</dd>
+    <dt>Find</dt><dd>In the React and TypeScript UI, staff search by item. FastAPI calls the existing Python engine through <code>RealFinder.search()</code> and <code>RealFinder.card()</code> to show matching jobs and their documents.</dd>
     <dt>Copy</dt><dd>The planned workflow checks permissions and destination on the host before copying the selected drawing into the new job folder. The original stays untouched.</dd>
-    <dt>Continue</dt><dd>The director will open the same job from the other PC, see where the drawing came from and start a certificate without asking the owner to send a file.</dd>
+    <dt>Continue</dt><dd>Inspection staff will open the same job, check the source of the drawing and, if authorized, draft a certificate without requesting another copy.</dd>
   </dl>
 </section>
 <section class="section" id="architecture">
   <h2><span class="part-no">04</span>How the on-site system will work</h2>
-  <p>Two staff members will use browsers on the factory LAN. One on-site Windows PC will host the app and the shared folder. All Phase 1 processing and storage stay on site; no cloud service or file sync is needed.</p>
+  <p>Staff will use their own browsers on the factory LAN. One on-site Windows PC will host the app and the shared folder. All Phase 1 processing and storage stay on site; no cloud service or file sync is needed.</p>
   <figure class="ax-map">
     <figcaption>Phase 1 design · Factory LAN</figcaption>
-    <div class="ax-pair"><b>Owner’s browser</b><b>Director’s browser</b></div>
+    <div class="ax-box"><b>Staff browsers on the factory LAN</b>Shared search · Document viewing · Role-based editing</div>
     <div class="ax-route">↕ Requests and results on the local network</div>
     <div class="ax-host">
       <strong>One Windows host</strong>
@@ -70,7 +70,7 @@
     <h3>Application and storage</h3>
     <details open><summary>Browser, API and Python engine</summary><p>The browser sends requests to FastAPI. The API calls the Python engine to search past jobs and list their documents. File access and new outputs go through the backend, not directly from the browser to folder paths.</p></details>
     <details open><summary>Local accounts, sessions and auditing</summary><p>SQLite is planned for user accounts, sessions and an audit log on the host PC. The backend will check the signed-in session and record who performed each write. The new shared folder is separate from the read-only originals.</p></details>
-    <details open><summary>What if the host goes down?</summary><p>Both browsers lose access. Before installation I’ll test automatic restart as a Windows service and recovery from a separate on-site backup. Updates will be made on site unless the customer authorizes remote maintenance.</p></details>
+    <details open><summary>What if the host goes down?</summary><p>Search becomes unavailable to everyone. Before installation I’ll test automatic restart as a Windows service and recovery from a separate on-site backup. Updates will be made on site unless the customer authorizes remote maintenance.</p></details>
     <details><summary>When cloud or Go might be reconsidered</summary><p>AWS and Go-based sync are options only after Phase 2, if off-site search proves necessary and the customer approves it.</p></details>
   </div>
 </section>

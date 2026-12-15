@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" width="560" height="350" fill="none" font-family="system-ui, sans-serif">
-  <title>Phase 1 design: two browsers, one Windows host on the factory LAN</title>
+  <title>Phase 1 design: staff browsers, one Windows host on the factory LAN</title>
   <defs>
     <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ceddd3"/></pattern>
     <g id="browser" stroke="#29644f" stroke-width="2" stroke-linecap="round">
@@ -9,15 +9,13 @@
   </defs>
   <rect width="560" height="350" rx="20" fill="#f1f5ef"/>
   <rect width="560" height="350" rx="20" fill="url(#dots)"/>
-  <g stroke="#28684e" stroke-width="2"><path d="M135 64v28h290V64M280 92v26"/></g>
+  <g stroke="#28684e" stroke-width="2"><path d="M280 64v54"/></g>
   <use href="#arrow" x="280" y="118"/>
   <rect x="205" y="78" width="150" height="28" rx="14" fill="#deece1"/>
   <g font-size="15" font-weight="650" fill="#174c3a">
     <text x="280" y="97" text-anchor="middle">Factory LAN</text>
-    <rect x="28" y="14" width="214" height="50" rx="10" fill="#fff" stroke="#a4bfac"/>
-    <rect x="318" y="14" width="214" height="50" rx="10" fill="#fff" stroke="#a4bfac"/>
-    <use href="#browser" x="48" y="26"/><text x="98" y="45">Browser 01</text>
-    <use href="#browser" x="338" y="26"/><text x="388" y="45">Browser 02</text>
+    <rect x="55" y="14" width="450" height="50" rx="10" fill="#fff" stroke="#a4bfac"/>
+    <use href="#browser" x="95" y="26"/><text x="150" y="45">Staff browsers · Role-based access</text>
   </g>
   <rect x="18" y="120" width="524" height="217" rx="14" fill="#163f34"/>
   <g font-size="15" font-weight="650" fill="#fff">

@@ -1,14 +1,13 @@
 /* Factory case study */
 .ax-map{margin:26px 0 32px;padding:clamp(12px,3vw,28px);background:#edf3ed;border-radius:14px;text-align:center;line-height:1.55;color:#214b3c;font-size:15px}
 .ax-map figcaption{margin-bottom:18px;font-weight:700}
-.ax-pair,.ax-stores{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.ax-pair b,.ax-box,.ax-stores div{background:#fff;padding:14px 10px;border:1px solid #c3d7cb;border-radius:8px}
+.ax-box,.ax-stores div{background:#fff;padding:14px 10px;border:1px solid #c3d7cb;border-radius:8px}
 .ax-map b,.ax-host strong{display:block}
 .ax-route{padding:10px 0;font-weight:600;font-size:14px}
 .ax-host{padding:16px;border-radius:12px;background:#193f34;color:#f3faf6}
 .ax-host strong{margin-bottom:12px}
 .ax-host .ax-box{background:#295748;border-color:#56836e}
-.ax-stores{margin-top:15px;grid-template-columns:repeat(3,minmax(0,1fr));color:#204637}
+.ax-stores{display:grid;gap:12px;margin-top:15px;grid-template-columns:repeat(3,minmax(0,1fr));color:#204637}
 .ax-stores b{margin-bottom:4px}
 @media(max-width:650px){
   .ax-stores{grid-template-columns:1fr;gap:8px}
