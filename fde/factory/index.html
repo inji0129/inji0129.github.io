@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>공장 AX 운영 배포 · 지인</title>
+  <title>공장 AX · 사내망 검색과 성적서 설계 · 지인</title>
   <link rel="stylesheet" href="/fde/style.css?v=ax24">
-  <link rel="stylesheet" href="/fde/factory.css?v=flow1">
+  <link rel="stylesheet" href="/fde/factory.css?v=lan1">
 </head>
 <body>
 <header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">프로젝트</a><a href="/fde/resume/">이력서</a><a lang="en" href="/fde/en/factory/">English</a></nav></header>
@@ -13,15 +13,15 @@
 <a class="back" href="../">← FDE 포트폴리오</a>
 <div class="factory-intro">
 <div class="factory-copy">
-  <p class="eyebrow">2단계 · 2026년 12월 1일 시작 · 진행 중</p>
-  <h1>공장 AX 운영 배포<span>한 대의 PC에서 시작한 시제품을<br>공장 직원이 함께 쓰는 시스템으로</span></h1>
+  <p class="eyebrow">공장 AX · Phase 1 개발 중</p>
+  <h1>25년치 서류에서<br>지난 공사를 찾는 법<span>원본은 그대로 두고, 새 공사에 필요한 서류만 가져오는 사내망 웹앱</span></h1>
   <div class="team"><strong>Forward Deployed Engineer · 지인</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Deployment Strategist · 이주은 →</a></div>
-  <a class="demo-cta" href="#demo">동기화 과정 체험하기<svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
+  <a class="demo-cta" href="#architecture">설치 구조와 설계 이유 보기<svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
 </div>
-<img class="factory-art" src="/fde/factory-network.svg?v=flow1" alt="공장 PC의 변경 정보가 AWS 서버를 거쳐 성적서 초안으로 이어지는 설계" width="560" height="350">
+<img class="factory-art" src="/fde/factory-network.svg?v=lan1" alt="Phase 1 설계: 사내망 브라우저 두 대가 윈도우 PC의 FastAPI와 Python 엔진에 접속합니다. 원본은 읽기 전용이고 새 문서는 공유 폴더에 둡니다." width="560" height="350">
 </div>
 
-<nav class="case-index" aria-label="페이지 목차"><a href="#context">현장 문제</a><a href="#demo">동기화 데모</a><a href="#roles">역할과 단계</a><a href="#data">분류 기준</a><a href="#architecture">AWS 구조</a><a href="#validation">검증 계획</a><a href="#status">진행 상황</a><a href="#impact">목표 시간</a></nav>
+<nav class="case-index" aria-label="페이지 목차"><a href="#context">현장 문제</a><a href="#demo">업무 흐름</a><a href="#roles">역할과 단계</a><a href="#data">분류 기준</a><a href="#architecture">설치 구조</a><a href="#validation">검증 계획</a><a href="#status">진행 상황</a><a href="#impact">목표 시간</a></nav>
 <section class="section" id="context">
   <h2><span class="part-no">01</span>같은 부품인데 왜 성적서를 다시 쓸까?</h2>
   <p>직원 약 15명이 일하는 발전소 부품 공장에는 25년치 도면과 견적서, 검사성적서가 흩어져 있었습니다. 지난 공사의 파일명을 기억하는 직원이 없으면 예전 성적서를 찾기 어려워 처음부터 다시 써야 했습니다.</p>
@@ -30,56 +30,23 @@
 </section>
 
 <section class="section" id="demo">
-  <h2><span class="part-no">02</span>도면 동기화와 공사별 열람 권한</h2>
-  <p>공장 PC에서 수정한 도면을 해당 공사 카드에 연결하고, 열람 권한이 있는 직원만 새 버전을 열 수 있도록 설계하고 있습니다.</p>
-  <figure class="flow fx-play" data-case="normal">
-    <figcaption><b>운영 설계 시뮬레이션 · 예시 데이터</b><button type="button" class="fx-replay" hidden><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>다시 보기</button></figcaption>
-    <div class="fx-switch" role="group" aria-label="상황 선택" hidden>
-      <button type="button" aria-pressed="true">정상 연결</button><button type="button" aria-pressed="false">공사 번호 충돌</button><button type="button" aria-pressed="false">연결 끊김</button><button type="button" aria-pressed="false">권한 없음</button>
-    </div>
-    <div class="flow-grid">
-      <div class="flow-cell">
-        <div class="flow-label"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h8l2 3h10v11H2zM2 10h20"/></svg> 공장 PC <small>Go</small></div>
-        <div class="drawing">
-          <svg viewBox="0 0 190 94" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <g stroke-width=".7" opacity=".65"><path d="M12 47h158M60 4v86M110 10v74m50-74v74" stroke-dasharray="8 3 2 3"/><path d="M26 9h68M26 7v10m68-10v10m16 65h50m0-2v7m-50-7v7"/></g>
-            <circle cx="60" cy="47" r="34"/><circle cx="60" cy="47" r="18"/><circle cx="60" cy="47" r="13"/>
-            <circle cx="60" cy="21" r="3.4" transform="rotate(0 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(45 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(90 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(135 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(180 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(225 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(270 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(315 60 47)"/>
-            <path d="M110 13h12v16l9 4h29v28h-29l-9 4v16h-12zM122 29v36m9-32v28m-21-27h50m0 26h-50"/>
-            <path d="M110 21h12m-12 52h12" stroke-dasharray="3 2"/>
-            <path class="scan" d="M3 4v86" stroke="#128753" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <strong>flange_revB.dwg</strong>
-        <small>원본 읽기 전용 · 변경 감지</small>
-      </div>
-      <div class="flow-cell">
-        <div class="flow-label"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2m-2 11h2"/></svg> Django API <small>PostgreSQL</small></div>
-        <div class="job-stack">
-          <div><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z M14 2v6h5M9 12h7m-7 4h5"/></svg><b data-field="job">플랜지 공사 카드</b></div>
-          <div><span>도면</span><b data-field="rev">A → B</b></div>
-          <div><span>연결 기준</span><b data-field="rule">같은 폴더</b></div>
-        </div>
-        <strong data-field="action">기존 카드 갱신</strong>
-        <small data-field="reason">공사 번호 하나로 일치</small>
-      </div>
-      <div class="flow-cell">
-        <div class="flow-label"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg> 직원 화면 <small>React</small></div>
-        <div class="staff-view">
-          <div class="query"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M15 15l6 6"/></svg>플랜지</div>
-          <div class="answer"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-10"/></svg><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1 21h22zM12 10v4m0 3v.5"/></svg><b data-field="view">도면 B 열람 가능</b></div>
-        </div>
-        <strong data-field="result">초안 작성 가능</strong>
-        <small data-field="access">공사 접근 권한 확인</small>
-      </div>
-    </div>
-    <div class="flow-note"><span data-field="note" role="status">원본은 공장에 남습니다. 승인된 변경 정보만 기존 카드에 반영하고, 권한이 있는 직원에게 새 버전을 보여 줍니다.</span>
-    <button type="button" class="recover" hidden><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg>다시 연결</button></div>
-  </figure>
+  <h2><span class="part-no">02</span>같은 부품을 다시 주문받으면</h2>
+  <p>11월 진단서 발표에서 공장 고객은 설계대로 진행하기로 결정했습니다. Phase 1은 지난 공사 찾기와 새 공사 폴더부터 만들고, 그다음 지난 성적서를 불러오는 순서입니다.</p>
+  <div class="rationale">
+    <details open><summary>① 지난 공사의 서류 찾기 · 샘플로 구현</summary>
+      <p>대표가 품명의 일부를 입력하면 공사별 결과가 나옵니다. 공사를 선택하면 도면과 성적서가 종류별로 몇 개 있는지, 어떤 서류가 있는지 한 화면에서 확인할 수 있습니다. 현재 샘플은 목록까지 지원합니다. 문서 본문 검색과 유사 도면 추천은 다음 작업입니다.</p>
+    </details>
+    <details open><summary>② 이번 공사로 사본 만들기 · 설계</summary>
+      <p>상무가 가져올 서류와 진행 중인 공사를 고르면 복사 전에 원본과 목적지를 나란히 보여 줍니다. 옛 폴더는 옮기지 않습니다. 새 공사에만 표준 폴더를 만들고, 같은 이름이 있으면 번호를 붙입니다. 일부만 성공했다면 실제로 만든 수와 실패 이유를 구분합니다.</p>
+    </details>
+    <details open><summary>③ 성적서 초안에서 사람이 확인할 칸 · 설계</summary>
+      <p>직전 차수가 확실할 때만 지난 성적서를 추천합니다. 머리글은 이번 공사 자료에서만 채우고 칸마다 출처를 표시합니다. 도면 치수와 공차는 지난 성적서에서 가져오되 확인이 필요하다고 표시합니다. 모르는 값과 실측값·판정·서명은 비워 둡니다. 사람이 엑셀에서 저장한 뒤에는 앱이 다시 쓰지 않습니다.</p>
+    </details>
+  </div>
 </section>
 <section class="section" id="roles">
-  <h2><span class="part-no">03</span>제가 맡은 운영 배포와 현장 검증</h2>
-  <p>12월 1일 이주은에게 진단서와 GitHub 저장소, 통과 기준을 받았습니다. 시제품은 PC 한 대에서 돌아갑니다. 저는 여러 PC에서 도면과 성적서가 바뀌어도 같은 공사 카드에 반영되고, 각 직원에게 열람 권한이 있는 자료만 보이도록 설계하고 있습니다.</p>
+  <h2><span class="part-no">03</span>시제품에서 이어받은 것, 새로 만든 것</h2>
+  <p>12월에 이주은에게 진단서, 통과 기준, Phase 1 명세와 저장소를 받았습니다. 이주은은 고객과의 결정, 교육, 시간 측정을 맡습니다. 저는 기존 화면을 가져오지 않고 자료 정리 엔진에 새 화면을 연결했습니다. 현장 서버와 공유 폴더, 로그인, 백업과 업데이트까지 제 담당입니다.</p>
   <figure class="eng" id="rollout" data-play>
   <figcaption class="eng-heading discovery-heading">
     <strong>현장 조사와 시제품 · <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">이주은(DS)</a></strong><span>2026.10–11 · 약 6주</span>
@@ -97,42 +64,42 @@
     </li>
   </ol>
   <a class="discovery-link" href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">디스커버리 자료와 진단서 보기 ↗</a>
-  <div class="eng-heading rollout-heading"><strong>운영 배포 · 지인(FDE)</strong><span>2026.12.01부터 진행 중</span></div>
-  <ol class="eng-st production" start="3" aria-label="운영 배포 · 지인(FDE)">
-    <li class="now" style="--i:2">
-      <span class="step-no" aria-hidden="true">03</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg><span class="step-status">설계 중</span>
-      <b>Go로 변경 파일 찾기</b>
-      <span>공장 PC의 도면·성적서·자재 리스트·공정사진을 읽기 전용으로 확인하고, 바뀐 파일의 정보 중 승인된 항목만 보냅니다.</span>
+  <div class="eng-heading rollout-heading"><strong>Phase 1 · 지인(FDE)</strong><span>2026.12부터 개발 중</span></div>
+  <ol class="eng-st production" start="3" aria-label="Phase 1 개발과 검증 · 지인(FDE)">
+    <li class="done" style="--i:2">
+      <span class="step-no" aria-hidden="true">03</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg><span class="step-status">샘플 검증</span>
+      <b>공사 검색과 서류 목록</b>
+      <span>React 화면에서 검색하면 FastAPI가 기존 Python 엔진을 호출합니다. 샘플 공사 9건으로 검색부터 서류 목록 조회까지 확인했습니다.</span>
     </li>
     <li class="now" style="--i:3">
-      <span class="step-no" aria-hidden="true">04</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span class="step-status">설계 중</span>
-      <b>Django API와 공사 카드</b>
-      <span>공사 번호를 기준으로 파일을 PostgreSQL의 공사 카드에 연결합니다. 번호가 없으면 같은 폴더의 다른 파일을 확인합니다.</span>
+      <span class="step-no" aria-hidden="true">04</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span class="step-status">검증 중</span>
+      <b>읽기 전용 자료 점검</b>
+      <span>폴더와 파일 이름에서 공사번호를 찾고 종류별 개수만 메모리에 남깁니다. 번호가 없는 파일과 읽지 못한 항목을 구분해 집계합니다.</span>
     </li>
-    <li class="now" style="--i:4">
-      <span class="step-no" aria-hidden="true">05</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span class="step-status">설계 중</span>
-      <b>공사별 검색과 열람 권한</b>
-      <span>로그인한 직원이 볼 수 있는 공사로 검색 범위를 제한합니다. 문서 내용 미리보기와 직접 링크에도 같은 기준을 적용합니다.</span>
+    <li class="todo" style="--i:4">
+      <span class="step-no" aria-hidden="true">05</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span class="step-status">개발 예정</span>
+      <b>새 공사로 사본 만들기</b>
+      <span>지난 공사의 서류를 고르면 새 공유 폴더에서 저장 위치를 먼저 보여 줍니다. 같은 이름의 파일은 덮어쓰지 않습니다.</span>
     </li>
-    <li class="draft" style="--i:5">
-      <span class="step-no" aria-hidden="true">06</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8z"/></svg><span class="step-status">초기 설계안</span>
-      <b>AWS 운영 환경</b>
-      <span>EC2와 RDS에서 마지막 동기화 기록을 조회하고, 문서 워커가 만든 성적서 초안은 원본과 분리해 S3에 저장할 계획입니다.</span>
+    <li class="todo" style="--i:5">
+      <span class="step-no" aria-hidden="true">06</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h5"/></svg><span class="step-status">개발 예정</span>
+      <b>지난 성적서로 초안 작성</b>
+      <span>머리글은 이번 공사 자료에서 가져옵니다. 지난 도면 치수와 공차에는 확인 표시를 붙이고 실측값·판정·서명은 비워 둡니다.</span>
     </li>
     <li class="todo" style="--i:6">
-      <span class="step-no" aria-hidden="true">07</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-10"/></svg><span class="step-status">예정</span>
-      <b>운영 서버 검증</b>
-      <span>공장 PC와 서버의 파일 수와 공사별 연결 내역을 대조합니다. 도면 검색 109건을 다시 평가하고 권한 밖 문서가 차단되는지 확인합니다.</span>
+      <span class="step-no" aria-hidden="true">07</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-10"/></svg><span class="step-status">설치 예정</span>
+      <b>공장 안 윈도우 PC 한 대</b>
+      <span>앱과 공유 폴더를 함께 둡니다. 대표와 상무는 사내망 브라우저로 접속합니다. 재시작 후 자동 실행, 권한과 백업 복구를 점검합니다.</span>
     </li>
     <li class="todo" style="--i:7">
-      <span class="step-no" aria-hidden="true">08</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg><span class="step-status">예정</span>
-      <b>직원과 현장 검증</b>
-      <span>직원이 새 도면으로 지난 공사를 찾아 성적서 초안을 만듭니다. 저는 어떤 원본이 연결됐는지 확인하고 이주은은 작업 시간을 잽니다.</span>
+      <span class="step-no" aria-hidden="true">08</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg><span class="step-status">측정 예정</span>
+      <b>검색부터 초안까지 실측</b>
+      <span>대표와 상무가 각자 한 건씩 작업합니다. 저는 원본 보호와 서류 연결을 검증하고 이주은은 직원 교육과 시간 측정을 맡습니다.</span>
     </li>
   </ol>
   <div class="impact-note">
-    <strong>효과 측정 · 배포 후 2주</strong>
-    <span>제가 준비할 화면에 직원들이 작업 시간을 기록하면 이주은이 배포 전 기록과 비교할 예정입니다.</span>
+    <strong>Phase 2 범위 · Phase 1 배포 후 2주간의 기록으로 결정</strong>
+    <span>Phase 1에서 서류 찾기는 폴더 탐색에서 검색 한 번으로, 반복 품목 성적서는 한 장 20분에서 5분 이하로 줄이는 것이 목표입니다. 작업 기록을 보고 공정사진철과 자재 리스트의 우선순위를 정합니다.</span>
   </div>
 </figure>
 </section>
@@ -140,7 +107,7 @@
   <h2><span class="part-no">04</span>공사 번호가 없는 도면은 어디에 연결할까?</h2>
   <p>공사 카드 한 장은 한 공사의 도면, 자재 리스트, 검사성적서, 공정사진을 모아 보여줍니다. 그런데 기존 파일의 약 절반에는 공사 번호가 없었습니다. 이주은은 공사 번호를 아는 파일에서 번호를 가리고, 주변 파일만으로 원래 공사를 찾을 수 있는지 시험했습니다.</p>
   <div class="evidence">
-    <div class="evidence-labels"><b>시제품에서 확인한 결과 · DS</b><b>운영 서버에 적용할 규칙 · FDE</b></div>
+    <div class="evidence-labels"><b>시제품에서 확인한 결과 · DS</b><b>현장 적용 전 검토할 규칙 · FDE</b></div>
     <div class="evidence-row fx-play">
       <div><h3>공사 연결</h3><div class="bar-line"><span>같은 폴더</span><i><em style="--score:94.5%"></em></i><b>94.5%</b></div><div class="bar-line"><span>상위 폴더</span><i><em style="--score:56%"></em></i><b>56%</b></div><small>주변 파일로 원래 공사를 맞힌 비율</small></div>
       <div class="rule"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg><span>같은 폴더에서 공사 번호가 하나로 확인되면 해당 카드에 자동으로 연결합니다. 단서가 없거나 번호가 서로 다르면 직원이 확인할 때까지 비워 둡니다.</span></div>
@@ -156,52 +123,53 @@
   </div>
 </section>
 <section class="section" id="architecture">
-  <h2><span class="part-no">05</span>AWS 구조와 데이터 흐름</h2>
-  <p>원본은 공장에 두고, Go 동기화 프로그램이 바뀐 파일의 정보만 서버로 보냅니다. 같은 변경을 다시 보내도 공사 카드가 중복되지 않고, 연결이 끊기면 마지막으로 저장한 지점부터 이어지도록 설계하고 있습니다.</p>
-  <div class="constraints"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><div><b>현장 제약</b><span>직원 약 15명이 사용하는 공장 PC 여러 대에 원본이 흩어져 있습니다. 40~50대 직원들이 기존 폴더에서 계속 일할 수 있도록 원본 위치를 유지하고 파일은 읽기 전용으로 엽니다. 사내망에서 허용하는 연결 방식과 AWS에 저장할 수 있는 정보의 범위는 배포 전에 확인할 사항입니다.</span></div></div>
-  <figure class="net fx-play" data-mode="sync" id="network">
-  <figcaption><b>AWS 데이터 흐름 · 초기 설계안</b><button type="button" class="fx-replay" hidden><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>다시 보기</button></figcaption>
-  <div class="fx-switch" role="group" aria-label="데이터 경로" hidden><button type="button" aria-pressed="true">파일 동기화</button><button type="button" aria-pressed="false">성적서 초안 생성</button></div>
-  <div class="net-map">
-    <div class="net-pair">
-      <div class="net-node source"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg><div><b>공장 PC · Go</b><span>승인된 변경 정보</span></div></div>
-      <div class="net-node portal"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg><div><b>직원 화면 · React</b><span>검색과 초안 요청</span></div></div>
-    </div>
-    <div class="net-wires incoming" aria-hidden="true"><i></i><i></i><span>HTTPS</span></div>
-    <div class="net-node api"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2m-2 11h2"/></svg><div><b>EC2 · Docker · Django REST Framework</b><span>로그인과 공사별 권한 확인 · 변경 정보 처리</span></div></div>
-    <div class="net-wires outgoing" aria-hidden="true"><i></i><i></i></div>
-    <div class="net-pair">
-      <div class="net-node records"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><div><b>RDS · PostgreSQL</b><span>공사 카드 · 권한 · 마지막 동기화 위치</span></div></div>
-      <div class="draft-chain">
-        <div class="net-node worker"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6m6-12 6 6-6 6"/></svg><div><b>Python 문서 워커</b><span>승인된 자료로 초안 생성</span></div></div>
-        <div class="net-down" aria-hidden="true"></div>
-        <div class="net-node bucket"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg><div><b>Amazon S3</b><span>원본과 분리된 초안</span></div></div>
+  <h2><span class="part-no">05</span>왜 공장 안에 서버 한 대만 두기로 했나</h2>
+  <p>첫 사용자는 대표와 상무 두 명입니다. 두 사람이 같은 공유 폴더를 쓰고, 고객 자료는 공장 밖으로 나가면 안 됩니다. 그래서 공장 PC의 변경 사항을 외부 서버에 복제하는 대신, 자료가 있는 곳에 앱을 설치하고 직원은 브라우저로 접속하도록 설계했습니다.</p>
+  <figure class="ax-map">
+    <figcaption>Phase 1 설치 설계 · 공장 사내망</figcaption>
+    <div class="ax-pair"><b>대표 PC · 브라우저</b><b>상무 PC · 브라우저</b></div>
+    <div class="ax-route">↕ &nbsp; 사내망에서 화면 요청 · 검색 결과 응답</div>
+    <div class="ax-host">
+      <strong>Windows 서버 PC 한 대</strong>
+      <div class="ax-box"><b>Uvicorn + FastAPI</b>React 정적 화면 제공 · 세션과 역할 검사 · API</div>
+      <div class="ax-route">↕ &nbsp; Python 함수 직접 호출</div>
+      <div class="ax-box"><b>기존 자료 엔진</b>공사 검색과 카드 조회 · 직전 차수 추천 · 초안 생성</div>
+      <div class="ax-stores">
+        <div><b>읽기 전용</b>옛 공사 원본<br>검색용 색인 생성의 입력</div>
+        <div><b>서버 전용</b>검색 색인<br>SQLite 계정·세션·기록</div>
+        <div><b>제한된 쓰기</b>새 공사 공유 폴더<br>서류 사본·성적서 초안</div>
       </div>
     </div>
+  </figure>
+  <h3>같은 웹 화면에서 구분해야 할 세 가지 데이터 흐름</h3>
+  <dl class="progress">
+    <dt>샘플 검색</dt><dd>React·TypeScript 화면을 Vite로 빌드하고 FastAPI가 화면과 API를 함께 제공합니다. 검색은 <code>GET /api/jobs</code> → <code>RealFinder.search()</code>, 상세는 <code>RealFinder.card()</code>를 거칩니다. 브라우저는 색인 파일을 직접 읽지 않고 필요한 응답 필드만 받습니다.</dd>
+    <dt>사본 점검</dt><dd>별도의 로컬 실행 모드에서는 웹 요청으로 경로를 받지 않습니다. 담당자가 읽기 전용 장치에서 폴더를 선택하면 파일을 열지 않고 이름만으로 공사번호와 서류 종류를 판별합니다. 번호 없는 파일도 전체 수에 넣고, 읽기 오류가 있으면 부분 집계로 표시합니다. 메모리 집계만으로는 대장과의 연결 정확도를 확정할 수 없습니다.</dd>
+    <dt>현장 설치안</dt><dd>원본과 색인을 분리합니다. 서버에서 자료가 바뀌면 색인을 갱신하고 검색 요청은 그 색인을 조회합니다. 직원 PC에는 Python이나 별도 동기화 프로그램을 설치하지 않습니다. 새 공사 폴더 만들기·사본 만들기·성적서 생성만 앱에 허용하고, 서버에서 대상 경로와 덮어쓰기 여부를 검사합니다.</dd>
+  </dl>
+  <div class="rationale">
+    <h3>한 대에 모았을 때 생기는 위험과 대책</h3>
+    <details open><summary>서버 PC가 꺼지면 두 사람 모두 조회할 수 없습니다</summary>
+      <p>별도 클라우드 비용과 동기화 오류를 줄이는 대신 한 대에 의존합니다. 윈도우 서비스로 재부팅 후 자동 시작을 설정하고, 공장 안 별도 장치에 작업 기록과 새 서류를 백업할 계획입니다. 현장에서는 재시작 후 접속과 백업 복구까지 시험합니다.</p>
+    </details>
+    <details><summary>앱 권한과 공유 폴더 권한을 따로 확인합니다</summary>
+      <p>기존 Python 인증 모듈의 역할 규칙을 API에 적용하고 직접 주소로 접근해도 같은 권한 검사를 거치게 할 계획입니다. 공유 폴더는 윈도우 권한도 점검합니다. 작업 기록에는 식별에 필요한 정보만 남기고 품명·업체·파일명·금액 등은 남기지 않습니다.</p>
+    </details>
+    <details><summary>외부 접속과 업데이트는 어떻게 하나요?</summary>
+      <p>업데이트는 방문 설치가 기본입니다. 원격 작업은 고객이 허락한 경우에만 진행합니다. AWS와 Go 동기화는 Phase 1에 쓰지 않습니다. 공장 밖에서 검색해야 한다는 요구가 실제로 확인되면 Phase 2 이후 고객 동의를 받아 다시 검토할 후보입니다.</p>
+    </details>
   </div>
-  <div class="net-explain" role="status">
-    <span>Go가 변경 정보를 보내면 Django가 공사 카드를 갱신합니다. 전송이 끊기면 마지막 저장 위치부터 이어갑니다.</span>
-    <span>Django가 직원의 권한을 확인하고 공사 정보를 조회합니다. 워커는 승인된 자료로 초안을 만들어 S3에 따로 저장합니다.</span>
-  </div>
-  <div class="net-tools"><span><b>Terraform</b> · 인프라 구성</span><span><b>CloudWatch</b> · 오류와 동기화 지연 감시</span></div>
-</figure>
-<div class="rationale">
-  <h3>설계 결정과 이유</h3>
-  <details><summary>공장 PC에는 Go를 선택했습니다</summary><p>동기화 프로그램을 업데이트할 때마다 직원이 Python 환경과 패키지를 직접 관리할 필요가 없도록, 실행 파일 하나로 배포할 수 있는 Go를 선택했습니다. 공장 PC에서는 바뀐 파일을 찾고, 공사 번호와 날짜를 해석하는 규칙은 서버에서 관리합니다. 규칙이 바뀌어도 PC마다 프로그램을 다시 설치할 일이 줄어듭니다.</p></details>
-  <details><summary>서버는 Python과 Django로</summary><p>공사 검색 결과에 보이지 않는 문서라면 직접 주소를 입력해도 열리지 않아야 합니다. Django에서 사용자가 볼 수 있는 공사를 먼저 정하고, 검색과 상세 조회에 같은 조건을 적용하는 구조입니다. 성적서 초안은 별도 Python 작업이 처리해 검색 요청이 문서 생성을 기다리지 않도록 합니다.</p></details>
-  <details><summary>퇴근 후에도 지난 공사를 검색하려면</summary><p>직원이 저녁이나 주말에 이전 공사를 확인할 수 있도록 EC2와 RDS를 24시간 가동하는 방식으로 설계했습니다. 공장 PC가 꺼져 있어도 마지막으로 동기화한 공사 카드는 조회할 수 있도록 하고, 화면에 마지막 동기화 시각을 표시합니다. 새 파일 반영과 원본 열람에는 현장 연결이 필요합니다.</p></details>
-  <details><summary>원본은 읽기만 합니다</summary><p>이주은의 시제품 저장소에는 고객 원본의 수정·삭제·이동을 막는 장치가 있습니다. 운영 환경에서도 같은 규칙을 지키기 위해 Go 프로그램은 원본을 읽기 전용으로 열고 승인된 변경 정보만 서버로 보내도록 설계하고 있습니다. 문서 워커가 만든 초안은 원본과 분리해 S3에 저장할 계획입니다. 운영 로그에는 품명, 발전소 이름, 금액을 남기지 않도록 설계합니다.</p></details>
-</div>
 </section>
 <section class="section" id="validation">
   <h2><span class="part-no">06</span>DS가 정한 통과 기준을 운영에서 확인하는 법</h2>
   <table class="checks">
     <thead><tr><th scope="col">시제품 통과 기준 · DS</th><th scope="col">운영 검증 방법 · FDE</th><th scope="col">상태</th></tr></thead>
     <tbody>
-      <tr><td>파일 53,713개, 누락 0건</td><td>동기화 후 서버에 등록된 파일 수와 공장 PC의 원본 파일 수를 대조합니다.</td><td>아직</td></tr>
-      <tr><td>지난 공사 검색 시 상위 3개에 정답 포함 87%</td><td>시제품 평가에 쓴 109개 문항과 정답으로 운영 서버의 검색 결과를 다시 평가합니다.</td><td>아직</td></tr>
-      <tr><td>권한이 없는 공사 문서 열람 차단</td><td>해당 공사를 볼 수 없는 계정으로 문서 주소를 직접 입력해 열람이 차단되는지 확인합니다.</td><td>아직</td></tr>
-      <tr><td>성적서 작성 20분 → 5분 이하 등 업무별 목표 시간</td><td>저는 작업 시간을 기록할 화면과 로그를 준비하고, 이주은은 배포 후 2주간 직원들의 기록을 모아 비교합니다.</td><td>측정 전</td></tr>
+      <tr><td>파일 53,713개를 하나도 빠짐없이</td><td>시제품과 같은 범위의 자료로 원본 목록과 색인을 대조합니다. 번호 미확인과 읽기 실패를 따로 셉니다.</td><td>검증 전</td></tr>
+      <tr><td>도면 검색 상위 3개 중 정답 95/109건</td><td>같은 정답표본으로 재평가해 시제품의 적중률보다 낮아지지 않았는지 확인합니다.</td><td>검증 전</td></tr>
+      <tr><td>원본 보존</td><td>복사 전후 크기와 수정 시각을 비교하고, 같은 이름이 있어도 기존 파일을 덮지 않는지 확인합니다.</td><td>예정</td></tr>
+      <tr><td>권한 밖 문서 차단</td><td>검색 결과뿐 아니라 상세 주소와 공유 폴더로 직접 접근하는 경우도 확인합니다.</td><td>예정</td></tr>
+      <tr><td>실측값·판정·서명은 빈칸</td><td>지난 성적서에 값이 있어도 새 초안에는 남지 않는지, 자동 입력 칸에는 출처가 있는지 검사합니다.</td><td>예정</td></tr>
     </tbody>
   </table>
 <div class="walkthrough">
@@ -211,20 +179,24 @@
 <section class="section" id="status">
   <h2><span class="part-no">07</span>지금 상태</h2>
   <dl class="progress">
-    <dt>끝난 것</dt><dd>12월 1일 진단서와 GitHub 저장소, 통과 기준을 받았습니다.</dd>
-    <dt>진행 중</dt><dd>Go 동기화 프로그램이 감지한 변경을 Django API로 공사 카드에 반영하는 방식과 사용자별 검색 범위를 설계하고 있습니다.</dd>
-    <dt>다음</dt><dd>12월 15일에 파일 수 대조, 검색 109문항 재평가, 권한 밖 문서의 직접 접근 차단을 확인할 예정입니다.</dd>
+    <dt>구현</dt><dd>가짜 공사 9건으로 검색과 서류 목록을 확인했습니다. 읽기 전용 집계는 별도 로컬 모드로 분리했습니다.</dd>
+    <dt>검증 중</dt><dd>자료를 읽지 못한 경우와 번호를 찾지 못한 경우를 구분합니다. 일부 폴더만 읽어도 전체 검증을 통과한 것처럼 보이지 않게 했습니다.</dd>
+    <dt>다음</dt><dd>옛 구조와 새 구조의 공사를 함께 검색하고 사본을 만드는 기능을 시험합니다. 이어서 성적서 초안, 역할별 접근 제어와 윈도우 설치를 검증합니다.</dd>
   </dl>
 </section>
 <section class="section" id="impact">
   <h2><span class="part-no">08</span>배포 후 효과 측정</h2>
-  <p>배포 후 2주간 직원들이 같은 기준으로 작업 시간을 기록합니다. 아래 시간은 기존 소요 시간과 목표입니다.</p>
-  <table class="goals fx-play"><thead><tr><th>직원 업무</th><th>기존(분)</th><th>목표(분)</th></tr></thead><tbody><tr><td>성적서</td><td><span class="duration"><i style="--mins:20"></i><b>20</b></span></td><td><span class="duration"><i style="--mins:5"></i><b>≤5</b></span></td></tr><tr><td>공정사진철</td><td><span class="duration"><i style="--mins:60"></i><b>60</b></span></td><td><span class="duration"><i style="--mins:15"></i><b>≤15</b></span></td></tr><tr><td>자재 리스트</td><td><span class="duration"><i style="--mins:60"></i><b>30–60</b></span></td><td><span class="duration"><i style="--mins:10"></i><b>≤10</b></span></td></tr></tbody></table>
+  <p>아래는 성과가 아니라 Phase 1의 목표입니다. 배포 후 2주 동안 직원이 업무별 소요 시간과 화면 사용 여부를 기록합니다.</p>
+  <table class="goals"><thead><tr><th scope="col">직원 업무</th><th scope="col">기존 방식</th><th scope="col">Phase 1 목표</th></tr></thead>
+    <tbody><tr><td>지난 공사 서류 찾기</td><td>폴더를 하나씩 열어 찾음</td><td>검색 한 번</td></tr>
+    <tr><td>반복 품목 성적서</td><td>한 장 20분</td><td>한 장 5분 이하</td></tr></tbody>
+  </table>
+  <p>2주 기록을 바탕으로 고객과 Phase 2 범위를 정합니다. 공정사진철과 자재 리스트는 Phase 2를 배포한 뒤 같은 방법으로 잽니다.</p>
   <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">결과 비교는 이주은(DS)이 맡습니다 →</a>
 </section>
 <a class="back" href="../#work">배포한 다른 작업 보기 →</a>
 </main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer>
 <script src="/fde/motion.js?v=dec13"></script>
-<script src="/fde/factory.js?v=flow1"></script>
+<script src="/fde/factory.js?v=lan1"></script>
 </body>
 </html>

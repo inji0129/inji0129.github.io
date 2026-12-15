@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Factory AX rollout · IN JI</title>
+  <title>Factory AX · On-site document workflows · IN JI</title>
   <link rel="stylesheet" href="/fde/style.css?v=ax24">
-  <link rel="stylesheet" href="/fde/factory.css?v=flow1">
+  <link rel="stylesheet" href="/fde/factory.css?v=lan1">
 </head>
 <body>
 <header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a lang="ko" href="/fde/factory/">한국어</a></nav></header>
@@ -13,15 +13,15 @@
 <a class="back" href="../">← FDE portfolio</a>
 <div class="factory-intro">
 <div class="factory-copy">
-  <p class="eyebrow">Phase 2 · Started December 1, 2026 · In progress</p>
-  <h1>Factory AX rollout<span>From one PC to a shared system for factory staff</span></h1>
+  <p class="eyebrow">Phase 1 · In development · Not deployed</p>
+  <h1>Factory AX<span>Find past documents and draft repeat inspection certificates on site</span></h1>
   <div class="team"><strong>Forward Deployed Engineer · IN JI</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Deployment Strategist · Jueun Lee →</a></div>
-  <a class="demo-cta" href="#demo">Try the sync demo<svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
+  <a class="demo-cta" href="#architecture">Read the architecture <svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
 </div>
-<img class="factory-art" src="/fde/factory-network.svg?v=flow1" alt="Proposed route from factory PC updates through AWS to a report draft" width="560" height="350">
+<img class="factory-art" src="/fde/factory-network.svg?v=lan1" alt="Planned Phase 1: two browsers connect over the factory LAN to one Windows PC hosting the app and shared folder; no cloud" width="560" height="350">
 </div>
 
-<nav class="case-index" aria-label="Case study sections"><a href="#context">Context</a><a href="#demo">Sync demo</a><a href="#roles">Roles</a><a href="#data">Data rules</a><a href="#architecture">AWS design</a><a href="#validation">Testing</a><a href="#status">Status</a><a href="#impact">Targets</a></nav>
+<nav class="case-index" aria-label="Case study sections"><a href="#context">Context</a><a href="#status">Status</a><a href="#demo">Demo</a><a href="#architecture">Architecture</a><a href="#data">File rules</a><a href="#prototype">Prototype</a><a href="#impact">Targets</a></nav>
 <section class="section" id="context">
   <h2><span class="part-no">01</span>Why staff rewrote reports for repeat orders</h2>
   <p>At a factory with about 15 employees making parts for power plants, drawings, quotes and inspection reports had accumulated across folders for 25 years. If nobody remembered a file name, staff often rewrote the report for a part they had already made.</p>
@@ -29,202 +29,100 @@
   <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">See the discovery work and prototype →</a>
 </section>
 
+<section class="section" id="status">
+  <h2><span class="part-no">02</span>From design approval to development</h2>
+  <dl class="progress">
+    <dt>November 2026</dt><dd>Phase 1 design approved: prioritize finding past documents and drafting repeat inspection certificates.</dd>
+    <dt>December 2026</dt><dd>Jueun Lee (DS) handed off the discovery findings and prototype to IN JI (FDE).</dd>
+    <dt>Now</dt><dd>Phase 1 is in development and has not been deployed. The synthetic demo and the local read-only check are separate from deployment.</dd>
+  </dl>
+</section>
 <section class="section" id="demo">
-  <h2><span class="part-no">02</span>Drawing sync and job-level access</h2>
-  <p>I’m designing the sync process so that a drawing revised on a factory PC updates the corresponding job card. Only employees with access to that job can open the new version.</p>
-  <figure class="flow fx-play" data-case="normal">
-    <figcaption><b>Design simulation · Sample data</b><button type="button" class="fx-replay" hidden><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Replay</button></figcaption>
-    <div class="fx-switch" role="group" aria-label="Choose a scenario" hidden>
-      <button type="button" aria-pressed="true">Normal sync</button><button type="button" aria-pressed="false">Conflicting jobs</button><button type="button" aria-pressed="false">Offline</button><button type="button" aria-pressed="false">No access</button>
-    </div>
-    <div class="flow-grid">
-      <div class="flow-cell">
-        <div class="flow-label"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h8l2 3h10v11H2zM2 10h20"/></svg> Factory PC <small>Go</small></div>
-        <div class="drawing">
-          <svg viewBox="0 0 190 94" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <g stroke-width=".7" opacity=".65"><path d="M12 47h158M60 4v86M110 10v74m50-74v74" stroke-dasharray="8 3 2 3"/><path d="M26 9h68M26 7v10m68-10v10m16 65h50m0-2v7m-50-7v7"/></g>
-            <circle cx="60" cy="47" r="34"/><circle cx="60" cy="47" r="18"/><circle cx="60" cy="47" r="13"/>
-            <circle cx="60" cy="21" r="3.4" transform="rotate(0 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(45 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(90 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(135 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(180 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(225 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(270 60 47)"/><circle cx="60" cy="21" r="3.4" transform="rotate(315 60 47)"/>
-            <path d="M110 13h12v16l9 4h29v28h-29l-9 4v16h-12zM122 29v36m9-32v28m-21-27h50m0 26h-50"/>
-            <path d="M110 21h12m-12 52h12" stroke-dasharray="3 2"/>
-            <path class="scan" d="M3 4v86" stroke="#128753" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <strong>flange_revB.dwg</strong>
-        <small>Read-only source · Change detected</small>
-      </div>
-      <div class="flow-cell">
-        <div class="flow-label"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2m-2 11h2"/></svg> Django API <small>PostgreSQL</small></div>
-        <div class="job-stack">
-          <div><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z M14 2v6h5M9 12h7m-7 4h5"/></svg><b data-field="job">Flange job card</b></div>
-          <div><span>Drawing</span><b data-field="rev">A → B</b></div>
-          <div><span>Match by</span><b data-field="rule">Same folder</b></div>
-        </div>
-        <strong data-field="action">Update existing card</strong>
-        <small data-field="reason">One matching job number</small>
-      </div>
-      <div class="flow-cell">
-        <div class="flow-label"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg> Staff portal <small>React</small></div>
-        <div class="staff-view">
-          <div class="query"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M15 15l6 6"/></svg>Flange</div>
-          <div class="answer"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-10"/></svg><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 1 21h22zM12 10v4m0 3v.5"/></svg><b data-field="view">Revision B available</b></div>
-        </div>
-        <strong data-field="result">Ready to draft</strong>
-        <small data-field="access">Job access granted</small>
-      </div>
-    </div>
-    <div class="flow-note"><span data-field="note" role="status">The original stays on site. Only approved changes reach the existing card. Authorized staff see the new revision.</span>
-    <button type="button" class="recover" hidden><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg>Reconnect</button></div>
-  </figure>
-</section>
-<section class="section" id="roles">
-  <h2><span class="part-no">03</span>My role in the rollout and field tests</h2>
-  <p>On December 1, Jueun shared the diagnosis report, GitHub repository and acceptance criteria with me. Her prototype runs on one PC. I’m designing how changes to drawings and reports across multiple PCs update the same job card, with access limited to authorized staff.</p>
-  <figure class="eng" id="rollout" data-play>
-  <figcaption class="eng-heading discovery-heading">
-    <strong>Discovery and prototype · <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee (DS)</a></strong><span>Oct–Nov 2026 · About 6 weeks</span>
-  </figcaption>
-  <ol class="eng-st discovery" aria-label="Discovery and prototype · Jueun Lee (DS)">
-    <li class="done" style="--i:0">
-      <span class="step-no" aria-hidden="true">01</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 7a4 4 0 1 1 8 0 4 4 0 1 1-8 0M17 4a4 4 0 0 1 0 7m1 3q4 1 4 6"/></svg><span class="step-status">Complete</span>
-      <b>Field research and diagnosis</b>
-      <span>In October, Jueun traced a job from bid to delivery with the CEO. In November, she observed an hour of paperwork on site, documented five pain points and prioritized past-job search and report drafting.</span>
-    </li>
-    <li class="done" style="--i:1">
-      <span class="step-no" aria-hidden="true">02</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M15 15l6 6"/></svg><span class="step-status">Complete</span>
-      <b>Prototype and search evaluation</b>
-      <span>Jueun grouped 53,713 files into 895 job cards and built five tools. In 95 of 109 drawing searches (87%), the job staff had used as a reference ranked in the top three.</span>
-    </li>
-  </ol>
-  <a class="discovery-link" href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">View the discovery deck and diagnosis report ↗</a>
-  <div class="eng-heading rollout-heading"><strong>Production rollout · IN JI (FDE)</strong><span>In progress since Dec 1, 2026</span></div>
-  <ol class="eng-st production" start="3" aria-label="Production rollout · IN JI (FDE)">
-    <li class="now" style="--i:2">
-      <span class="step-no" aria-hidden="true">03</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg><span class="step-status">In design</span>
-      <b>File changes with Go</b>
-      <span>Read drawings, inspection reports, materials lists and process photos without modifying them. Send only approved metadata for changed files.</span>
-    </li>
-    <li class="now" style="--i:3">
-      <span class="step-no" aria-hidden="true">04</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span class="step-status">In design</span>
-      <b>Django API and job cards</b>
-      <span>Link each file to a job card in PostgreSQL by job number. When it’s missing, check other files in the same folder.</span>
-    </li>
-    <li class="now" style="--i:4">
-      <span class="step-no" aria-hidden="true">05</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span class="step-status">In design</span>
-      <b>Search and document access</b>
-      <span>Limit searches to jobs the signed-in employee can access. Apply the same rule to text previews and direct document links.</span>
-    </li>
-    <li class="draft" style="--i:5">
-      <span class="step-no" aria-hidden="true">06</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8z"/></svg><span class="step-status">Initial design</span>
-      <b>AWS infrastructure</b>
-      <span>Serve the latest synced records through EC2 and RDS. Store the document worker’s report drafts in S3, separate from originals.</span>
-    </li>
-    <li class="todo" style="--i:6">
-      <span class="step-no" aria-hidden="true">07</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-10"/></svg><span class="step-status">Planned</span>
-      <b>Production checks</b>
-      <span>Reconcile file counts and job assignments, rerun the 109 drawing searches and test direct links to restricted documents.</span>
-    </li>
-    <li class="todo" style="--i:7">
-      <span class="step-no" aria-hidden="true">08</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg><span class="step-status">Planned</span>
-      <b>On-site walkthrough</b>
-      <span>An employee uses a new drawing to find a past job and draft a report. I’ll trace the source documents while Jueun times the task.</span>
-    </li>
-  </ol>
-  <div class="impact-note">
-    <strong>Measuring impact · Two weeks after rollout</strong>
-    <span>Staff will log task times on the screen I’ll build. Jueun will compare those times with the baseline.</span>
-  </div>
-</figure>
-</section>
-<section class="section" id="data">
-  <h2><span class="part-no">04</span>Where does a drawing without a job number belong?</h2>
-  <p>A job card brings together the drawings, materials lists, inspection reports and process photos for one job. About half the files lacked a job number. Jueun hid known job numbers and tested how reliably neighboring files could identify the right job.</p>
-  <div class="evidence">
-    <div class="evidence-labels"><b>Prototype evidence · DS</b><b>Production rules · FDE</b></div>
-    <div class="evidence-row fx-play">
-      <div><h3>Job assignment</h3><div class="bar-line"><span>Same folder</span><i><em style="--score:94.5%"></em></i><b>94.5%</b></div><div class="bar-line"><span>Parent folder</span><i><em style="--score:56%"></em></i><b>56%</b></div><small>Correct job matches from nearby files</small></div>
-      <div class="rule"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg><span>Automatically link a file only if the other files in its folder point to a single job. If numbers conflict or none are available, leave the file unassigned for staff review.</span></div>
-    </div>
-<div class="evidence-row fx-play">
-      <div><h3>Reading parts lists</h3><div class="bar-line"><span>Original CAD</span><i><em style="--score:100%"></em></i><b>100%</b></div><div class="bar-line"><span>Scan</span><i><em style="--score:83%"></em></i><b>83%</b></div><small>Parts lists read correctly</small></div>
-      <div class="rule"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg><span>Prefer the original CAD file when both versions exist. Leave uncertain entries blank for staff to verify.</span></div>
-    </div>
-<div class="evidence-row fx-play">
-      <div><h3>Similar-drawing search</h3><div class="search-result"><strong>87%</strong><div class="dotplot" aria-hidden="true"></div></div><small>The job staff had actually used as a reference ranked in the top three in 95 of 109 searches (87%).</small></div>
-      <div class="rule"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg><span>Compare the new drawing’s parts list with those from past jobs. Repeat the 109 queries in production to see how often the reference job ranks in the top three.</span></div>
-    </div>
+  <h2><span class="part-no">03</span>What runs now</h2>
+  <div class="constraints"><div><b>Implemented demo · Synthetic data only</b><span>FastAPI, running on Uvicorn, serves the React and TypeScript frontend built with Vite and styled with Tailwind CSS. The Python RealFinder engine runs searches against synthetic data, and the UI shows the results and their document lists. This is not a live factory system.</span></div></div>
+  <div class="walkthrough">
+    <h3>Separate local read-only check</h3>
+    <p>The check reads names only and keeps counts in memory, grouped by number and file type. It does not read document contents, modify files or persist the counts. This is an inventory check, not validation of file contents, job matching or search accuracy.</p>
   </div>
 </section>
 <section class="section" id="architecture">
-  <h2><span class="part-no">05</span>AWS architecture and data flow</h2>
-  <p>The Go agent would keep originals on site and send only approved metadata for changed files. I’m designing the sync to update the same job card on retries and resume from the last saved checkpoint after a connection drops.</p>
-  <div class="constraints"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><div><b>On-site constraints</b><span>About 15 employees work with files spread across factory PCs. Staff in their 40s and 50s need to keep using their existing folders, so the design leaves originals in place and opens them read-only. Before deployment, I need to confirm which connections the factory network allows and what information can be hosted on AWS.</span></div></div>
-  <figure class="net fx-play" data-mode="sync" id="network">
-  <figcaption><b>AWS data flow · Initial design</b><button type="button" class="fx-replay" hidden><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Replay</button></figcaption>
-  <div class="fx-switch" role="group" aria-label="Data route" hidden><button type="button" aria-pressed="true">Sync files</button><button type="button" aria-pressed="false">Draft a report</button></div>
-  <div class="net-map">
-    <div class="net-pair">
-      <div class="net-node source"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg><div><b>Factory PC · Go</b><span>Approved file metadata</span></div></div>
-      <div class="net-node portal"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg><div><b>Staff portal · React</b><span>Search and draft requests</span></div></div>
-    </div>
-    <div class="net-wires incoming" aria-hidden="true"><i></i><i></i><span>HTTPS</span></div>
-    <div class="net-node api"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h2m-2 11h2"/></svg><div><b>EC2 · Docker · Django REST Framework</b><span>Authentication, job permissions and sync updates</span></div></div>
-    <div class="net-wires outgoing" aria-hidden="true"><i></i><i></i></div>
-    <div class="net-pair">
-      <div class="net-node records"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><div><b>RDS · PostgreSQL</b><span>Cards, access rules and sync checkpoints</span></div></div>
-      <div class="draft-chain">
-        <div class="net-node worker"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6m6-12 6 6-6 6"/></svg><div><b>Python worker</b><span>Draft from approved records</span></div></div>
-        <div class="net-down" aria-hidden="true"></div>
-        <div class="net-node bucket"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10"/></svg><div><b>Amazon S3</b><span>Drafts stored separately</span></div></div>
+  <h2><span class="part-no">04</span>How the on-site system will work</h2>
+  <p>Two staff members will use browsers on the factory LAN. One on-site Windows PC will host the app and the shared folder. All Phase 1 processing and storage stay on site; no cloud service or file sync is needed.</p>
+  <figure class="ax-map">
+    <figcaption>Phase 1 design · Factory LAN</figcaption>
+    <div class="ax-pair"><b>Owner’s browser</b><b>Director’s browser</b></div>
+    <div class="ax-route">↕ Requests and results on the local network</div>
+    <div class="ax-host">
+      <strong>One Windows host</strong>
+      <div class="ax-box"><b>Uvicorn + FastAPI</b>React assets, session checks and API routes</div>
+      <div class="ax-route">↕ Direct Python calls</div>
+      <div class="ax-box"><b>Existing engine</b>Search, job cards, previous jobs and draft generation</div>
+      <div class="ax-stores">
+        <div><b>Read only</b>Past job originals</div>
+        <div><b>Server only</b>Search index, SQLite accounts and audit log</div>
+        <div><b>Restricted writes</b>New job copies and drafts</div>
       </div>
     </div>
+  </figure>
+  <div class="rationale">
+    <h3>Application and storage</h3>
+    <details open><summary>Browser, API and Python engine</summary><p>The browser sends requests to FastAPI. The API calls the Python engine to search past jobs and list their documents. File access and new outputs go through the backend, not directly from the browser to folder paths.</p></details>
+    <details open><summary>Local accounts, sessions and auditing</summary><p>SQLite is planned for user accounts, sessions and an audit log on the host PC. The backend will check the signed-in session and record who performed each write. The new shared folder is separate from the read-only originals.</p></details>
+    <details open><summary>What if the host goes down?</summary><p>Both browsers lose access. Before installation I’ll test automatic restart as a Windows service and recovery from a separate on-site backup. Updates will be made on site unless the customer authorizes remote maintenance.</p></details>
+    <details><summary>When cloud or Go might be reconsidered</summary><p>AWS and Go-based sync are options only after Phase 2, if off-site search proves necessary and the customer approves it.</p></details>
   </div>
-  <div class="net-explain" role="status">
-    <span>Go sends approved changes. Django updates the job card and saves a checkpoint so sync can resume after a disconnect.</span>
-    <span>Django verifies job access and retrieves the record. The worker creates a draft from approved data and saves it separately in S3.</span>
+</section>
+<section class="section" id="data">
+  <h2><span class="part-no">05</span>Protecting originals and drafting certificates</h2>
+  <div class="constraints"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><div><b>Originals are read-only</b><span>The app will open originals without editing, moving or deleting them. All new outputs go into a separate job folder.</span></div></div>
+  <div class="walkthrough">
+    <h3>Three allowed job-file writes</h3>
+    <ol>
+      <li>Create a new job folder in the approved output location.</li>
+      <li>Copy selected documents into the new folder, leaving the originals untouched.</li>
+      <li>Create a new inspection certificate in that folder.</li>
+    </ol>
+    <p>The backend will check that resolved source and destination paths stay inside their approved roots. New files will get numbered names on collision; nothing is overwritten.</p>
   </div>
-  <div class="net-tools"><span><b>Terraform</b> · Provisioning</span><span><b>CloudWatch</b> · Errors and sync delays</span></div>
-</figure>
-<div class="rationale">
-  <h3>Design decisions</h3>
-  <details><summary>Why I chose Go for the factory PC</summary><p>A single Go executable lets me update the agent without asking staff to manage Python packages. The agent detects file changes. The server interprets job numbers and dates, so changes to those rules won’t require a new installation on every PC.</p></details>
-  <details><summary>Python and Django on the server</summary><p>If a user lacks access to a job, a direct link must enforce the same restriction as search. The design applies one Django query for permitted jobs to both views. A separate Python worker generates report drafts so searches don’t have to wait for document processing.</p></details>
-  <details><summary>Looking up a job after hours</summary><p>Staff may need to check a past job in the evening or on weekends. I chose to keep EC2 and RDS running around the clock. The design lets staff search the last synced job cards and see when they were updated, even if the factory PC is off. New updates and access to originals still depend on the on-site connection.</p></details>
-  <details><summary>Read-only access to originals</summary><p>Jueun’s prototype repository already blocks edits, deletions and moves of original files. To keep that safeguard in production, I’m designing the Go agent to open files read-only and send only approved metadata changes to the server. The document worker would store drafts separately in S3. The logging design excludes part names, plant names and prices.</p></details>
-</div>
+  <div class="walkthrough">
+    <h3>What goes into a draft</h3>
+    <p>Only header fields backed by current-job documents will be prefilled, with a source shown for each field. Past documents can guide the layout, not supply current values. Drawing references and tolerances require staff review. Measurements, the pass/fail judgment and the signature stay blank for staff to complete.</p>
+  </div>
 </section>
-<section class="section" id="validation">
-  <h2><span class="part-no">06</span>How I’ll verify the DS criteria in production</h2>
-  <table class="checks">
-    <thead><tr><th scope="col">Prototype criteria · DS</th><th scope="col">Production checks · FDE</th><th scope="col">Status</th></tr></thead>
-    <tbody>
-      <tr><td>53,713 files, none missing</td><td>Compare the server’s file count after sync with the original count on the factory PCs.</td><td>Not yet</td></tr>
-      <tr><td>Correct job in the top three for 87% of searches</td><td>Run the same 109 queries on the production server and score them against the prototype’s answer key.</td><td>Not yet</td></tr>
-      <tr><td>Restricted job documents stay inaccessible</td><td>Open a direct document URL with an account that lacks access to the job and verify that access is denied.</td><td>Not yet</td></tr>
-      <tr><td>Inspection reports in 5 minutes or less, down from 20, and other task targets</td><td>I’ll build the time-entry screen and logging. Jueun will collect and compare staff time records for two weeks after rollout.</td><td>Not yet measured</td></tr>
-    </tbody>
-  </table>
-<div class="walkthrough">
-  <h3>On-site test plan</h3><p>An employee will use a new drawing to find a previous order for the same plant and part, then draft a report from that order. The employee will enter the new measurements, pass or fail decision and signature. I’ll check that the draft uses only the intended job’s documents while Jueun Lee (DS) times the process from search to draft.</p>
-</div>
-</section>
-<section class="section" id="status">
-  <h2><span class="part-no">07</span>Current status</h2>
-  <dl class="progress">
-    <dt>Done</dt><dd>I received the diagnosis report, GitHub repository and acceptance criteria on December 1.</dd>
-    <dt>In progress</dt><dd>I’m designing how changes detected by the Go agent update job cards through the Django API and which jobs each user can find.</dd>
-    <dt>Next</dt><dd>On December 15, I plan to compare file counts, rerun the 109 search tests and check direct access to restricted documents.</dd>
-  </dl>
+<section class="section" id="prototype">
+  <h2><span class="part-no">06</span>What the earlier prototype found</h2>
+  <p>In discovery, Jueun Lee grouped 53,713 files into 895 job cards and built five tools. About half the files lacked a job reference. The figures below are historical prototype results, not results from the current demo or a deployed system.</p>
+  <div class="evidence">
+    <div class="evidence-labels"><b>Prototype evidence · DS</b><b>How to read it</b></div>
+    <div class="evidence-row">
+      <div><h3>Job assignment</h3><div class="bar-line"><span>Same folder</span><i><em style="--score:94.5%"></em></i><b>94.5%</b></div><div class="bar-line"><span>Parent folder</span><i><em style="--score:56%"></em></i><b>56%</b></div></div>
+      <p>With known job references hidden, same-folder neighbors identified the correct job more often than parent-folder neighbors.</p>
+    </div>
+    <div class="evidence-row">
+      <div><h3>Reading parts lists</h3><div class="bar-line"><span>Original CAD</span><i><em style="--score:100%"></em></i><b>100%</b></div><div class="bar-line"><span>Scan</span><i><em style="--score:83%"></em></i><b>83%</b></div></div>
+      <p>The prototype read parts lists correctly more often from original CAD files than from scans.</p>
+    </div>
+    <div class="evidence-row">
+      <div><h3>Similar-drawing search</h3><div class="search-result"><strong>87%</strong><div class="dotplot" aria-hidden="true"></div></div></div>
+      <p>The job staff had used as a reference ranked in the top three in 95 of 109 drawing searches.</p>
+    </div>
+  </div>
 </section>
 <section class="section" id="impact">
-  <h2><span class="part-no">08</span>Measuring impact after rollout</h2>
-  <p>Staff will record task times for two weeks after rollout using the same start and end points. The table shows baselines and targets.</p>
-  <table class="goals fx-play"><thead><tr><th>Task</th><th>Before (min)</th><th>Target (min)</th></tr></thead><tbody><tr><td>Inspection report</td><td><span class="duration"><i style="--mins:20"></i><b>20</b></span></td><td><span class="duration"><i style="--mins:5"></i><b>≤5</b></span></td></tr><tr><td>Process photo book</td><td><span class="duration"><i style="--mins:60"></i><b>60</b></span></td><td><span class="duration"><i style="--mins:15"></i><b>≤15</b></span></td></tr><tr><td>Materials list</td><td><span class="duration"><i style="--mins:60"></i><b>30–60</b></span></td><td><span class="duration"><i style="--mins:10"></i><b>≤10</b></span></td></tr></tbody></table>
-  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee (DS) will compare the results →</a>
+  <h2><span class="part-no">07</span>Phase 1 targets after deployment</h2>
+  <p>These are targets, not measured outcomes.</p>
+  <table class="goals">
+    <thead><tr><th scope="col">Task</th><th scope="col">Before</th><th scope="col">Target</th></tr></thead>
+    <tbody>
+      <tr><td>Find past documents</td><td>Browse folders</td><td>One search</td></tr>
+      <tr><td>Prepare a repeat inspection certificate</td><td>20 min</td><td>≤5 min</td></tr>
+    </tbody>
+  </table>
+  <p>Two weeks after Phase 1 deployment, we’ll review the results and decide whether Phase 2 should include process photo books and materials lists. Those workflows will be measured only after their own release.</p>
 </section>
 <a class="back" href="../#work">View shipped work →</a>
 </main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer>
 <script src="/fde/motion.js?v=dec13"></script>
-<script src="/fde/factory.js?v=flow1"></script>
+<script src="/fde/factory.js?v=lan1"></script>
 </body>
 </html>
