@@ -19,24 +19,24 @@
 <section class="hero" id="about"><div>
 <div class="ey"><span>FORWARD DEPLOYED ENGINEER</span></div>
 <h1>현장의 반복 업무를 줄이는<br><em>개발자 지인입니다.</em></h1>
-<p>플레이태그 운영팀은 영상 분석이 실패할 때마다 개발자에게 재실행을 요청했습니다. 운영팀이 직접 재실행할 수 있는 콘솔을 만들어 준비 시간을 약 1시간에서 5분 이내로 줄였습니다.</p><p>지금은 발전소 부품 공장에서 한 대의 PC로 쓰던 시제품을 여러 직원이 함께 쓸 수 있도록 파일 동기화와 공사별 접근 권한을 설계하고 있습니다.</p>
+<p>플레이태그 운영팀은 영상 분석이 실패할 때마다 개발자에게 재실행을 요청했습니다. 운영팀이 직접 재실행할 수 있는 콘솔을 만들어 준비 시간을 약 1시간에서 5분 이내로 줄였습니다.</p><p>지금은 공장 고객의 개인 PC에 흩어진 공사 자료를 직원들이 각자 자리에서 검색할 수 있도록 사내망 웹앱을 개발하고 있습니다.</p>
 <div class="buttons"><a class="btn" href="/fde/">FDE 포트폴리오 →</a><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="https://github.com/inji0129">GitHub ↗</a></div>
 </div><div class="pic"><img src="/assets/in-ji.jpg" alt="지인" fetchpriority="high"></div>
 </section>
 <section class="band" id="field"><h2 class="num">01　현장 프로젝트</h2><div>
-<article class="job" id="factory"><div class="line"><h3>공장 AX<span class="role">Forward Deployed Engineer · 설계 중</span></h3><span class="dates">2026.12.01 – 현재</span></div><p class="sub">발전소 부품 제조 · Go, Django REST Framework, PostgreSQL, AWS 설계</p>
+<article class="job" id="factory"><div class="line"><h3>공장 AX<span class="role">Forward Deployed Engineer · Phase 1 개발 중</span></h3><span class="dates">2026.12.01 – 현재</span></div><p class="sub">공장 사내망 · Python, FastAPI, React, TypeScript, SQLite</p>
 <div class="entry"><h4>지난 공사의 성적서를 찾지 못해 같은 서류를 다시 쓰는 문제</h4><p>이주은(DS)이 25년치 파일 53,713개를 공사 카드 895장으로 묶은 시제품을 제작. 도면 검색 평가 109건 중 95건(87%)에서 찾던 공사가 상위 3개에 포함</p></div>
-<div class="entry"><h4>공장 PC와 서버 간 동기화 및 접근 권한 설계</h4><p>Go로 원본을 읽기 전용으로 열어 승인된 변경 정보만 Django API로 보내고, 검색과 직접 링크에 같은 공사별 열람 권한을 적용하는 구조 설계 중</p></div>
-<div class="entry"><h4>운영 검증 계획</h4><p>원본과 서버의 파일 수를 대조하고 검색 109건과 권한 밖 문서 접근을 시험할 예정. 배포 후 2주간 직원들이 기록한 작업 시간은 이주은이 배포 전과 비교할 예정</p></div>
-<div class="cases"><a class="jump" href="/fde/factory/">현장 프로젝트 보기 ↗</a><a class="jump" href="/fde/factory/#demo">동기화 데모 ↗</a></div>
+<div class="entry"><h4>공용 Windows PC 한 대에 웹앱과 공유 폴더를 두는 구조 설계</h4><p>기존 Python 검색 엔진을 FastAPI와 React에 연결해 공사 검색 구현. 원본은 읽기 전용으로 두고 새 공사 서류 사본과 성적서 초안은 공유 폴더에 저장하도록 설계</p></div>
+<div class="entry"><h4>역할별 권한과 현장 검증 계획</h4><p>직원 역할에 따라 열람·복사·초안 작성 권한을 검증하고, 배포 후 2주간 서류 검색과 성적서 작성에 걸리는 시간을 도입 전과 비교할 예정</p></div>
+<div class="cases"><a class="jump" href="/fde/factory/">현장 프로젝트 보기 ↗</a><a class="jump" href="/fde/factory/#architecture">시스템 구조와 설계 이유 ↗</a></div>
 </article>
 </div></section>
 <section class="band" id="career"><h2 class="num">02　주요 경력</h2><div>
 <article class="job" id="smaxh"><div class="line"><h3>스매시<span class="role">SMAXH · Backend Developer</span></h3><span class="dates">2025.04 – 현재</span></div><p class="sub">테니스 매칭·레슨 서비스  ·  Python, Django, MySQL, DynamoDB, AWS</p>
-<div class="entry"><h4>매치 취소 전 운영자가 확인하는 절차 도입</h4><p>사내 MCP 도입을 제안하고 매치 조회를 수정·취소까지 확장. 서버에서 쓰기 권한을 확인하고 운영자가 매치와 결제 인원을 검토한 뒤 취소를 확정하도록 구현. 비즈니스 페이지의 담당자별 권한 연동은 진행 중</p></div>
+<div class="entry"><h4>매치 취소 API의 미리보기와 실행 분리</h4><p>사내 MCP 도입을 제안하고 매치 조회를 수정·취소까지 확장. 서버에서 쓰기 권한과 확정 시점의 환불 대상을 검증하고, 처리한 요청이 다시 오면 저장된 결과를 반환하도록 구현. 담당자별 권한 연동은 진행 중</p></div>
 <div class="entry"><h4>부분 환불 뒤에도 참가 기록을 유지</h4><p>정산 보류 중 부분 환불 후 추가 취소를 제한하자고 기획팀에 제안해 합의. 결제와 참가 상태를 분리해 확정 참가자가 환불 뒤에도 명단과 리뷰 대상에 남도록 변경</p></div>
 <div class="entry"><h4>중단된 매너포인트 집계를 이어서 처리</h4><p>기존 7,500명 상한을 없애고 전체 인원을 7개 구간으로 분할. 동료와 함께 DB 큐와 재개 로직을 구현해 같은 회차에 이미 점수를 받은 사용자는 건너뛰도록 설계</p></div>
-<div class="cases"><a class="jump" href="/fde/#mcp">매치 취소 데모 ↗</a><a class="jump" href="/fde/portfolio/work-smaxh-batch.html">배치 복구 사례 ↗</a></div>
+<div class="cases"><a class="jump" href="/fde/#mcp">매치 취소 API 처리 흐름 ↗</a><a class="jump" href="/fde/portfolio/work-smaxh-batch.html">배치 복구 사례 ↗</a></div>
 </article>
 <article class="job" id="playtag"><div class="line"><h3>플레이태그<span class="role">Software Engineer</span></h3><span class="dates">2024.06 – 2025.03</span></div><p class="sub">유치원 영상 분석 서비스  ·  Python, Flask, AWS</p>
 <div class="entry"><h4>영상 재분석 준비 시간 약 1시간 → 5분 이내</h4><p>운영팀이 유치원별 재분석과 촬영 일정 변경을 직접 처리하는 Flask 콘솔 개발·배포</p></div>
@@ -76,7 +76,7 @@
 <section class="band" id="skills"><h2 class="num">06　기술과 학력</h2><div>
 <div class="skills">
 <p><b>개발 언어</b><span><strong>Python</strong> · TypeScript · JavaScript · SQL</span></p>
-<p><b>백엔드</b><span>Django · Django REST Framework · Flask · Node.js · NestJS</span></p>
+<p><b>백엔드</b><span>Django · Django REST Framework · FastAPI · Flask · Node.js · NestJS</span></p>
 <p><b>웹·모바일</b><span>React · Vite · Capacitor</span></p>
 <p><b>데이터베이스</b><span>MySQL · PostgreSQL · DynamoDB · Redis</span></p>
 <p><b>클라우드·배포</b><span>AWS (ECS, EC2, RDS, Lambda, S3) · Terraform · Docker · CodeBuild</span></p>
