@@ -3,9 +3,7 @@
   // One mark per query, grouped by outcome. No individual query order is implied.
   const plot = document.querySelector('.dotplot');
   for (let i = 0; i < 109; i++) {
-    const dot = document.createElement('i');
-    dot.style.setProperty('--delay', (i * 7) + 'ms');
-    plot.append(dot);
+    plot.append(document.createElement('i'));
   }
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {

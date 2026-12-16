@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Factory AX · On-site document workflows · IN JI</title>
-  <link rel="stylesheet" href="/fde/style.css?v=ax24">
-  <link rel="stylesheet" href="/fde/factory.css?v=lan1">
+  <link rel="stylesheet" href="/fde/style.css?v=quiet1">
+  <link rel="stylesheet" href="/fde/factory.css?v=quiet1">
 </head>
 <body>
 <header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a lang="ko" href="/fde/factory/">한국어</a></nav></header>
@@ -68,8 +68,8 @@
   </figure>
   <div class="rationale">
     <h3>Application and storage</h3>
-    <details open><summary>Browser, API and Python engine</summary><p>The browser sends requests to FastAPI. The API calls the Python engine to search past jobs and list their documents. File access and new outputs go through the backend, not directly from the browser to folder paths.</p></details>
-    <details open><summary>Local accounts, sessions and auditing</summary><p>SQLite is planned for user accounts, sessions and an audit log on the host PC. The backend will check the signed-in session and record who performed each write. The new shared folder is separate from the read-only originals.</p></details>
+    <details><summary>Browser, API and Python engine</summary><p>The browser sends requests to FastAPI. The API calls the Python engine to search past jobs and list their documents. File access and new outputs go through the backend, not directly from the browser to folder paths.</p></details>
+    <details><summary>Local accounts, sessions and auditing</summary><p>SQLite is planned for user accounts, sessions and an audit log on the host PC. The backend will check the signed-in session and record who performed each write. The new shared folder is separate from the read-only originals.</p></details>
     <details open><summary>What if the host goes down?</summary><p>Search becomes unavailable to everyone. Before installation I’ll test automatic restart as a Windows service and recovery from a separate on-site backup. Updates will be made on site unless the customer authorizes remote maintenance.</p></details>
     <details><summary>When cloud or Go might be reconsidered</summary><p>AWS and Go-based sync are options only after Phase 2, if off-site search proves necessary and the customer approves it.</p></details>
   </div>
@@ -124,7 +124,6 @@
 </section>
 <a class="back" href="../#work">View shipped work →</a>
 </main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer>
-<script src="/fde/motion.js?v=dec13"></script>
-<script src="/fde/factory.js?v=lan1"></script>
+<script src="/fde/factory.js?v=quiet1"></script>
 </body>
 </html>
