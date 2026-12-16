@@ -1,138 +1,70 @@
 <!DOCTYPE html>
-<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>IN JI · Field Engineering</title><link rel="stylesheet" href="/fde/factory.css?v=flow1"/><link href="/fde/style.css?v=ax7" rel="stylesheet"/><link href="/fde/mcp.css?v=1" rel="stylesheet"/><link rel="stylesheet" href="/fde/refeel.css?v=1"><header><nav class="wrap"><a href="./">IN JI / FDE</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a href="/fde/" lang="ko">한국어</a></nav></header><main class="wrap"><section class="profile" id="about"><h1>I build software for the work people keep doing by hand.</h1><div class="portrait"><img src="/assets/in-ji.jpg" alt="" width="1800" height="2400" fetchpriority="high"></div><p>At Playtag, every failed video analysis meant asking a developer for a rerun. I built a console that let operators choose the job and run it themselves. A task that took nearly an hour to set up was ready in five minutes or less.</p><p>After launching Re:feel, I shortened the sign-up form based on drop-off data from Firebase Analytics. I also recruited early users to try the app. When they told me they felt stuck waiting for their entries, I changed the app so they could leave the screen while generation continued.</p><a href="/fde/en/resume/">Read my résumé →</a><ol aria-label="Career and upcoming project" class="journey"><li><small>2021–2024</small><h3>Viewee · Artue.io</h3><p>Automated image-label checks and built media processing jobs on AWS.</p></li><li><small>2024–2025</small><h3>Playtag</h3><p>Built tools for operators to rerun video analysis and manage settings for each kindergarten.</p></li><li><small>2025–present</small><h3>SMAXH</h3><p>I added match cancellation to our internal MCP tools. I’m now integrating staff permissions from the business portal.</p></li><li><small>Dec 2026 · Handoff complete</small><h3>Factory AX · FDE</h3><p>I’ve received the diagnostic report and access to the GitHub repository. I’m designing how the Go sync agent will exchange file metadata with the Django API.</p></li></ol></section><section class="hero" id="projects"><div><p class="eyebrow">Factory AX · Phase 2 · Started December 1, 2026 · In progress</p><h2>Preparing the prototype for daily use on the factory floor</h2><p>At a power plant parts factory, staff rewrote inspection reports when they couldn’t find a previous one in 25 years of files. After observing the work, Jueun Lee (DS) grouped documents by job and built a prototype that drafts reports from previous ones.</p><p>I’m designing file sync and job-level permissions so employees can use the single-PC prototype across the factory.</p><a class="btn" href="factory/">Explore the factory project →</a> <a class="demo-link" href="factory/#demo">Try the sync demo</a></div><aside class="sheet factory-preview"><img class="factory-art" src="/fde/factory-network.svg?v=flow1" alt="Proposed route from factory PC updates through AWS to a report draft" width="560" height="350"><div class="row"><small>Phase 1 · Jueun Lee (DS) · Prototype</small><b>53,713 files → 895 cards</b>One card per job</div><div class="row"><small>Target job in the top three</small><b>87% · 95 / 109 queries</b><meter min="0" max="109" value="95">95/109</meter></div></aside>
-<figure class="eng" id="rollout" data-play>
-  <figcaption class="eng-heading discovery-heading">
-    <strong>Discovery and prototype · <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Jueun Lee (DS)</a></strong><span>Oct–Nov 2026 · About 6 weeks</span>
-  </figcaption>
-  <ol class="eng-st discovery" aria-label="Discovery and prototype · Jueun Lee (DS)">
-    <li class="done" style="--i:0">
-      <span class="step-no" aria-hidden="true">01</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M5 7a4 4 0 1 1 8 0 4 4 0 1 1-8 0M17 4a4 4 0 0 1 0 7m1 3q4 1 4 6"/></svg><span class="step-status">Complete</span>
-      <b>Field research and diagnosis</b>
-      <span>In October, Jueun traced a job from bid to delivery with the CEO. In November, she observed an hour of paperwork on site, documented five pain points and prioritized past-job search and report drafting.</span>
-    </li>
-    <li class="done" style="--i:1">
-      <span class="step-no" aria-hidden="true">02</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 1 14 0 7 7 0 1 1-14 0M15 15l6 6"/></svg><span class="step-status">Complete</span>
-      <b>Prototype and search evaluation</b>
-      <span>Jueun grouped 53,713 files into 895 job cards and built five tools. In 95 of 109 drawing searches (87%), the job staff had used as a reference ranked in the top three.</span>
-    </li>
-  </ol>
-  <a class="discovery-link" href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">View the discovery deck and diagnosis report ↗</a>
-  <div class="eng-heading rollout-heading"><strong>Production rollout · IN JI (FDE)</strong><span>In progress since Dec 1, 2026</span></div>
-  <ol class="eng-st production" start="3" aria-label="Production rollout · IN JI (FDE)">
-    <li class="now" style="--i:2">
-      <span class="step-no" aria-hidden="true">03</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 0 1 15-5l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 5l-3-3m0 6v-6h6"/></svg><span class="step-status">In design</span>
-      <b>File changes with Go</b>
-      <span>Read drawings, inspection reports, materials lists and process photos without modifying them. Send only approved metadata for changed files.</span>
-    </li>
-    <li class="now" style="--i:3">
-      <span class="step-no" aria-hidden="true">04</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0"/></svg><span class="step-status">In design</span>
-      <b>Django API and job cards</b>
-      <span>Link each file to a job card in PostgreSQL by job number. When it’s missing, check other files in the same folder.</span>
-    </li>
-    <li class="now" style="--i:4">
-      <span class="step-no" aria-hidden="true">05</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span class="step-status">In design</span>
-      <b>Search and document access</b>
-      <span>Limit searches to jobs the signed-in employee can access. Apply the same rule to text previews and direct document links.</span>
-    </li>
-    <li class="draft" style="--i:5">
-      <span class="step-no" aria-hidden="true">06</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8z"/></svg><span class="step-status">Initial design</span>
-      <b>AWS infrastructure</b>
-      <span>Serve the latest synced records through EC2 and RDS. Store the document worker’s report drafts in S3, separate from originals.</span>
-    </li>
-    <li class="todo" style="--i:6">
-      <span class="step-no" aria-hidden="true">07</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a9 9 0 1 1-5-7M8 11l4 4 9-10"/></svg><span class="step-status">Planned</span>
-      <b>Production checks</b>
-      <span>Reconcile file counts and job assignments, rerun the 109 drawing searches and test direct links to restricted documents.</span>
-    </li>
-    <li class="todo" style="--i:7">
-      <span class="step-no" aria-hidden="true">08</span><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h15v10H3z M8 20h5 M10.5 16v4 M17 3h4v9"/></svg><span class="step-status">Planned</span>
-      <b>On-site walkthrough</b>
-      <span>An employee uses a new drawing to find a past job and draft a report. I’ll trace the source documents while Jueun times the task.</span>
-    </li>
-  </ol>
-  <div class="impact-note">
-    <strong>Measuring impact · Two weeks after rollout</strong>
-    <span>Staff will log task times on the screen I’ll build. Jueun will compare those times with the baseline.</span>
-  </div>
-</figure>
-</section><section class="section" id="work"><h2>Operations tools and product improvements</h2><article class="story"><div><small>Playtag</small><h3>Letting operators rerun video analysis</h3><p>I built a console so operators could select a recording and start a rerun without waiting for an engineer to log into a server.</p><a href="/fde/portfolio/work-playtag-en.html">Read the case ↗</a></div><figure class="viz"><figcaption>Rerun preparation time<button hidden type="button">↻ Replay</button></figcaption><div class="measure before" style="--d:0s;--w:100%"><span>Manual</span><i><em></em></i><b>~60 min</b></div><div class="measure " style="--d:0.5s;--w:8.333%"><span>Console</span><i><em></em></i><b>≤ 5 min</b></div></figure></article>
+<html lang="en"><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>IN JI · Field Engineering</title><link rel="stylesheet" href="/fde/factory.css?v=quiet1"/><link href="/fde/style.css?v=quiet1" rel="stylesheet"/><link href="/fde/mcp.css?v=trace1" rel="stylesheet"/><link rel="stylesheet" href="/fde/refeel.css?v=1"><header><nav class="wrap"><a href="./">IN JI / FDE</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a href="/fde/" lang="ko">한국어</a></nav></header><main class="wrap"><section class="profile" id="about"><h1>I build software for the work people keep doing by hand.</h1><div class="portrait"><img src="/assets/in-ji.jpg" alt="" width="1800" height="2400" fetchpriority="high"></div><p>At Playtag, every failed video analysis meant asking a developer for a rerun. I built a console that let operators choose the job and run it themselves. A task that took nearly an hour to set up was ready in five minutes or less.</p><p>After launching Re:feel, I shortened the sign-up form based on drop-off data from Firebase Analytics. I also recruited early users to try the app. When they told me they felt stuck waiting for their entries, I changed the app so they could leave the screen while generation continued.</p><a href="/fde/en/resume/">Read my résumé →</a><ol aria-label="Career and upcoming project" class="journey"><li><small>2021–2024</small><h2>Viewee · Artue.io</h2><p>Automated image-label checks and built media processing jobs on AWS.</p></li><li><small>2024–2025</small><h2>Playtag</h2><p>Built tools for operators to rerun video analysis and manage settings for each kindergarten.</p></li><li><small>2025–present</small><h2>SMAXH</h2><p>I added match cancellation to our internal MCP tools. I’m now integrating staff permissions from the business portal.</p></li><li><small>Dec 2026 · Handoff complete</small><h2>Factory AX · FDE</h2><p>After the November design approval, I took over Phase 1 development for on-site document search and inspection certificate drafting.</p></li></ol></section><section class="hero" id="projects"><div><p class="eyebrow">Factory AX · Phase 1 · In development · Not deployed</p><h2>Finding past factory documents without browsing folders</h2><p>At a power plant parts factory, staff rewrote inspection reports when they couldn’t find a previous one in 25 years of files. Jueun Lee (DS) observed the work and built a prototype to find similar jobs and draft reports.</p><p>When drawings and certificates are scattered across individual PCs, staff have to ask whoever knows where a file was saved. I designed a shared search interface and a folder for each new job on one on-site Windows PC. Staff will use their own browsers over the factory LAN.</p><a class="btn" href="factory/">Explore the factory project →</a> <a class="demo-link" href="factory/#architecture">Read the architecture</a></div><aside class="sheet factory-preview"><img class="factory-art" src="/fde/factory-network.svg?v=staff1" alt="Planned Phase 1: staff connect from their browsers over the factory LAN to one Windows PC hosting the app and shared folder; no cloud" width="560" height="350"><div class="row"><small>Historical prototype · <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">Jueun Lee (DS)</a></small><b>53,713 files → 895 cards</b>One card per job</div><div class="row"><small>Prototype search · Reference job in the top three</small><b>87% · 95 / 109 queries</b><meter min="0" max="109" value="95" aria-label="Prototype queries with the reference job in the top three">95/109</meter></div></aside>
+<ol id="rollout" class="project-path" aria-label="Factory AX milestones">
+  <li><small>Complete</small><b>Field research</b>Interviews and workflow mapping</li>
+  <li><small>Complete</small><b>Prototype</b>Job cards and drawing search</li>
+  <li aria-current="step"><small>In development</small><b>Phase 1</b>Shared search and certificate drafts</li>
+  <li><small>Planned</small><b>On-site rollout</b>Installation and two weeks of timing</li>
+</ol>
+</section><section class="section" id="work"><h2>Operations tools and product improvements</h2><article class="story"><div><small>Playtag</small><h3>Letting operators rerun video analysis</h3><p>I built a console so operators could select a recording and start a rerun without waiting for an engineer to log into a server.</p><a href="/fde/portfolio/work-playtag-en.html">Read the case ↗</a></div><figure class="viz"><figcaption>Rerun preparation time<button hidden type="button">↻ Replay</button></figcaption><div class="measure before" style="--d:0s;--w:100%"><span>Manual</span><i><em></em></i><b>~60 min</b></div><div class="measure" style="--d:0.2s;--w:8.333%"><span>Console</span><i><em></em></i><b>≤ 5 min</b></div></figure></article>
 <article class="story mcp" id="mcp">
   <div>
     <small>SMAXH · Internal MCP <span class="stage">Implemented</span></small>
-    <h3>Reviewing a match before canceling it</h3>
-    <p>I added a write API so staff could cancel matches through our internal MCP tools. To help prevent mix-ups, I built a screen where staff can review the selected match and decide whether to proceed.</p>
+    <h3>Separating cancellation previews from execution</h3>
+    <p>Who needs a refund can change while staff review a cancellation. I split the API into preview and execution. On confirmation the server rechecks who is affected. If the same completed request arrives again, it returns the previous result instead of canceling twice.</p>
   </div>
-  <figure class="match-demo">
-    <figcaption>Match cancellation<span>Demo only · No live changes</span></figcaption>
-    <div class="match-ticket">
-      <svg viewBox="0 0 146 88" aria-hidden="true">
-        <rect width="146" height="88" rx="8" fill="#194e40"/>
-        <g stroke="#deeee2" stroke-width="1.2" fill="none">
-          <path d="M12 13H134V75H12Z" fill="#388065"/>
-          <path d="M12 21H134M12 67H134M40 21V67M106 21V67M40 44H106M73 9V79" />
-        </g>
-        <g class="ball"><circle r="6" fill="#e6f184"/><path d="M-5-3q6 1 6 9M5 3Q-1 2-1-6" stroke="white" stroke-width="1.3" fill="none"/></g>
-      </svg>
-      <div>
-        <span>Selected match</span>
-        <strong>Friday doubles</strong>
-        <span>Court 2 · 19:00–21:00</span>
-      </div>
-    </div>
-    <div class="match-decision">
-      <span role="status" data-question="Cancel this match?" data-keep="Match kept." data-cancel="Sample match canceled.">Cancel this match?</span>
-      <div class="choices" hidden>
-        <button type="button" data-result="keep">Keep match</button>
-        <button type="button" data-result="cancel">Confirm cancellation</button>
-        <button type="button" data-result="question" hidden>↻ Reset</button>
-      </div>
+  <figure class="request-flow">
+    <figcaption>Cancellation flow<span>Simulation only</span></figcaption>
+    <ol>
+      <li><b>Preview</b><span>Review the match and affected participants</span></li>
+      <li><b>Confirm</b><span>Check the current state on staff confirmation</span></li>
+      <li><b>Result</b><strong role="status">Run the cancellation once</strong></li>
+    </ol>
+    <div role="group" aria-label="Cancellation flow · Choose a scenario" hidden>
+      <button type="button" aria-pressed="true" data-outcome="Run the cancellation once">Unchanged</button>
+      <button type="button" aria-pressed="false" data-outcome="Stop and request a new review">Changed</button>
+      <button type="button" aria-pressed="false" data-outcome="Return the stored result without repeating the action">Retry</button>
     </div>
   </figure>
 </article>
 <article class="story mcp" id="mcp-access">
   <div>
     <small>SMAXH · MCP permissions <span class="stage pending">In progress</span></small>
-    <h3>Keeping permissions consistent across tools</h3>
-    <p>A staff member who can’t cancel a match in the business portal shouldn’t be able to cancel it through MCP. I’m connecting MCP to the portal’s existing permissions so the same rules apply in both places.</p>
+    <h3>One permission policy across entry points</h3>
+    <p>Staff who cannot cancel a match in the business portal should not be able to do so through MCP. I’m connecting both entry points to the same staff permission rules.</p>
   </div>
-  <figure class="access-demo" data-access="allow">
-    <figcaption>Match cancellation rights<span>Proposed behavior</span></figcaption>
-    <div class="staff-switch" role="group" aria-label="Sample staff accounts" hidden>
-      <button type="button" data-mode="allow" aria-pressed="true">Staff A</button>
-      <button type="button" data-mode="deny" aria-pressed="false">Staff B</button>
-    </div>
-    <div class="permission-flow" role="status" aria-atomic="true">
-      <div>
-        <span>Business portal</span>
-        <strong data-allow="Allowed" data-deny="Not allowed">Allowed</strong>
-      </div>
-      <i aria-hidden="true"></i>
-      <div>
-        <span>Internal MCP</span>
-        <strong data-allow="Can cancel" data-deny="Blocked">Can cancel</strong>
-      </div>
+  <figure class="request-flow">
+    <figcaption>Cancellation permissions<span>Proposed behavior</span></figcaption>
+    <ol>
+      <li><b>Entry points</b><span>Business portal or internal MCP</span></li>
+      <li><b>Policy</b><span>Check whether this staff member may cancel this match</span></li>
+      <li><b>Result</b><strong role="status">Proceed to cancellation review</strong></li>
+    </ol>
+    <div role="group" aria-label="Cancellation permissions · Choose a scenario" hidden>
+      <button type="button" aria-pressed="true" data-outcome="Proceed to cancellation review">Authorized</button>
+      <button type="button" aria-pressed="false" data-outcome="Reject the request and leave the match unchanged">Unauthorized</button>
     </div>
   </figure>
 </article>
 <article class="story rf-preview" id="refeel">
   <div>
     <small>Re:feel · AI journal app</small>
-    <h3>Where people got stuck on the way to their first entry</h3>
-    <p>I co-designed Re:feel and built and shipped the app and backend. People can now start with Google or Apple, leave after submitting an entry, and keep their writing even if the illustration fails to generate.</p>
-    <a href="/fde/portfolio/work-refeel-en.html">Read the case ↗</a>
+    <h3>Keeping journal generation running after users leave the screen</h3>
+    <p>I co-designed Re:feel and built and shipped the app and backend. Instead of making people wait on one screen, the Django API saves the entry and task state, then returns a task ID. The app checks progress by ID, and the original text survives a generation failure.</p>
+    <a href="/fde/portfolio/work-refeel-en.html">Read the case ↗</a> · <a href="/fde/portfolio/work-refeel-en.html#signup">Sign-up changes ↗</a>
   </div>
   <div class="rf-summary">
     <img src="/portfolio/refeel-en-entry.jpg" alt="Illustrated entry in Re:feel" loading="lazy">
     <div>
-      <a href="/fde/portfolio/work-refeel-en.html#signup"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 6v9m5-6v6m5-3v3"/></svg>Firebase Analytics</span><strong>Sign-up drop-off</strong>Fewer fields and more sign-in options<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="/fde/portfolio/work-refeel-en.html#try"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-1 0-1-2V6q0-2 2-2ZM8 9h8m-8 4h4"/></svg>Early user feedback</span><strong>Waiting for the AI</strong>Generation continues in the background<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="/fde/portfolio/work-refeel-en.html#implementation"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 6v9m5-6v6m5-3v3"/></svg>Django API</span><strong>Save the entry and return a task ID</strong>Run generation in the background<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a href="/fde/portfolio/work-refeel-en.html#try"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-1 0-1-2V6q0-2 2-2ZM8 9h8m-8 4h4"/></svg>App · Status check</span><strong>Check progress by task ID</strong>Keep the original text on failure<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
     </div>
   </div>
 </article>
 <div class="more-work">
   <a class="tech-link" href="/fde/portfolio/work-smaxh-batch-en.html"><small>Engineering note · SMAXH</small><span>Resuming a points batch one member at a time ↗</span></a>
 </div>
-</section><section class="skillset" id="skills"><h2>Technical skills</h2><div class="filters" hidden role="group" aria-label="Skills by project"><button type="button" aria-pressed="true">All skills</button><button type="button" aria-pressed="false">SMAXH</button><button type="button" aria-pressed="false">Playtag</button><button type="button" aria-pressed="false">Re:feel</button><button type="button" aria-pressed="false">Artue.io</button><button type="button" aria-pressed="false">Viewee</button></div><div aria-live="polite"><p hidden>I built a write API and confirmation screen for match cancellations in our internal MCP tools. I also worked on cross-region accounts and payment, refund and settlement APIs.</p><p hidden>I built a video rerun console and monitoring dashboards for operators, and used Kotlin for a student records API.</p><p hidden>I built the app and backend, provisioned EC2 and RDS with Terraform, and used Firebase Analytics to find where users left the signup flow.</p><p hidden>I developed APIs with TypeScript and NestJS and used Lambda to process images and videos uploaded to S3.</p><p hidden>I automated image label checks and built a token transaction API.</p></div><dl><div><dt>Languages</dt><dd><span data-projects="1 2 3 4 5">Python</span> <span data-projects="4 5">TypeScript</span> <span data-projects="">JavaScript</span> <span data-projects="1">SQL</span> <span data-projects="2">Kotlin</span> </dd></div>
+</section><section class="skillset" id="skills"><h2>Technical skills</h2><div class="filters" hidden role="group" aria-label="Skills by project"><button type="button" aria-pressed="true">All skills</button><button type="button" aria-pressed="false">SMAXH</button><button type="button" aria-pressed="false">Playtag</button><button type="button" aria-pressed="false">Re:feel</button><button type="button" aria-pressed="false">Artue.io</button><button type="button" aria-pressed="false">Viewee</button></div><div aria-live="polite"><p hidden>I separated preview and execution in the internal MCP cancellation API and prevented duplicate execution. I also worked on cross-region accounts and payment, refund and settlement APIs.</p><p hidden>I built a video rerun console and monitoring dashboards for operators, and used Kotlin for a student records API.</p><p hidden>I built the app and backend, provisioned EC2 and RDS with Terraform, and used Firebase Analytics to find where users left the signup flow.</p><p hidden>I developed APIs with TypeScript and NestJS and used Lambda to process images and videos uploaded to S3.</p><p hidden>I automated image label checks and built a token transaction API.</p></div><dl><div><dt>Languages</dt><dd><span data-projects="1 2 3 4 5">Python</span> <span data-projects="4 5">TypeScript</span> <span data-projects="">JavaScript</span> <span data-projects="1">SQL</span> <span data-projects="2">Kotlin</span> </dd></div>
 <div><dt>Backend</dt><dd><span data-projects="1 3">Django</span> <span data-projects="3">Django REST Framework</span> <span data-projects="2">Flask</span> <span data-projects="4 5">Node.js</span> <span data-projects="4 5">NestJS</span> <span data-projects="4">TypeORM</span> <span data-projects="2">Spring Boot</span> <span data-projects="3">Gunicorn</span> </dd></div>
 <div><dt>Web & mobile</dt><dd><span data-projects="3">React</span> <span data-projects="3">Capacitor</span> <span data-projects="">Vite</span> <span data-projects="2">Bootstrap</span> </dd></div>
 <div><dt>Databases</dt><dd><span data-projects="1 3">MySQL</span> <span data-projects="2 4">PostgreSQL</span> <span data-projects="1 2">DynamoDB</span> <span data-projects="">MongoDB</span> <span data-projects="">Redis</span> </dd></div>
@@ -141,4 +73,4 @@
 <div><dt>Data & analytics</dt><dd><span data-projects="5">Airflow</span> <span data-projects="2">AWS Glue</span> <span data-projects="2">Athena</span> <span data-projects="2">QuickSight</span> <span data-projects="3">Firebase Analytics</span> </dd></div>
 <div><dt>Testing & monitoring</dt><dd><span data-projects="1">pytest</span> <span data-projects="1">Datadog</span> <span data-projects="2">CloudWatch</span> </dd></div>
 <div><dt>AI & automation</dt><dd><span data-projects="3">Gemini API</span> <span data-projects="1">MCP</span> <span data-projects="5">OCR</span> <span data-projects="">Claude Code</span> <span data-projects="">Codex</span> </dd></div>
-</dl></section></main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer><script src="/fde/motion.js?v=dec13"></script><script src="/fde/mcp.js?v=1"></script></html>
+</dl></section></main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer><script src="/fde/motion.js?v=quiet1"></script><script src="/fde/mcp.js?v=trace1"></script></html>

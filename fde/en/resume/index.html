@@ -19,24 +19,24 @@
 <section class="hero" id="about"><div>
 <div class="ey"><span>FORWARD DEPLOYED ENGINEER</span></div>
 <h1>I’m In Ji. I build tools<br><em>that save teams time.</em></h1>
-<p>At Playtag, staff had to ask an engineer to rerun video analysis. I built a console that cut setup from about an hour to five minutes or less.</p><p>I’m now designing file sync and access controls so employees at a power plant parts manufacturer can share a prototype built for one PC.</p>
+<p>At Playtag, staff had to ask an engineer to rerun video analysis. I built a console that cut setup from about an hour to five minutes or less.</p><p>I’m building an intranet app so staff can search job records scattered across individual PCs from their own browsers.</p>
 <div class="buttons"><a class="btn" href="/fde/en/">FDE portfolio →</a><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="https://github.com/inji0129">GitHub ↗</a></div>
 </div><div class="pic"><img src="/assets/in-ji.jpg" alt="IN JI" fetchpriority="high"></div>
 </section>
 <section class="band" id="field"><h2 class="num">01　Field project</h2><div>
-<article class="job" id="factory"><div class="line"><h3>Factory AX<span class="role">Forward Deployed Engineer · Design in progress</span></h3><span class="dates">Dec 1, 2026 – Present</span></div><p class="sub">Power plant parts manufacturing · Proposed stack · Go, Django REST Framework, PostgreSQL, AWS</p>
+<article class="job" id="factory"><div class="line"><h3>Factory AX<span class="role">Forward Deployed Engineer · Phase 1 in development</span></h3><span class="dates">Dec 1, 2026 – Present</span></div><p class="sub">Factory intranet · Python, FastAPI, React, TypeScript, SQLite</p>
 <div class="entry"><h4>Why staff rewrote inspection reports</h4><p>Staff could not find prior reports. Jueun Lee (DS) built a prototype grouping 53,713 files from 25 years into 895 job cards. It returned the right job in the top three for 95 of 109 drawing queries (87%).</p></div>
-<div class="entry"><h4>My role in the rollout</h4><p>I’m designing a Go client that reads local files without modifying them and sends approved changes to Django. Search and direct links will enforce the same access rules for each job.</p></div>
-<div class="entry"><h4>Planned field checks</h4><p>I plan to reconcile file counts, rerun the 109 queries and test restricted links. After rollout, Jueun will compare two weeks of staff time logs with the baseline.</p></div>
-<div class="cases"><a class="jump" href="/fde/en/factory/">Field project ↗</a><a class="jump" href="/fde/en/factory/#demo">Sync demo ↗</a></div>
+<div class="entry"><h4>One shared Windows PC for the web app and job files</h4><p>I connected the Python search engine to FastAPI and React. The design keeps originals read-only and puts new job folders and report drafts in a shared folder on the same PC.</p></div>
+<div class="entry"><h4>Access and field checks</h4><p>I plan to test role-based permissions for viewing, copying and drafting, then compare search and report-writing times against the baseline over two weeks after rollout.</p></div>
+<div class="cases"><a class="jump" href="/fde/en/factory/">Field project ↗</a><a class="jump" href="/fde/en/factory/#architecture">Architecture ↗</a></div>
 </article>
 </div></section>
 <section class="band" id="career"><h2 class="num">02　Experience</h2><div>
 <article class="job" id="smaxh"><div class="line"><h3>SMAXH<span class="role">Backend Developer</span></h3><span class="dates">Apr 2025 – Present</span></div><p class="sub">Tennis matches and lessons  ·  Python, Django, MySQL, DynamoDB, AWS</p>
-<div class="entry"><h4>Gave operators the final say on match cancellations</h4><p>Proposed MCP adoption and added match edits and cancellations. The API checks write access and staff preview the match and paid participants before confirming. Business portal role mapping is in progress.</p></div>
+<div class="entry"><h4>Separated match cancellation previews from execution</h4><p>Proposed internal MCP adoption and added match edits and cancellations. The API checks write access, rechecks refund eligibility on confirmation and returns the saved result on retries. Role mapping is in progress.</p></div>
 <div class="entry"><h4>Kept confirmed players on the roster after partial refunds</h4><p>I proposed blocking further cancellations after a partial refund during a settlement hold. Once product agreed, I separated payment and attendance status for rosters and reviews.</p></div>
 <div class="entry"><h4>Resumed interrupted scoring runs</h4><p>Removed a 7,500-player limit by splitting the full roster into seven ranges. Co-built a database queue and restart logic to skip players already scored in the same cycle.</p></div>
-<div class="cases"><a class="jump" href="/fde/en/#mcp">Cancellation demo ↗</a><a class="jump" href="/fde/portfolio/work-smaxh-batch-en.html">Batch recovery ↗</a></div>
+<div class="cases"><a class="jump" href="/fde/en/#mcp">Cancellation API flow ↗</a><a class="jump" href="/fde/portfolio/work-smaxh-batch-en.html">Batch recovery ↗</a></div>
 </article>
 <article class="job" id="playtag"><div class="line"><h3>Playtag<span class="role">Software Engineer</span></h3><span class="dates">Jun 2024 – Mar 2025</span></div><p class="sub">Preschool video analysis  ·  Python, Flask, AWS</p>
 <div class="entry"><h4>Cut video rerun setup from about an hour to five minutes or less</h4><p>Built and deployed a Flask console so staff could select a preschool and date range, request reruns and adjust recording schedules without asking an engineer to run scripts.</p></div>
@@ -76,7 +76,7 @@
 <section class="band" id="skills"><h2 class="num">06　Skills &amp; education</h2><div>
 <div class="skills">
 <p><b>Languages</b><span><strong>Python</strong> · TypeScript · JavaScript · SQL</span></p>
-<p><b>Backend</b><span>Django · Django REST Framework · Flask · Node.js · NestJS</span></p>
+<p><b>Backend</b><span>Django · Django REST Framework · FastAPI · Flask · Node.js · NestJS</span></p>
 <p><b>Web &amp; mobile</b><span>React · Vite · Capacitor</span></p>
 <p><b>Databases</b><span>MySQL · PostgreSQL · DynamoDB · Redis</span></p>
 <p><b>Cloud &amp; DevOps</b><span>AWS (ECS, EC2, RDS, Lambda, S3) · Terraform · Docker · CodeBuild</span></p>

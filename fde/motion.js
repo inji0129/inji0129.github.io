@@ -4,12 +4,12 @@
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add(entry.target.matches('.eng') ? 'on' : 'playing');
+      entry.target.classList.add('playing');
       observer.unobserve(entry.target);
     }
   }, {threshold: 0.18});
-  document.querySelectorAll('.journey, .viz, .eng[data-play]').forEach(panel => {
-    if (panel.matches('.eng')) panel.classList.add('ready');
+  document.querySelectorAll('.journey, .viz').forEach(panel => {
+
     observer.observe(panel);
     const button = panel.querySelector('button');
     if (!button) return;
