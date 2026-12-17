@@ -260,7 +260,7 @@
     "name": "re:feel",
     "label": "INDEPENDENT PROJECT",
     "role": "공동 기획 · 앱·백엔드 개발 및 배포",
-    "dates": "2024 — 현재",
+    "dates": "2026 — 현재",
     "description": "일기에 AI를 접목해 새로운 기록 경험을 제공하는 개인 프로젝트. 친구와 공동 기획하고 앱·프런트·백엔드 및 배포를 직접 담당.",
     "stack": [
       "Django/DRF",
