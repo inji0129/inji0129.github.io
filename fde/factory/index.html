@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>공장 AX · 사내망 검색과 성적서 설계 · 지인</title>
-  <link rel="stylesheet" href="/fde/style.css?v=quiet1">
-  <link rel="stylesheet" href="/fde/factory.css?v=quiet1">
+  <link rel="stylesheet" href="/fde/style.css?v=poc1">
+  <link rel="stylesheet" href="/fde/factory.css?v=poc1">
 </head>
 <body>
 <header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">프로젝트</a><a href="/fde/resume/">이력서</a><a lang="en" href="/fde/en/factory/">English</a></nav></header>
@@ -15,7 +15,7 @@
 <div class="factory-copy">
   <p class="eyebrow">공장 AX · Phase 1 개발 중</p>
   <h1>25년치 서류에서<br>지난 공사를 찾는 법<span>원본은 그대로 두고, 새 공사에 필요한 서류만 가져오는 사내망 웹앱</span></h1>
-  <div class="team"><strong>Forward Deployed Engineer · 지인</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Deployment Strategist · 이주은 →</a></div>
+  <div class="team"><strong>운영 배포 · 지인</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">진단과 PoC 개발 · 이주은 →</a></div>
   <a class="demo-cta" href="#architecture">설치 구조와 설계 이유 보기<svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
 </div>
 <img class="factory-art" src="/fde/factory-network.svg?v=staff1" alt="Phase 1 설계: 직원들이 사내망 브라우저로 윈도우 PC의 FastAPI와 Python 엔진에 접속합니다. 원본은 읽기 전용이고 새 문서는 공유 폴더에 둡니다." width="560" height="350">
@@ -25,8 +25,8 @@
 <section class="section" id="context">
   <h2><span class="part-no">01</span>같은 부품인데 왜 성적서를 다시 쓸까?</h2>
   <p>직원 약 15명이 일하는 발전소 부품 공장에는 25년치 도면과 견적서, 검사성적서가 흩어져 있었습니다. 지난 공사의 파일명을 기억하는 직원이 없으면 예전 성적서를 찾기 어려워 처음부터 다시 써야 했습니다.</p>
-  <p>이주은(DS)은 새 도면으로 비슷한 공사를 찾고, 그때 쓴 성적서를 불러와 초안을 만들 수 있는 시제품을 개발했습니다.</p>
-  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">업무 파악부터 시제품까지 자세히 보기 →</a>
+  <p>이주은은 새 도면으로 비슷한 공사를 찾고, 그때 쓴 성적서를 불러와 초안을 만들 수 있는 PoC를 개발했습니다.</p>
+  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">업무 파악부터 PoC 개발까지 자세히 보기 →</a>
 </section>
 
 <section class="section" id="demo">
@@ -45,15 +45,15 @@
   </div>
 </section>
 <section class="section" id="roles">
-  <h2><span class="part-no">03</span>시제품에서 이어받은 것, 새로 만든 것</h2>
+  <h2><span class="part-no">03</span>PoC에서 이어받은 것, 새로 만든 것</h2>
   <p>12월에 이주은에게 진단서, 통과 기준, Phase 1 명세와 저장소를 받았습니다. 이주은은 고객과의 결정, 교육, 시간 측정을 맡습니다. 저는 기존 화면을 가져오지 않고 자료 정리 엔진에 새 화면을 연결했습니다. 현장 서버와 공유 폴더, 로그인, 백업과 업데이트까지 제 담당입니다.</p>
   <div id="rollout" class="work-plan">
-    <h3>현장 조사와 시제품 · 이주은(DS) · 10–11월</h3>
+    <h3>현장 조사와 PoC 개발 · 이주은 · 10–11월</h3>
     <ol start="1">
       <li><b>현장 진단</b><span>입찰부터 납품까지의 흐름을 듣고 서류 작업을 관찰했습니다.</span><small>완료</small></li>
-      <li><b>시제품 평가</b><span>파일 53,713개를 공사 카드 895장으로 묶고 도면 검색 109건을 평가했습니다.</span><small>완료</small></li>
+      <li><b>PoC 평가</b><span>파일 53,713개를 공사 카드 895장으로 묶고 도면 검색 109건을 평가했습니다.</span><small>완료</small></li>
     </ol>
-    <h3>Phase 1 · 지인(FDE) · 12월부터</h3>
+    <h3>Phase 1 운영 배포 · 지인 · 12월부터</h3>
     <ol start="3">
       <li><b>검색 화면</b><span>기존 Python 엔진을 React 화면과 FastAPI에 연결했습니다.</span><small>구현</small></li>
       <li><b>접근 권한</b><span>열람, 사본 생성, 초안 작성 권한을 구분합니다.</span><small>설계 중</small></li>
@@ -68,16 +68,16 @@
   <h2><span class="part-no">04</span>공사 번호가 없는 도면은 어디에 연결할까?</h2>
   <p>공사 카드 한 장은 한 공사의 도면, 자재 리스트, 검사성적서, 공정사진을 모아 보여줍니다. 그런데 기존 파일의 약 절반에는 공사 번호가 없었습니다. 이주은은 공사 번호를 아는 파일에서 번호를 가리고, 주변 파일만으로 원래 공사를 찾을 수 있는지 시험했습니다.</p>
   <div class="evidence">
-    <div class="evidence-labels"><b>시제품에서 확인한 결과 · DS</b><b>현장 적용 전 검토할 규칙 · FDE</b></div>
-    <div class="evidence-row fx-play">
+    <div class="evidence-labels"><b>PoC에서 확인한 결과 · 이주은</b><b>현장 적용 전 검토할 규칙</b></div>
+    <div class="evidence-row">
       <div><h3>공사 연결</h3><div class="bar-line"><span>같은 폴더</span><i><em style="--score:94.5%"></em></i><b>94.5%</b></div><div class="bar-line"><span>상위 폴더</span><i><em style="--score:56%"></em></i><b>56%</b></div><small>주변 파일로 원래 공사를 맞힌 비율</small></div>
       <div class="rule"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg><span>같은 폴더에서 공사 번호가 하나로 확인되면 해당 카드에 자동으로 연결합니다. 단서가 없거나 번호가 서로 다르면 직원이 확인할 때까지 비워 둡니다.</span></div>
     </div>
-<div class="evidence-row fx-play">
+<div class="evidence-row">
       <div><h3>도면의 부품표 읽기</h3><div class="bar-line"><span>원본 CAD</span><i><em style="--score:100%"></em></i><b>100%</b></div><div class="bar-line"><span>스캔본</span><i><em style="--score:83%"></em></i><b>83%</b></div><small>부품표를 정확히 읽은 비율</small></div>
       <div class="rule"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg><span>같은 도면의 두 버전이 있으면 원본 CAD의 부품표를 우선 사용합니다. 판독이 불확실한 항목은 비워 두고 직원이 확인하도록 합니다.</span></div>
     </div>
-<div class="evidence-row fx-play">
+<div class="evidence-row">
       <div><h3>비슷한 도면 검색</h3><div class="search-result"><strong>87%</strong><div class="dotplot" aria-hidden="true"></div></div><small>109건 중 95건(87%)에서 직원이 실제로 참고했던 공사가 상위 3개에 들었습니다.</small></div>
       <div class="rule"><svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg><span>새 도면의 부품표와 지난 공사의 부품표를 비교해 후보를 찾습니다. 같은 109건으로 운영 서버에서도 기존 공사가 상위 3개에 드는지 확인할 계획입니다.</span></div>
     </div>
@@ -89,6 +89,7 @@
   <p>저는 <strong>기존 서류는 한 곳에서 검색하고, 새 공사 서류는 한 곳에 저장하는 방식</strong>을 선택했습니다. 과거 자료를 일괄 이동하지 않고 검색 색인으로 연결합니다. 공장 안의 공용 윈도우 PC 한 대에 웹앱과 새 공사 공유 폴더를 두고, 직원들은 각자 쓰던 PC에서 사내망 브라우저로 접속합니다. 자료는 공장 밖으로 보내지 않습니다.</p>
   <figure class="ax-map">
     <figcaption>Phase 1 설치 설계 · 공장 사내망</figcaption>
+    <button class="search-path" type="button" hidden>검색 흐름 보기</button>
     <div class="ax-box"><b>직원 PC · 사내망 브라우저</b>공사 검색 · 서류 열람 · 권한에 따른 문서 작성</div>
     <div class="ax-route">↕ &nbsp; 사내망에서 화면 요청 · 검색 결과 응답</div>
     <div class="ax-host">
@@ -120,17 +121,17 @@
       <p>기존 Python 인증 모듈의 역할 규칙을 API에 적용하고 직접 주소로 접근해도 같은 권한 검사를 거치게 할 계획입니다. 공유 폴더는 윈도우 권한도 점검합니다. 작업 기록에는 식별에 필요한 정보만 남기고 품명·업체·파일명·금액 등은 남기지 않습니다.</p>
     </details>
     <details><summary>외부 접속과 업데이트는 어떻게 하나요?</summary>
-      <p>업데이트는 방문 설치가 기본입니다. 원격 작업은 고객이 허락한 경우에만 진행합니다. AWS와 Go 동기화는 Phase 1에 쓰지 않습니다. 공장 밖에서 검색해야 한다는 요구가 실제로 확인되면 Phase 2 이후 고객 동의를 받아 다시 검토할 후보입니다.</p>
+      <p>업데이트는 방문 설치가 기본입니다. 원격 작업은 고객이 허락한 경우에만 진행합니다. 공장 밖에서 검색해야 한다는 요구가 실제로 확인되면 Phase 2 이후 고객 동의를 받아 다시 검토할 후보입니다.</p>
     </details>
   </div>
 </section>
 <section class="section" id="validation">
-  <h2><span class="part-no">06</span>DS가 정한 통과 기준을 운영에서 확인하는 법</h2>
+  <h2><span class="part-no">06</span>이주은이 정한 통과 기준을 운영에서 확인하는 법</h2>
   <table class="checks">
-    <thead><tr><th scope="col">시제품 통과 기준 · DS</th><th scope="col">운영 검증 방법 · FDE</th><th scope="col">상태</th></tr></thead>
+    <thead><tr><th scope="col">PoC 통과 기준 · 이주은</th><th scope="col">운영 검증 방법</th><th scope="col">상태</th></tr></thead>
     <tbody>
-      <tr><td>파일 53,713개를 하나도 빠짐없이</td><td>시제품과 같은 범위에서 원본 목록과 검색 색인을 대조해 빠진 서류가 없는지 확인합니다.</td><td>검증 전</td></tr>
-      <tr><td>도면 검색 상위 3개 중 정답 95/109건</td><td>같은 정답표본으로 재평가해 시제품의 적중률보다 낮아지지 않았는지 확인합니다.</td><td>검증 전</td></tr>
+      <tr><td>파일 53,713개를 하나도 빠짐없이</td><td>PoC와 같은 범위에서 원본 목록과 검색 색인을 대조해 빠진 서류가 없는지 확인합니다.</td><td>검증 전</td></tr>
+      <tr><td>도면 검색 상위 3개 중 정답 95/109건</td><td>같은 정답표본으로 재평가해 PoC의 적중률보다 낮아지지 않았는지 확인합니다.</td><td>검증 전</td></tr>
       <tr><td>원본 보존</td><td>복사 전후 크기와 수정 시각을 비교하고, 같은 이름이 있어도 기존 파일을 덮지 않는지 확인합니다.</td><td>예정</td></tr>
       <tr><td>권한 밖 문서 차단</td><td>검색 결과뿐 아니라 상세 주소와 공유 폴더로 직접 접근하는 경우도 확인합니다.</td><td>예정</td></tr>
       <tr><td>실측값·판정·서명은 빈칸</td><td>지난 성적서에 값이 있어도 새 초안에는 남지 않는지, 자동 입력 칸에는 출처가 있는지 검사합니다.</td><td>예정</td></tr>
@@ -153,10 +154,10 @@
     <tr><td>반복 품목 성적서</td><td>한 장 20분</td><td>한 장 5분 이하</td></tr></tbody>
   </table>
   <p>2주 기록을 바탕으로 고객과 Phase 2 범위를 정합니다. 공정사진철과 자재 리스트는 Phase 2를 배포한 뒤 같은 방법으로 잽니다.</p>
-  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">결과 비교는 이주은(DS)이 맡습니다 →</a>
+  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">결과 비교는 이주은이 맡습니다 →</a>
 </section>
 <a class="back" href="../#work">배포한 다른 작업 보기 →</a>
 </main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer>
-<script src="/fde/factory.js?v=quiet1"></script>
+<script src="/fde/factory.js?v=poc1"></script>
 </body>
 </html>

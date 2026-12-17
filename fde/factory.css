@@ -215,41 +215,14 @@
 .goals td:last-child i{background:#287656}
 .duration b{text-align:right}
 .goals tbody tr:last-child td:nth-child(2) i{background:linear-gradient(90deg,#95a79d 50%,#d4ded6 50%)}
+.factory .search-path{margin:0 0 16px;padding:8px 14px;border:1px solid #749888;border-radius:6px;background:white;color:#215749}
+@media (prefers-reduced-motion:reduce),print{.search-path{display:none}}
 @media screen and (prefers-reduced-motion:no-preference){
-  @keyframes fx-scan{
-    0%{transform:translateX(0);opacity:0}
-    12%,88%{opacity:1}
-    100%{transform:translateX(176px);opacity:0}
-  }
-  @keyframes fx-travel{
-    0%{transform:translate(0,0);opacity:0}
-    20%,80%{opacity:1}
-    100%{transform:translate(var(--dx,25px),var(--dy,0));opacity:0}
-  }
-  @keyframes fx-net{
-    0%{top:0;opacity:0}
-    15%,85%{opacity:1}
-    100%{top:calc(100% - 8px);opacity:0}
-  }
-  @keyframes fx-highlight{50%{box-shadow:0 0 0 4px #89f2ad5c}}
-  .flow.is-running .scan{animation:fx-scan .76s ease-out both}
-  .flow.is-running .flow-cell+.flow-cell::after{animation:fx-travel .45s .6s both}
-  .flow.is-running .flow-cell:last-child::after{animation-delay:1.36s}
-  .flow.is-running[data-case=offline] .flow-cell:nth-child(2)::after{animation:none}
-  .flow.is-running .job-stack{animation:rise .48s .95s backwards}
-  .flow.is-running .answer{animation:rise .48s 1.7s backwards}
-  .evidence-row.is-running .bar-line em,.goals.is-running .duration i{animation:draw .85s ease-out backwards}
-
-  .net.is-running[data-mode=sync] .net-wires i:first-child::before,
-  .net.is-running[data-mode=draft] :is(.incoming i:nth-child(2),.outgoing i,.net-down)::before{
-    content:"";position:absolute;left:-3px;width:8px;height:8px;background:white;border-radius:50%;
-    box-shadow:0 0 8px 2px #7ee997;animation:fx-net .65s var(--time,0s) ease-in-out both;
-  }
-  .net .outgoing{--time:.85s}
-  .net-down{--time:1.7s}
-  .net.is-running .api{animation:fx-highlight .6s .37s}
-  .net.is-running .records,.net.is-running[data-mode=draft] .worker{animation:fx-highlight .6s 1.2s}
-  .net.is-running[data-mode=draft] .bucket{animation:fx-highlight .6s 2.06s}
+  @keyframes search-step{50%{box-shadow:0 0 0 4px #47ac79}}
+  .tracing>.ax-box{animation:search-step .6s,search-step .6s 1.8s}
+  .tracing .ax-host>.ax-box{animation:search-step .6s .45s}
+  .tracing .ax-host>.ax-box~.ax-box{animation-delay:.9s}
+  .tracing .ax-stores>div:nth-child(2){animation:search-step .6s 1.35s}
 }
 @media(max-width:850px){
   .factory .case-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;text-align:center}

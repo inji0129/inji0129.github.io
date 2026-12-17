@@ -5,16 +5,16 @@
   for (let i = 0; i < 109; i++) {
     plot.append(document.createElement('i'));
   }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const {target, isIntersecting} of entries) {
-        if (!isIntersecting) continue;
-        target.classList.add('is-running');
-        observer.unobserve(target);
-      }
-    }, {threshold:.16});
-    document.querySelectorAll('.fx-play').forEach(panel => observer.observe(panel));
-  }
+  const map = document.querySelector('.ax-map');
+  const trace = map.querySelector('.search-path');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  reduced.addEventListener('change', () => map.classList.remove('tracing'));
+  trace.hidden = false;
+  trace.addEventListener('click', () => {
+    map.classList.remove('tracing');
+    void map.offsetWidth;
+    map.classList.add('tracing');
+  });
   const nav = document.querySelector('.case-index');
   const links = [...nav.children];
   const sections = links.map(a => document.querySelector(a.hash));
