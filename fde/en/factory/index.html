@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Factory AX · On-site document workflows · IN JI</title>
-  <link rel="stylesheet" href="/fde/style.css?v=quiet1">
-  <link rel="stylesheet" href="/fde/factory.css?v=quiet1">
+  <link rel="stylesheet" href="/fde/style.css?v=poc1">
+  <link rel="stylesheet" href="/fde/factory.css?v=poc1">
 </head>
 <body>
 <header><nav class="wrap"><a href="../">IN JI / FDE</a><a href="../#projects">Projects</a><a href="/fde/en/resume/">Résumé</a><a lang="ko" href="/fde/factory/">한국어</a></nav></header>
@@ -15,25 +15,25 @@
 <div class="factory-copy">
   <p class="eyebrow">Phase 1 · In development · Not deployed</p>
   <h1>Factory AX<span>Find past documents and draft repeat inspection certificates on site</span></h1>
-  <div class="team"><strong>Forward Deployed Engineer · IN JI</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Deployment Strategist · Jueun Lee →</a></div>
+  <div class="team"><strong>On-site rollout · IN JI</strong><a href="https://jueun-lee-portfolio.vercel.app/work/factory.html">Discovery and PoC development · Jueun Lee →</a></div>
   <a class="demo-cta" href="#architecture">Read the architecture <svg class="fx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-6-6 6 6-6 6"/></svg></a>
 </div>
 <img class="factory-art" src="/fde/factory-network.svg?v=staff1" alt="Planned Phase 1: staff connect from their browsers over the factory LAN to one Windows PC hosting the app and shared folder; no cloud" width="560" height="350">
 </div>
 
-<nav class="case-index" aria-label="Case study sections"><a href="#context">Context</a><a href="#status">Status</a><a href="#demo">Workflow</a><a href="#architecture">Architecture</a><a href="#data">File rules</a><a href="#prototype">Prototype</a><a href="#impact">Targets</a></nav>
+<nav class="case-index" aria-label="Case study sections"><a href="#context">Context</a><a href="#status">Status</a><a href="#demo">Workflow</a><a href="#architecture">Architecture</a><a href="#data">File rules</a><a href="#prototype">PoC</a><a href="#impact">Targets</a></nav>
 <section class="section" id="context">
   <h2><span class="part-no">01</span>Why staff rewrote reports for repeat orders</h2>
   <p>At a factory with about 15 employees making parts for power plants, drawings, quotes and inspection reports had accumulated across folders for 25 years. If nobody remembered a file name, staff often rewrote the report for a part they had already made.</p>
-  <p>Jueun Lee (DS) built a prototype that lets staff use a new drawing to find a similar job and draft a report from the previous one.</p>
-  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">See the discovery work and prototype →</a>
+  <p>Jueun Lee built a PoC that lets staff use a new drawing to find a similar job and draft a report from the previous one.</p>
+  <a href="https://jueun-lee-portfolio.vercel.app/work/factory.html#decks">See the discovery work and PoC →</a>
 </section>
 
 <section class="section" id="status">
   <h2><span class="part-no">02</span>From design approval to development</h2>
   <dl class="progress">
     <dt>November 2026</dt><dd>Phase 1 design approved: prioritize finding past documents and drafting repeat inspection certificates.</dd>
-    <dt>December 2026</dt><dd>Jueun Lee (DS) handed off the discovery findings and prototype to IN JI (FDE).</dd>
+    <dt>December 2026</dt><dd>IN JI joined for the Phase 1 rollout after Jueun Lee completed discovery, PoC development and testing.</dd>
     <dt>Now</dt><dd>I connected the web UI to the existing search engine. The shared-folder workflow and certificate drafting are in development.</dd>
   </dl>
 </section>
@@ -52,6 +52,7 @@
   <p>Staff will use their own browsers on the factory LAN. One on-site Windows PC will host the app and the shared folder. All Phase 1 processing and storage stay on site; no cloud service or file sync is needed.</p>
   <figure class="ax-map">
     <figcaption>Phase 1 design · Factory LAN</figcaption>
+    <button class="search-path" type="button" hidden>Trace a search</button>
     <div class="ax-box"><b>Staff browsers on the factory LAN</b>Shared search · Document viewing · Role-based editing</div>
     <div class="ax-route">↕ Requests and results on the local network</div>
     <div class="ax-host">
@@ -92,17 +93,17 @@
   </div>
 </section>
 <section class="section" id="prototype">
-  <h2><span class="part-no">06</span>What the earlier prototype found</h2>
-  <p>In discovery, Jueun Lee grouped 53,713 files into 895 job cards and built five tools. About half the files lacked a job reference. These figures come from the earlier prototype, not the planned deployment.</p>
+  <h2><span class="part-no">06</span>What the PoC showed</h2>
+  <p>In discovery, Jueun Lee grouped 53,713 files into 895 job cards and built five tools. About half the files lacked a job reference. These figures come from the PoC, not the planned deployment.</p>
   <div class="evidence">
-    <div class="evidence-labels"><b>Prototype evidence · DS</b><b>How to read it</b></div>
+    <div class="evidence-labels"><b>PoC results · Jueun Lee</b><b>How to read it</b></div>
     <div class="evidence-row">
       <div><h3>Job assignment</h3><div class="bar-line"><span>Same folder</span><i><em style="--score:94.5%"></em></i><b>94.5%</b></div><div class="bar-line"><span>Parent folder</span><i><em style="--score:56%"></em></i><b>56%</b></div></div>
       <p>With known job references hidden, same-folder neighbors identified the correct job more often than parent-folder neighbors.</p>
     </div>
     <div class="evidence-row">
       <div><h3>Reading parts lists</h3><div class="bar-line"><span>Original CAD</span><i><em style="--score:100%"></em></i><b>100%</b></div><div class="bar-line"><span>Scan</span><i><em style="--score:83%"></em></i><b>83%</b></div></div>
-      <p>The prototype read parts lists correctly more often from original CAD files than from scans.</p>
+      <p>The PoC read parts lists correctly more often from original CAD files than from scans.</p>
     </div>
     <div class="evidence-row">
       <div><h3>Similar-drawing search</h3><div class="search-result"><strong>87%</strong><div class="dotplot" aria-hidden="true"></div></div></div>
@@ -124,6 +125,6 @@
 </section>
 <a class="back" href="../#work">View shipped work →</a>
 </main><footer class="wrap"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a></footer>
-<script src="/fde/factory.js?v=quiet1"></script>
+<script src="/fde/factory.js?v=poc1"></script>
 </body>
 </html>

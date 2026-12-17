@@ -1,29 +1,4 @@
 (() => {
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!window.IntersectionObserver) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('playing');
-      observer.unobserve(entry.target);
-    }
-  }, {threshold: 0.18});
-  document.querySelectorAll('.journey, .viz').forEach(panel => {
-
-    observer.observe(panel);
-    const button = panel.querySelector('button');
-    if (!button) return;
-    button.hidden = false;
-    button.onclick = () => {
-      if (reduced.matches) return;
-      panel.classList.remove('playing');
-      void panel.offsetWidth;
-      panel.classList.add('playing');
-    };
-  });
-})();
-
-(() => {
   const section = document.querySelector('#skills');
   if (!section) return;
   const filters = section.querySelector('.filters');
