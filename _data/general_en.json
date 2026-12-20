@@ -100,10 +100,9 @@
       "highlights": [
         "**Gave operators the final say on match cancellations** Proposed adopting MCP and extended read-only tools to edit and cancel matches. Added write access checks and a preview of paying players. Tested that repeated confirmations queue only one cancellation.",
         "**Kept one failed refund from blocking others in a match with 600 applicants** Separated registration closure from refunds. Cancelled unpaid requests in bulk and handled fewer than ten refunds after commit. For ten or more, scheduled each refund in a separate transaction.",
-        "**Removed a 7,500-player scoring limit and made interrupted runs resumable** Replaced five fixed batches of 1,500 with seven ranges based on total player count. Co-built a database queue to save progress and skip players already scored in the same cycle.",
+        "**Removed a 7,500-player scoring limit and made interrupted runs resumable** Replaced five fixed batches of 1,500 with seven ranges based on total player count. Built a database queue to save progress and skip players already scored in the same cycle.",
         "**Kept sign-outs local to one browser and account closures consistent across regions** Isolated browser and app sessions. Linked US and Australian accounts with a shared DynamoDB ID and checked account status at sign-in and token refresh.",
-        "**Kept confirmed players on the roster after partial refunds** Secured product approval to block further cancellations after a partial refund during a settlement hold. Separated payment from attendance for rosters, headcounts and reviews.",
-        "**Delivered bank withdrawals for SMAXH Pay** Integrated COOCON APIs, packaged the service with Docker and provisioned AWS infrastructure with Terraform."
+        "**Bank withdrawals for SMAXH Pay through COOCON** I integrated account holder lookup and transfers, recorded balances before and after each withdrawal, and deployed the service on AWS using Docker and Terraform."
       ]
     },
     {
@@ -174,7 +173,7 @@
         "Terraform"
       ],
       "name": "re:feel",
-      "dates": "2024 - Present",
+      "dates": "2026 - Present",
       "description": "AI journaling app offering diary analysis and illustrations. Co-planned with a friend; personally developed and deployed the app and backend.",
       "highlights": [
         "Shipped on iOS and Android in about two months. Used Firebase Analytics to find and remove sign-up friction.",

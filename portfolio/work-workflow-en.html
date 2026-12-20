@@ -1,26 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resolving edge cases missing from a design · IN JI · Engineering portfolio</title><meta name="description" content="Early users told me what made journaling difficult. Operations staff needed a faster way to rerun video analysis. These eight cases trace the decisions that followed, from product rules to backend design.">
+<title>AI-assisted testing · IN JI</title><meta name="description" content="I used AI for UI testing, PR drafts, first-pass reviews and documentation.">
 <link rel="canonical" href="https://inji0129.github.io/portfolio/work-workflow-en.html">
 <link rel="alternate" hreflang="ko" href="https://inji0129.github.io/portfolio/work-workflow.html"><link rel="alternate" hreflang="en" href="https://inji0129.github.io/portfolio/work-workflow-en.html">
-<link rel="stylesheet" href="../assets/general14.css?v=1214p">
-<link rel="stylesheet" href="../assets/work.css?v=1214p"></head><body id="top">
+<link rel="stylesheet" href="../assets/general14.css?v=six1">
+<link rel="stylesheet" href="../assets/work.css?v=six1"><link rel="stylesheet" href="../assets/portfolio-reading.css?v=2"><link rel="stylesheet" href="../assets/cases.css"></head><body id="top">
 <header class="bar"><nav><a class="brand" href="../en/index.html">IN JI</a>
 <div class="links"><a href="../en/index.html" >Résumé</a>
 <a href="../portfolio/work-en.html" aria-current="page">Portfolio</a></div>
 <div class="lang"><a href="work-workflow.html" lang="ko" >한국어</a><a href="work-workflow-en.html" lang="en" aria-current="page">English</a></div>
-<a class="btn" href="../pdf/IN_JI_Portfolio.pdf?v=1214p" download><span class="labelpdf">Portfolio </span>PDF ↓</a></nav></header>
-<main class="journey"><div class="ey">04　/　Teamwork</div><h1>Resolving edge cases missing from a design</h1><p>I worked with product on rules and with frontend developers on how the interface should respond to the API.</p><div class="flowview"><p style="padding:0 0 18px;min-height:0"><strong>Example　/　A second cancellation after a partial refund</strong></p><div class="steps"><button aria-pressed="true">Product</button><button aria-pressed="false">Interface</button><button aria-pressed="false">Test</button></div><div aria-live="polite"><p data-copy>Should someone be able to cancel again after a partial refund during a settlement hold? I proposed restricting further cancellations and product agreed.</p><p data-copy hidden>An active button can suggest that a blocked action is still available. Compare what the interface offers with what the API allows.</p><p data-copy hidden>The expected result is that a second cancellation is blocked. Checking both the interface and API response against that expectation helps locate a mismatch.</p></div></div><div class="reading" id="more-workflow"><div><h4>Problem</h4><p>A Figma design can show a normal flow while leaving a question open. Should a second cancellation be possible after a partial refund? I brought the question and a proposed rule to product.</p></div><div><h4>My approach</h4><p>Once we agreed on the policy, I worked with frontend developers to map API responses to screen behavior. I used AI to analyze frontend code and automate tests for user flows.</p></div><div><h4>Outcome</h4><p>This cut repetitive manual checks. When a test differed from the expected behavior, frontend engineers and I used the discrepancy to narrow down the issue.</p></div><p>I also automated test and pull request drafts, initial reviews and Notion documentation. Some development tasks that took a day now take roughly a fifth of that time.</p></div><div class="actions"><a href="work-en.html#workflow">← Portfolio</a><a class="btn" href="work-roster-en.html">Next · Roster rules →</a></div></main><footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">Back to top ↑</a></footer><script>document.querySelectorAll('.summary').forEach(b=>b.addEventListener('click',()=>{
- const section=document.getElementById(b.getAttribute('aria-controls'));
- section.hidden=!section.hidden;
- b.setAttribute('aria-expanded',String(!section.hidden));
-}));
-document.querySelectorAll('.flowview').forEach(root=>{
- const buttons=root.querySelectorAll('.steps button');
- buttons.forEach((b,i)=>b.addEventListener('click',()=>{
-  buttons.forEach((item,k)=>item.setAttribute('aria-pressed',String(i===k)));
-  root.querySelectorAll('[data-copy]').forEach((p,k)=>{p.hidden=i!==k});
- }));
-});
-</script></body></html>
+<a class="btn" href="../pdf/IN_JI_Portfolio.pdf?v=20261220b" download><span class="labelpdf">Portfolio </span>PDF ↓</a></nav></header>
+<main class="six detail"><a href="work-en.html#workflow">← All projects</a><div class="org"><span>10　/　AI · QA</span><small>Figma · AI</small></div><h1>AI-assisted testing</h1><p class="intro">I used AI for UI testing, PR drafts, first-pass reviews and documentation.</p><section><h2>The problem</h2><p>A Figma design can show a normal flow while leaving a question open. Should a second cancellation be possible after a partial refund? I brought the question and a proposed rule to product.</p></section><section><h2>What I changed</h2><p>Once we agreed on the policy, I worked with frontend developers to map API responses to screen behavior. I used AI to analyze frontend code and automate tests for user flows.</p></section><section><h2>Outcome and checks</h2><p>This cut repetitive manual checks. When a test differed from the expected behavior, frontend engineers and I used the discrepancy to narrow down the issue.</p></section><p class="note">I also automated test and pull request drafts, initial reviews and Notion documentation. Some development tasks that took a day now take roughly a fifth of that time.</p><div class="endlinks"><a href="work-en.html#workflow">← All projects</a><a href="work-smaxh-en.html">Closing a match when a refund fails →</a></div></main><footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">Back to top ↑</a></footer></body></html>

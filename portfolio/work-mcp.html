@@ -1,19 +1,14 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI가 취소를 준비하고, 운영자가 결정합니다 · 지인</title><meta name="description" content="AI로 새로운 서비스를 만들고, 제품의 성장을 뒷받침하는 백엔드를 설계합니다.">
+<title>사내 MCP와 취소 권한 · IN JI</title><meta name="description" content="취소 전 권한과 결제 인원을 확인하고 운영자가 최종 승인하도록 설계했습니다.">
 <link rel="canonical" href="https://inji0129.github.io/portfolio/work-mcp.html">
 <link rel="alternate" hreflang="ko" href="https://inji0129.github.io/portfolio/work-mcp.html"><link rel="alternate" hreflang="en" href="https://inji0129.github.io/portfolio/work-mcp-en.html">
-<link rel="stylesheet" href="../assets/general14.css?v=1214">
-</head><body id="top">
+<link rel="stylesheet" href="../assets/general14.css?v=six1">
+<link rel="stylesheet" href="../assets/work.css?v=six1"><link rel="stylesheet" href="../assets/portfolio-reading.css?v=2"><link rel="stylesheet" href="../assets/cases.css"></head><body id="top">
 <header class="bar"><nav><a class="brand" href="../index.html">IN JI</a>
 <div class="links"><a href="../index.html" >이력서</a>
-<a href="../portfolio/work.html" >포트폴리오</a></div>
+<a href="../portfolio/work.html" aria-current="page">포트폴리오</a></div>
 <div class="lang"><a href="work-mcp.html" lang="ko" aria-current="page">한국어</a><a href="work-mcp-en.html" lang="en" >English</a></div>
-<a class="btn" href="../pdf/지인_포트폴리오.pdf?v=1214p" download><span class="labelpdf">포트폴리오 </span>PDF ↓</a></nav></header>
-<main><div class="opening"><div class="ey">02 / SMAXH　·　MCP · Django · API</div><h1>AI가 취소를 준비하고, 운영자가 결정합니다</h1><p>사내 MCP 도입을 제안하고 매치 조회 기능을 수정과 취소까지 확장했습니다. 가장 중요한 결정은 실행을 멈춰야 하는 지점이었습니다.</p></div>
-<section class="lab" data-scenario="mcp"><div class="simhead"><strong>예시 데이터로 보는 처리 과정</strong><button class="reset">처음부터 ↺</button></div>
-<div class="panel"><div class="node"><small>운영자 권한</small><b></b><span></span></div><div class="node"><small>대상 확인</small><b></b><span></span></div><div class="node"><small>취소 작업</small><b></b><span></span></div></div><div class="controls"><button class="" data-action="preview">미리보기</button><button class="primary" data-action="confirm">취소 확정</button><button class="" data-action="deny">조회 전용 계정</button></div><p id="note" role="status"></p></section>
-<script defer src="scenarios.js?v=1214"></script><section class="band"><h2 class="num">01　상황</h2><div class="text"><p>매치 전체 취소는 신청자와 결제에 영향을 줍니다. 운영자는 실행할 매치와 결제 인원을 먼저 확인해야 하고, 조회 권한만 가진 사용자는 취소를 실행할 수 없어야 합니다.</p></div></section><section class="band"><h2 class="num">02　설계와 구현</h2><div class="text"><p>매치 수정·취소 API를 사내 MCP에 연결하고 서버에서 쓰기 권한을 확인했습니다. 미리보기에서는 데이터를 바꾸지 않고 결제·미결제 인원을 보여 줍니다. 실행 요청은 확인한 대상과 연결합니다.</p></div></section><section class="band"><h2 class="num">03　검증 범위</h2><div class="text"><p>미리보기 단계의 데이터 변경 여부, 권한 없는 쓰기 요청, 같은 확인 요청의 반복을 테스트했습니다. 취소 작업이 한 번만 등록되는지와 실제 환불이 완료되는지는 별도 단계로 구분했습니다.</p></div></section><section class="band"><h2 class="num">04　담당 범위</h2><div class="text"><p>매치 관리 API 연동과 취소 확인 화면을 구현했습니다. 담당자별 권한을 MCP 전반에 적용하는 작업은 진행 중입니다.</p></div></section><a class="btn" style="margin:0 16px 32px 0" href="work-playtag.html">다음 사례 · 플레이태그 →</a><a class="btn" style="margin-bottom:32px" href="work.html">← 포트폴리오</a></main>
-<footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">맨 위로 ↑</a></footer>
-</body></html>
+<a class="btn" href="../pdf/지인_포트폴리오.pdf?v=20261220b" download><span class="labelpdf">포트폴리오 </span>PDF ↓</a></nav></header>
+<main class="six detail"><a href="work.html#mcp">← 사례 목록</a><div class="org"><span>07　/　SMAXH</span><small>MCP · Django</small></div><h1>사내 MCP와 취소 권한</h1><p class="intro">취소 전 권한과 결제 인원을 확인하고 운영자가 최종 승인하도록 설계했습니다.</p><section><h2>어디서 문제가 생겼나</h2><p>매치 전체 취소는 신청자와 결제에 영향을 줍니다. 운영자는 실행할 매치와 결제 인원을 먼저 확인해야 하고, 조회 권한만 가진 사용자는 취소를 실행할 수 없어야 합니다.</p></section><section><h2>어떻게 바꿨나</h2><p>매치 수정·취소 API를 사내 MCP에 연결하고 서버에서 쓰기 권한을 확인했습니다. 미리보기에서는 데이터를 바꾸지 않고 결제·미결제 인원을 보여 줍니다. 실행 요청은 확인한 대상과 연결합니다.</p></section><section><h2>결과와 검증</h2><p>미리보기 단계의 데이터 변경 여부, 권한 없는 쓰기 요청, 같은 확인 요청의 반복을 테스트했습니다. 취소 작업이 한 번만 등록되는지와 실제 환불이 완료되는지는 별도 단계로 구분했습니다.</p></section><p class="note">매치 관리 API 연동과 취소 확인 화면을 구현했습니다. 담당자별 권한을 MCP 전반에 적용하는 작업은 진행 중입니다.</p><div class="endlinks"><a href="work.html#mcp">← 사례 목록</a><a href="work-auth.html">글로벌 계정과 세션 →</a></div></main><footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">맨 위로 ↑</a></footer></body></html>

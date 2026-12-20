@@ -1,19 +1,14 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>로그아웃은 한 곳에서, 탈퇴는 계정 전체에 · 지인</title><meta name="description" content="AI로 새로운 서비스를 만들고, 제품의 성장을 뒷받침하는 백엔드를 설계합니다.">
+<title>글로벌 계정과 세션 · IN JI</title><meta name="description" content="브라우저별 로그아웃과 연결된 계정 전체의 탈퇴를 구분했습니다.">
 <link rel="canonical" href="https://inji0129.github.io/portfolio/work-auth.html">
 <link rel="alternate" hreflang="ko" href="https://inji0129.github.io/portfolio/work-auth.html"><link rel="alternate" hreflang="en" href="https://inji0129.github.io/portfolio/work-auth-en.html">
-<link rel="stylesheet" href="../assets/general14.css?v=1214">
-</head><body id="top">
+<link rel="stylesheet" href="../assets/general14.css?v=six1">
+<link rel="stylesheet" href="../assets/work.css?v=six1"><link rel="stylesheet" href="../assets/portfolio-reading.css?v=2"><link rel="stylesheet" href="../assets/cases.css"></head><body id="top">
 <header class="bar"><nav><a class="brand" href="../index.html">IN JI</a>
 <div class="links"><a href="../index.html" >이력서</a>
-<a href="../portfolio/work.html" >포트폴리오</a></div>
+<a href="../portfolio/work.html" aria-current="page">포트폴리오</a></div>
 <div class="lang"><a href="work-auth.html" lang="ko" aria-current="page">한국어</a><a href="work-auth-en.html" lang="en" >English</a></div>
-<a class="btn" href="../pdf/지인_포트폴리오.pdf?v=1214p" download><span class="labelpdf">포트폴리오 </span>PDF ↓</a></nav></header>
-<main><div class="opening"><div class="ey">05 / SMAXH　·　OAuth · Django · DynamoDB</div><h1>로그아웃은 한 곳에서, 탈퇴는 계정 전체에</h1><p>브라우저마다 로그인 상태를 분리하고 미국·호주에 연결된 계정의 탈퇴 상태는 함께 확인했습니다.</p></div>
-<section class="lab" data-scenario="auth"><div class="simhead"><strong>예시 데이터로 보는 처리 과정</strong><button class="reset">처음부터 ↺</button></div>
-<div class="panel"><div class="node"><small>App</small><b></b><span></span></div><div class="node"><small>Browser A</small><b></b><span></span></div><div class="node"><small>Browser B</small><b></b><span></span></div></div><div class="controls"><button class="" data-action="start">모두 로그인</button><button class="" data-action="logout">브라우저 A 로그아웃</button><button class="" data-action="withdraw">탈퇴 후 토큰 갱신</button></div><p id="note" role="status"></p></section>
-<script defer src="scenarios.js?v=1214"></script><section class="band"><h2 class="num">01　상황</h2><div class="text"><p>앱 사용자가 웹에서도 같은 계정으로 로그인할 수 있어야 했습니다. 한 브라우저의 로그아웃은 다른 기기에 영향을 주면 안 되지만 계정 탈퇴는 다른 국가의 로그인과 토큰 갱신에도 적용돼야 했습니다.</p></div></section><section class="band"><h2 class="num">02　설계와 구현</h2><div class="text"><p>Google·Apple·Kakao의 웹 인가 코드를 서버에서 교환하고 기존 계정 연결 절차를 재사용했습니다. 브라우저별 세션을 분리하고 기존 앱 토큰의 사용 범위를 유지했습니다.</p></div></section><section class="band"><h2 class="num">03　검증 범위</h2><div class="text"><p>미국과 호주의 계정을 국가별 DB에 유지하면서 DynamoDB의 공통 ID로 연결했습니다. 다른 국가에서 탈퇴한 뒤 소셜 로그인과 토큰 갱신이 각각 거부되는지 테스트했습니다.</p></div></section><section class="band"><h2 class="num">04　설계 기준</h2><div class="text"><p>같은 계정에서 분리해야 할 세션과 공유해야 할 계정 상태를 구분해 설계했습니다.</p></div></section><a class="btn" style="margin-bottom:32px" href="work.html">← 포트폴리오</a></main>
-<footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">맨 위로 ↑</a></footer>
-</body></html>
+<a class="btn" href="../pdf/지인_포트폴리오.pdf?v=20261220b" download><span class="labelpdf">포트폴리오 </span>PDF ↓</a></nav></header>
+<main class="six detail"><a href="work.html#auth">← 사례 목록</a><div class="org"><span>08　/　SMAXH</span><small>OAuth · DynamoDB</small></div><h1>글로벌 계정과 세션</h1><p class="intro">브라우저별 로그아웃과 연결된 계정 전체의 탈퇴를 구분했습니다.</p><section><h2>어디서 문제가 생겼나</h2><p>앱 사용자가 웹에서도 같은 계정으로 로그인할 수 있어야 했습니다. 한 브라우저의 로그아웃은 다른 기기에 영향을 주면 안 되지만 계정 탈퇴는 다른 국가의 로그인과 토큰 갱신에도 적용돼야 했습니다.</p></section><section><h2>어떻게 바꿨나</h2><p>Google·Apple·Kakao의 웹 인가 코드를 서버에서 교환하고 기존 계정 연결 절차를 재사용했습니다. 브라우저별 세션을 분리하고 기존 앱 토큰의 사용 범위를 유지했습니다.</p></section><section><h2>결과와 검증</h2><p>미국과 호주의 계정을 국가별 DB에 유지하면서 DynamoDB의 공통 ID로 연결했습니다. 다른 국가에서 탈퇴한 뒤 소셜 로그인과 토큰 갱신이 각각 거부되는지 테스트했습니다.</p></section><p class="note">같은 계정에서 분리해야 할 세션과 공유해야 할 계정 상태를 구분해 설계했습니다.</p><div class="endlinks"><a href="work.html#auth">← 사례 목록</a><a href="work-roster.html">부분 환불과 참가 기록 →</a></div></main><footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">맨 위로 ↑</a></footer></body></html>

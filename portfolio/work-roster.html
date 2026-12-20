@@ -1,110 +1,14 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>부분 환불과 참가 기록 | 지인 · SMAXH</title>
-<style>
-:root{--paper:#faf9f5;--ink:#162f2a;--green:#00644d;--faint:#526d65;--rule:#cfdcd5;--lime:#d6f28c}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;letter-spacing:-.014em}
-main,nav,footer{max-width:1050px;padding:0 36px;margin:auto}header,footer{border-bottom:1px solid var(--rule)}
-nav,footer,.line,.pair{display:flex;gap:12px;align-items:center;justify-content:space-between}
-nav{height:67px;font-weight:700;font-size:14px}a{color:var(--green);text-underline-offset:4px}nav a{text-decoration:none}
-small,.meta,.num{font-size:12px;font-weight:700;letter-spacing:.065em;color:var(--green)}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4.4vw,50px);line-height:1.23;letter-spacing:-.054em;margin:12px 0 18px}
-h2{font-size:clamp(22px,3vw,29px);line-height:1.4;letter-spacing:-.04em}h3{font-size:18px;letter-spacing:-.03em}
-.hero{padding:52px 0 35px}.hero p{max-width:755px;font-size:17px;color:#38554e}.tag{font-size:13px;color:var(--faint);margin-top:16px}
-.lab{border-radius:21px;border:1px solid var(--rule);background:white;overflow:hidden;box-shadow:0 12px 32px #1a564707}
-.top{padding:19px 26px;border-bottom:1px solid var(--rule);flex-wrap:wrap}.top strong{font-size:16px}
-button{font:inherit;font-size:14px;color:inherit;border:0;cursor:pointer;background:none;font-weight:650;padding:9px 16px;border-radius:10px}
-button:focus-visible,summary:focus-visible{outline:3px solid #cc8937;outline-offset:3px}
-[aria-pressed=true]{color:white;background:var(--green)}.switch{display:flex;gap:3px;border-radius:12px;padding:4px;background:#eff4f1}
-.mid{display:grid;grid-template-columns:1.1fr 1fr}.scene{background:#103f35;color:#fff;padding:27px 28px 22px;display:flex;flex-direction:column;justify-content:center}
-.scene small{color:#d2e6dc}.scene .line{font-size:14px}.stamp{font-variant-numeric:tabular-nums;color:var(--lime)}
-svg{display:block;width:100%;height:auto;margin:5px 0}svg text{font-family:inherit;font-weight:700}
-#player{transition:transform .55s ease,opacity .55s ease;transform-origin:295px 134px}.out #player{transform:translate(68px,12px);opacity:0}
-#empty{opacity:0;transition:opacity .45s ease}.out #empty{opacity:1}
-.timeline{height:60px;position:relative;margin:10px 16px 0;color:#e3eee9;font-size:12px;font-variant-numeric:tabular-nums}
-.track{position:absolute;left:0;right:0;top:24px;height:2px;background:#65968b}
-.cut{position:absolute;top:12px;left:30%;height:25px;width:1px;background:#fff;transition:left .48s ease}
-.cut span,.mark span{position:absolute;white-space:nowrap;left:50%;transform:translateX(-50%)}.cut span{top:25px}
-.mark{position:absolute;left:50%;top:19px;width:13px;height:13px;transform:translateX(-50%);border-radius:50%;background:var(--lime);transition:left .48s ease;box-shadow:0 0 0 5px #defb9922}
-.mark span{bottom:16px;color:var(--lime);font-weight:700}
-.results{padding:26px 29px;display:flex;flex-direction:column;justify-content:center}.results h3{font-size:23px;margin:3px 0 12px}.results p{color:var(--faint);font-size:15px;margin-top:14px}
-.row{display:grid;grid-template-columns:1.12fr .92fr 1fr;align-items:center;gap:4px;padding:10px 0;border-bottom:1px solid #e1e9e5;font-size:14px}.row>*:not(:first-child){text-align:center}.row b{color:var(--green)}.row span{color:#61706c}.row.head{font-size:12px;font-weight:700;color:var(--faint)}.row.head b{background:#e7f5ea;border-radius:6px;padding:3px}
-.bottom{padding:18px 26px;background:#f7f9f6;flex-wrap:wrap;border-top:1px solid var(--rule)}.times{display:flex;gap:6px}.times button{font-variant-numeric:tabular-nums;line-height:1.45;min-width:72px;border:1px solid #c9dad0}.times button[aria-pressed=true]{border-color:var(--green)}
-#replay{color:var(--green);font-size:13px;padding:6px}.caption{color:var(--faint);font-size:13px;margin:14px 0 0}.active .row b{animation:flash .62s ease both}.active .row:nth-child(3) b{animation-delay:.12s}.active .row:nth-child(4) b{animation-delay:.23s}.active .row:nth-child(5) b{animation-delay:.34s}
-@keyframes flash{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:none}}
-section.story{display:grid;grid-template-columns:32% 1fr;gap:32px;border-top:1px solid var(--rule);padding:35px 0;margin-top:39px}.story+.story{margin-top:0}.story p{margin:0 0 12px}.story h2{font-size:24px}.story .num{display:block;margin-bottom:9px}.story div:last-child{min-width:0}
-details{border-top:1px solid var(--rule);padding:12px 0}summary{font-weight:700;cursor:pointer;color:var(--green)}details p{margin-top:8px!important;font-size:15px}
-.flow{display:flex;align-items:center;gap:9px;font-weight:650;font-size:13px;margin:20px 0}.flow span{padding:9px 14px;background:#e5efe8;color:#194b3f;border-radius:9px;text-align:center}.flow span:nth-of-type(2){color:white;background:var(--green)}
-footer{border-top:1px solid var(--rule);padding-top:22px;padding-bottom:35px;font-size:14px}
-@media(max-width:760px){main,nav,footer{padding-left:18px;padding-right:18px}.hero{padding:33px 0 24px}.hero p{font-size:16px}.mid,section.story{grid-template-columns:1fr}.top,.bottom,.scene,.results{padding:17px 19px}.top,.bottom{gap:10px}.scene svg{max-width:400px;margin:auto}.scene .line{font-size:12px}.row{font-size:13px;padding:7px 0}.timeline{margin-top:6px}.times{order:3;width:100%}.times button{flex:1}.results h3{font-size:20px;margin-bottom:4px}.story .num{margin-bottom:4px}section.story{gap:12px;padding:26px 0}.flow{gap:5px;font-size:12px}.flow span{padding:8px}.switch button{padding:7px 13px}.tag{font-size:12px}.top strong{font-size:14px}footer{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
-<body>
-<header><nav><a href="work.html">← 프로젝트 목록</a><span><a href="work-roster.html">한국어</a>　/　<a href="work-roster-en.html">English</a></span></nav></header>
-<main>
-<div class="hero"><div class="meta">SMAXH　 /　 테니스 매칭 서비스</div>
-<h1>부분 환불을 받으면<br>참가 기록도 사라져야 할까?</h1>
-<p>경기에 참가했는데도 부분 환불을 받자 리뷰 대상에서 사라진 사용자가 있었습니다. 결제 상태만으로 참가 여부를 판단하던 로직을 바꿔, 매치가 확정된 뒤의 참가 기록을 보존했습니다.</p>
-<div class="tag">백엔드 개발　·　Python / Django / MySQL　·　2026.09</div></div>
-<section class="lab" aria-label="부분 환불 시점에 따른 참가 기록 비교">
-<div class="line top"><strong>같은 환불, 다른 참가 기록</strong>
-<div class="switch" role="group" aria-label="매치 유형"><button data-type="tier" aria-pressed="true">티어 매치</button><button data-type="social" aria-pressed="false">소셜 매치</button></div></div>
-<div class="mid">
-<div class="scene" id="scene">
-<div class="line"><small>참가 명단 · 예시 데이터</small><b class="stamp">경기 시작　18:00</b></div>
-<svg viewBox="0 0 400 218" role="img" aria-label="참가자 네 명 중 한 명의 기록이 환불 시점에 따라 달라지는 테니스 코트">
-<rect x="14" y="23" width="372" height="172" rx="4" fill="#246e59"/>
-<g stroke="#c4e2d8" stroke-width="1.5" fill="none"><path d="M15 24H385V194H15Z M15 46H385 M15 172H385 M93 46V172 M307 46V172 M93 109H307"/><path d="M200 14V204" stroke="#fbf9ec" stroke-width="3.5"/></g>
-<g fill="#f5f6e9" stroke="#163c30" stroke-width="2"><circle cx="61" cy="76" r="17"/><circle cx="125" cy="142" r="17"/><circle cx="339" cy="76" r="17"/></g>
-<g fill="#15382d" text-anchor="middle" font-size="14"><text x="61" y="81">A</text><text x="125" y="147">B</text><text x="339" y="81">C</text></g>
-<g id="empty"><circle cx="295" cy="134" r="20" fill="#164c40" stroke="#d8e6df" stroke-dasharray="4 4"/><text x="295" y="140" fill="#fff" font-size="16" text-anchor="middle">−</text></g>
-<g id="player"><circle cx="295" cy="134" r="27" fill="#d6f28c" opacity=".27"/><circle cx="295" cy="134" r="20" fill="#d6f28c" stroke="#163c30" stroke-width="2"/><text x="295" y="140" text-anchor="middle" fill="#193e2e" font-size="17">D</text></g>
-</svg>
-<div class="timeline"><div class="track"></div><div id="cut" class="cut"><span id="clabel">16:00 확정</span></div><div id="mark" class="mark"><span id="mlabel">17:00 부분 환불</span></div></div>
-</div>
-<div class="results" id="result" aria-live="polite" aria-atomic="true">
-<small id="when">확정 1시간 후</small><h3 id="decision">D의 참가 기록을 유지합니다.</h3>
-<div class="row head"><span>조회 항목</span><span>변경 전</span><b>변경 후</b></div>
-<div class="row"><span>결제 내역</span><span>부분 환불</span><b>부분 환불</b></div>
-<div class="row"><span>참가 명단</span><span>A, B, C</span><b id="names">A, B, C, D</b></div>
-<div class="row"><span>인원수</span><span>3명</span><b id="count">4명</b></div>
-<div class="row"><span>D의 리뷰 대상 여부</span><span>제외</span><b id="review">포함</b></div>
-<p id="reason">티어 매치는 경기 시작 2시간 전에 대진표가 확정됩니다. D는 대진표가 나온 뒤 부분 환불을 받아 참가 기록이 남습니다.</p>
-</div>
-</div>
-<div class="line bottom"><strong>부분 환불 시각</strong><div role="group" aria-label="환불 시각" class="times"><button data-hour="15" aria-pressed="false">15:00</button><button data-hour="17" aria-pressed="true">17:00</button><button data-hour="19" aria-pressed="false">19:00</button></div><button id="replay">↺　처음 상태</button></div>
-</section>
-<p class="caption">경기 시작 시각은 18시로 고정했습니다. D에게만 부분 환불 이력이 있는 상황으로, 나머지 리뷰 조건은 충족했다고 가정합니다.</p>
-<section class="story"><div><span class="num">01　/　정책</span><h2>같은 오후 5시인데<br>결과가 달라지는 이유</h2></div>
-<div><p><b>티어 매치</b>는 경기 두 시간 전에 대진표를 만듭니다. 오후 6시 경기라면 4시에 이미 참가자가 정해집니다. 오후 5시에 일부를 환불받아도 D의 이름은 남습니다.</p><p><b>소셜 매치</b>는 대진표가 없어 경기 시작을 확정 시점으로 봅니다. 같은 오후 5시의 부분 환불도 이 매치에서는 확정 전이라 D를 제외합니다.</p></div></section>
-<section class="story"><div><span class="num">02　/　구현</span><h2>결제와 참가 여부에<br>서로 다른 기준을 적용</h2></div>
-<div><p>기존 결제 조회 로직은 정산과 매치 확정에도 쓰이고 있었습니다. 결제 처리에 영향을 주지 않도록 참가 명단을 구하는 로직을 따로 만들었습니다.</p>
-<div class="flow"><span>매치별 확정 시각</span> → <span>정산·취소 이력 대조</span> → <span>명단·인원수·리뷰</span></div>
-<p>이제 매치 상세에서 이름을 보여 줄 때와 확정 인원을 셀 때, 리뷰 대상을 조회할 때 모두 같은 참가 기준을 사용합니다.</p>
-<details><summary>경계 시각과 테스트 범위</summary><p>부분 환불 이력이 확정 시각과 같거나 늦으면 참가 기록을 유지합니다. 티어 매치는 대진표 생성 전후, 소셜 매치는 경기 시작 전후로 나눠 리뷰 대상 포함 여부를 검증하는 회귀 테스트를 작성했습니다.</p></details></div></section>
-</main>
-<footer><strong>지인 · Backend Engineer</strong><a href="work-smaxh.html">다른 사례　600명이 신청한 매치 마감 ↗</a></footer>
-<script>
-const el=id=>document.getElementById(id), modes=[...document.querySelectorAll('[data-type]')], hours=[...document.querySelectorAll('[data-hour]')];
-let type='tier',hour=17;
-function describe(type,hour){
- const tier=type==='tier',cutoff=tier?16:18,kept=hour>=cutoff,delta=hour-cutoff;
- const basis=tier?'티어 매치는 경기 시작 2시간 전에 대진표가 확정됩니다.':'소셜 매치는 경기 시작과 함께 참가자가 확정됩니다.';
- return {cutoff,kept,when:delta===0?'확정 시각':('확정 '+Math.abs(delta)+'시간 '+(kept?'후':'전')),reason:basis+(kept?' D는 확정 이후 부분 환불을 받아 참가 기록이 남습니다.':' D는 확정 전에 부분 환불을 받아 명단과 리뷰 대상에서 빠집니다.')};
-}
-function render(){
- const {cutoff,kept,when,reason}=describe(type,hour);
- modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));
- hours.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.hour===hour)));
- el('cut').style.left=(cutoff===16?29:71)+'%';el('mark').style.left=({15:12,17:50,19:88})[hour]+'%';
- el('clabel').textContent=cutoff+':00 확정';el('mlabel').textContent=hour+':00 부분 환불';
- el('scene').classList.toggle('out',!kept);
- el('when').textContent=when;el('decision').textContent=kept?'D의 참가 기록을 유지합니다.':'D를 참가 명단에서 제외합니다.';
- el('names').textContent=kept?'A, B, C, D':'A, B, C';el('count').textContent=kept?'4명':'3명';el('review').textContent=kept?'포함':'제외';
- el('reason').textContent=reason;el('result').classList.remove('active');void el('result').offsetWidth;el('result').classList.add('active');
-}
-modes.forEach(b=>b.onclick=()=>{type=b.dataset.type;render()});
-hours.forEach(b=>b.onclick=()=>{hour=+b.dataset.hour;render()});
-el('replay').onclick=()=>{type='tier';hour=17;render()};render();
-</script></body></html>
+<title>부분 환불과 참가 기록 · IN JI</title><meta name="description" content="결제와 참가 상태를 분리해 일부 환불 후에도 참가 명단과 리뷰 대상에서 빠지지 않도록 했습니다.">
+<link rel="canonical" href="https://inji0129.github.io/portfolio/work-roster.html">
+<link rel="alternate" hreflang="ko" href="https://inji0129.github.io/portfolio/work-roster.html"><link rel="alternate" hreflang="en" href="https://inji0129.github.io/portfolio/work-roster-en.html">
+<link rel="stylesheet" href="../assets/general14.css?v=six1">
+<link rel="stylesheet" href="../assets/work.css?v=six1"><link rel="stylesheet" href="../assets/portfolio-reading.css?v=2"><link rel="stylesheet" href="../assets/cases.css"></head><body id="top">
+<header class="bar"><nav><a class="brand" href="../index.html">IN JI</a>
+<div class="links"><a href="../index.html" >이력서</a>
+<a href="../portfolio/work.html" aria-current="page">포트폴리오</a></div>
+<div class="lang"><a href="work-roster.html" lang="ko" aria-current="page">한국어</a><a href="work-roster-en.html" lang="en" >English</a></div>
+<a class="btn" href="../pdf/지인_포트폴리오.pdf?v=20261220b" download><span class="labelpdf">포트폴리오 </span>PDF ↓</a></nav></header>
+<main class="six detail"><a href="work.html#roster">← 사례 목록</a><div class="org"><span>09　/　SMAXH</span><small>Django · MySQL</small></div><h1>부분 환불과 참가 기록</h1><p class="intro">결제와 참가 상태를 분리해 일부 환불 후에도 참가 명단과 리뷰 대상에서 빠지지 않도록 했습니다.</p><section><h2>어디서 문제가 생겼나</h2><p>경기에 참가했는데도 일부 금액을 환불받자 리뷰 대상에서 빠지는 사례가 있었습니다. 결제 상태만 보면 확정 전 취소와 확정 후 환불을 구분할 수 없었습니다.</p></section><section><h2>어떻게 바꿨나</h2><p>티어 매치는 경기 시작 2시간 전 대진표 생성 시점, 소셜 매치는 경기 시작 시점을 기준으로 삼았습니다. 기존 결제 처리와 별도로 참가 명단을 구하는 로직에서 정산·취소 이력을 확인했습니다.</p></section><section><h2>결과와 검증</h2><p>확정 시점 이후 부분 환불을 받아도 참가 기록이 유지됩니다. 같은 기준을 참가 명단, 인원수와 리뷰 대상에 적용하고 각 매치 유형에서 확정 전후를 구분해 회귀 테스트를 추가했습니다.</p></section><p class="note">정산 보류 중 부분 환불이 이뤄진 뒤에는 추가 취소를 제한하자고 기획팀에 제안해 합의했습니다.</p><div class="endlinks"><a href="work.html#roster">← 사례 목록</a><a href="work-workflow.html">AI를 활용한 개발 자동화 →</a></div></main><footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">맨 위로 ↑</a></footer></body></html>

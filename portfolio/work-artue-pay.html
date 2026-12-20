@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>결제 통화 확장과 주문 API 이관 · IN JI</title><meta name="description" content="달러 결제에 유로와 태국 바트를 추가했습니다. 주문 API는 기존 버전과 새 버전을 병행해 기능별로 옮겼습니다.">
+<link rel="canonical" href="https://inji0129.github.io/portfolio/work-artue-pay.html">
+<link rel="alternate" hreflang="ko" href="https://inji0129.github.io/portfolio/work-artue-pay.html"><link rel="alternate" hreflang="en" href="https://inji0129.github.io/portfolio/work-artue-pay-en.html">
+<link rel="stylesheet" href="../assets/general14.css?v=six1">
+<link rel="stylesheet" href="../assets/work.css?v=six1"><link rel="stylesheet" href="../assets/portfolio-reading.css?v=2"><link rel="stylesheet" href="../assets/cases.css"></head><body id="top">
+<header class="bar"><nav><a class="brand" href="../index.html">IN JI</a>
+<div class="links"><a href="../index.html" >이력서</a>
+<a href="../portfolio/work.html" aria-current="page">포트폴리오</a></div>
+<div class="lang"><a href="work-artue-pay.html" lang="ko" aria-current="page">한국어</a><a href="work-artue-pay-en.html" lang="en" >English</a></div>
+<a class="btn" href="../pdf/지인_포트폴리오.pdf?v=20261220b" download><span class="labelpdf">포트폴리오 </span>PDF ↓</a></nav></header>
+<main class="six detail"><a href="work.html#artue-pay">← 사례 목록</a><div class="org"><span>04　/　ARTUE</span><small>PayPal · TypeORM</small></div><h1>결제 통화 확장과 주문 API 이관</h1><p class="intro">달러 결제에 유로와 태국 바트를 추가했습니다. 주문 API는 기존 버전과 새 버전을 병행해 기능별로 옮겼습니다.</p><section><h2>국내외 결제 연동</h2><p>서비스 초기부터 해외 결제는 PayPal, 국내 결제는 아임포트로 구현했습니다. 네이버페이를 추가할 때는 취소 진행 중인 거래와 실패한 거래를 구분했습니다.</p></section><section><h2>통화를 바꿔도 일치해야 하는 금액</h2><p>달러와 유로·태국 바트는 시스템에 금액을 저장하는 단위가 달랐습니다. 결제 요청 전에 통화별로 금액을 변환하고, 환율 이력을 관리해 주문 합계와 관리자 청구서에 반영했습니다.</p></section><div class="artboard" aria-hidden="true"><div class="rail"><div class="stack"><span>USD</span><span>EUR · THB</span></div><i>→</i><b>단위 변환</b><i>→</i><span>결제 요청</span></div></div><section><h2>주문 API를 기능별로 이관한 방법</h2><p>TypeORM 0.2에서 0.3으로 올리면서 주문 서비스에서 트랜잭션 범위를 정하고 하위 모듈에서 공유했습니다. 주문을 수정할 때도 일반 조회 코드를 재사용할 수 있게 됐습니다.</p></section><section><table><tr><th>구분</th><th>기존</th><th>변경 후</th></tr><tr><td>트랜잭션</td><td>각 함수에 관리 객체 전달</td><td>주문 서비스에서 범위 지정</td></tr><tr><td>주문 조회</td><td>일반·트랜잭션용 구분</td><td>같은 조회 메서드 재사용</td></tr><tr><td>API 전환</td><td>v2 사용</td><td>v2와 v3 병행 후 기능별 전환</td></tr></table></section><p class="note">v2를 유지하며 작품 조회, 장바구니, 주문을 v3로 옮겼습니다. 스토어와 관리자 화면은 검증이 끝난 기능부터 전환했습니다.</p><div class="endlinks"><a href="work.html#artue-pay">← 사례 목록</a><a href="work-playtag.html">영상 재분석 준비를 약 1시간에서 5분 이내로 →</a></div></main><footer class="sitefoot"><a href="mailto:jiinwllds@gmail.com">jiinwllds@gmail.com</a><a href="#top">맨 위로 ↑</a></footer></body></html>
